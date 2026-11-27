@@ -1688,7 +1688,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='1.79',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];
+const VER='1.80',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -1971,11 +1971,12 @@ function readPix(w,h,d,t){const g=new Uint8Array(w*h);for(let i=0;i<w*h;i++)g[i]
  return{ans:ans.join(''),fl,rows,aligned,nm}}
 let TQ;const loadT=()=>TQ||(TQ=new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';e.onload=ok;e.onerror=()=>{TQ=null;no(new Error('The name reader could not load. Connect to the internet once, or choose students by hand.'))};document.head.append(e)}).then(async()=>Tesseract.createWorker('eng')));
 const loadPdf=async()=>{await loadJs('pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';return pdfjsLib};
+const MAXPG=65;
 async function pdfPages(file){const pdfjs=await loadPdf(),data=new Uint8Array(await file.arrayBuffer()),doc=await pdfjs.getDocument({data,verbosity:0}).promise,n=doc.numPages,out=[];
- if(n>60)throw new Error('This PDF has '+n+' pages. Please use at most 50–60 bubble-sheet pages per upload.');
- for(let p=1;p<=n;p++){const page=await doc.getPage(p),base=page.getViewport({scale:1}),scale=Math.min(2.2,2000/Math.max(base.width,base.height)),vp=page.getViewport({scale});
-  const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext('2d',{willReadFrequently:true}),viewport:vp}).promise;
-  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.92));out.push({blob,name:file.name.replace(/\.pdf$/i,'')+' p'+p,page:p,pages:n})}
+ if(n>MAXPG)throw new Error('This PDF has '+n+' pages. Please use at most '+MAXPG+' bubble-sheet pages per upload.');
+ /* pages are rendered one at a time when they are read (no JPEG round trip, and only one page in memory) */
+ for(let p=1;p<=n;p++)out.push({name:file.name.replace(/\.pdf$/i,'')+' p'+p,page:p,pages:n,load:async()=>{const page=await doc.getPage(p),base=page.getViewport({scale:1}),scale=Math.min(2.2,2000/Math.max(base.width,base.height)),vp=page.getViewport({scale});
+  const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext('2d',{willReadFrequently:true}),viewport:vp}).promise;page.cleanup();return cv}})
  return out}
 async function expandFiles(files){const jobs=[];for(const f of files){const isPdf=/\.pdf$/i.test(f.name)||f.type==='application/pdf';
   if(isPdf){const pages=await pdfPages(f);pages.forEach(p=>jobs.push(p))}else jobs.push({blob:f,name:f.name,page:1,pages:1})}return jobs}
@@ -1990,7 +1991,7 @@ function binCanvas(c,dil){const{bin,cw,ch}=c;let x0=cw,x1=-1,y0=ch,y1=-1;for(let
  x.imageSmoothingEnabled=true;if(dil){x.globalCompositeOperation='darken';for(const[a,b]of[[-2,0],[2,0],[0,-2],[0,2],[0,0]])x.drawImage(tc,P+a,P+b,W2,H2)}else x.drawImage(tc,P,P,W2,H2);return cv}
 /* read one box; returns {letter: confidence} so that the roster can break ties */
 const recCell=async(c,wl)=>{const w=await loadT(),out={};
- for(const[psm,dil]of[['10',0],['10',1],['8',0]]){if(Math.max(0,...Object.values(out))>=80)break;await w.setParameters({tessedit_char_whitelist:wl,tessedit_pageseg_mode:psm,tessedit_ocr_engine_mode:'1',user_defined_dpi:'300',load_system_dawg:'0',load_freq_dawg:'0'});const{data}=await w.recognize(binCanvas(c,dil),{},{blocks:true,text:true});const tx=(data.text||'').trim();
+ for(const[psm,dil]of[['10',0],['10',1],['8',0]]){if(Math.max(0,...Object.values(out))>=80)break;const pk=wl+psm;if(w._gpk!==pk){await w.setParameters({tessedit_char_whitelist:wl,tessedit_pageseg_mode:psm,tessedit_ocr_engine_mode:'1',user_defined_dpi:'300',load_system_dawg:'0',load_freq_dawg:'0'});w._gpk=pk}const{data}=await w.recognize(binCanvas(c,dil),{},{blocks:true,text:true});const tx=(data.text||'').trim();
   try{const sy=data.blocks[0].paragraphs[0].lines[0].words[0].symbols[0];(sy.choices||[]).forEach(ch=>{if(ch.text&&wl.includes(ch.text))out[ch.text]=(out[ch.text]||0)+ch.confidence})}catch(_){}
   if(tx&&wl.includes(tx[0])&&!out[tx[0]])out[tx[0]]=data.confidence||40}
  return out};
@@ -2010,12 +2011,14 @@ function montage(rows){if(!rows.length)return'';const s=.7,g=3,cw=rows[0].cells[
  rows.forEach((r,ri)=>r.cells.slice(0,n).forEach((c,i)=>{const tc=document.createElement('canvas');tc.width=c.cw;tc.height=c.ch;const tx=tc.getContext('2d'),id=tx.createImageData(c.cw,c.ch);
   for(let p=0;p<c.cw*c.ch;p++){const v=c.bin[p]?0:255;id.data[4*p]=id.data[4*p+1]=id.data[4*p+2]=v;id.data[4*p+3]=255}tx.putImageData(id,0,0);
   const X=g+i*(cw*s+g),Y=ri*rh+g;x.strokeStyle='#bbb';x.strokeRect(X-1.5,Y-1.5,cw*s+3,ch*s+3);x.drawImage(tc,X,Y,cw*s,ch*s)}));return cv.toDataURL('image/png')}
-async function scan(f,t){const src=f.blob||f;const im=await createImageBitmap(src),k=Math.min(1,2000/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0,w,h);
- const r=readPix(w,h,cx.getImageData(0,0,w,h).data,t);r.txt=[];r.idt='';r.cand=[];
- for(const row of r.rows){const wl=row.kind=='id'?WL_D:WL_A,ch=[],cd=[];
+async function scan(f,t){const src=f.load?await f.load():(f.blob||f);const im=await createImageBitmap(src);if(f.load)src.width=src.height=0;const k=Math.min(1,2000/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0,w,h);
+ const r=readPix(w,h,cx.getImageData(0,0,w,h).data,t);r.txt=[];r.idt='';r.cand=[];im.close&&im.close();
+ /* student number first: when it matches exactly one roster number, that student is used anyway, so the slower name reading is skipped */
+ let idHit=false;
+ for(const row of [...r.rows.filter(x=>x.kind=='id'),...r.rows.filter(x=>x.kind!='id')]){if(idHit&&row.kind!='id'){r.txt.push('');r.cand.push([]);continue}const wl=row.kind=='id'?WL_D:WL_A,ch=[],cd=[];
   for(const c of row.cells){if(c.blank){ch.push(' ');cd.push(null);continue}let o={};if(!r.rerr)try{o=await recCell(c,wl)}catch(x){r.rerr=x.message}const e=Object.entries(o).sort((a,b)=>b[1]-a[1]);ch.push(e.length?e[0][0]:'?');cd.push(o)}
   let end=ch.length;while(end>0&&ch[end-1]==' ')end--;let st=0;while(st<end&&ch[st]==' ')st++;const s=ch.slice(st,end).join(''),cc=cd.slice(st,end);
-  if(row.kind=='id')r.idt=s.replace(/ /g,'');else{r.txt.push(s);r.cand.push(cc)}}
+  if(row.kind=='id'){r.idt=s.replace(/ /g,'');idHit=r.idt.length>=3&&!s.includes('?')&&(t.st||[]).filter(z=>z.sid&&String(z.sid).replace(/\D/g,'')==r.idt).length==1}else{r.txt.push(s);r.cand.push(cc)}}
  r.nm=montage(r.rows);delete r.rows;return r}
 const chips=(r,t)=>(r.sg||[]).map(x=>{const s=t.st.find(z=>z.id==x.id);return s?`<button class="chip ${r.m==s.id?'on':''}" data-xa=pick data-id="${esc(s.id)}">${Math.round(x.sc*100)}% ${esc((s.sid?s.sid+' ':'')+s.name)}</button>`:''}).join('');
 /* mini answer matrix for one scanned sheet: item no + letter, yellow=blank, green/red vs key when available */
@@ -2049,7 +2052,7 @@ const vScan=t=>{const need=[],ok=[];SC.forEach((r,i)=>((r.err||!r.m||r.fl.length
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V6"/><path d="M8 10l4-4 4 4"/><path d="M4 18h16"/></svg>
 </div>
 <div class=dz-title>Drop images or PDF here</div>
-<p class=dz-sub>Click to browse · JPG, PNG, or PDF · up to ~50 pages</p>
+<p class=dz-sub>Click to browse · JPG, PNG, or PDF · up to 65 pages</p>
 <input type=file accept="image/*,application/pdf,.pdf" multiple id=fl aria-label="Sheet images or PDF">
 </label>
 <div class=dz-files id=dzf></div>
