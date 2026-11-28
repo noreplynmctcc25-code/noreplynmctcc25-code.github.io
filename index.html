@@ -249,36 +249,125 @@ html{-webkit-text-size-adjust:100%}button,select,label,.dt,.ab{touch-action:mani
 header{padding-top:calc(.6rem + env(safe-area-inset-top,0px));padding-left:calc(1rem + env(safe-area-inset-left,0px));padding-right:calc(1rem + env(safe-area-inset-right,0px))}
 body.nonav main{grid-column:1/3}.ce{padding:0!important}
 #mdl{padding:.6rem}
-/* full-screen progress while answer sheets are read */
-#scnp{position:fixed;inset:0;z-index:2147483000;overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);font-family:var(--font);padding:max(env(safe-area-inset-top,0px),.9rem) .8rem max(env(safe-area-inset-bottom,0px),.9rem);animation:iosFade .25s ease both}
-#scnp .sp-in{width:min(100%,46rem);margin:0 auto;display:flex;flex-direction:column;gap:.8rem}
-#scnp .sp-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem}
-#scnp h2{margin:0;font:700 1.25rem/1.2 var(--display-font)}
-#scnp h3{margin:0 0 .4rem;font-size:.95rem}
-#scnp .sp-sub{margin:.2rem 0 0;color:var(--mut);font-size:.9rem;font-variant-numeric:tabular-nums}
-#scnp .sp-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
-#scnp .sp-bar i{display:block;height:100%;width:0;background:var(--p);border-radius:inherit;transition:width .35s ease}
-#scnp .sp-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem}
-#scnp .sp-file{font-weight:700;margin-bottom:.55rem;overflow-wrap:anywhere}
-#scnp .sp-steps{list-style:none;margin:0 0 .7rem;padding:0;display:grid;gap:.3rem;font-size:.92rem}
-#scnp .sp-steps li{display:flex;gap:.5rem;align-items:center;color:var(--mut)}
-#scnp .sp-steps li::before{content:"";width:.95rem;height:.95rem;border-radius:50%;border:2px solid var(--line);flex:none;box-sizing:border-box}
+/* full-screen progress while answer sheets are read (phone first: fixed header, scrolling middle, thumb-reach footer; plain rgba tints so older WebViews still colour it) */
+#scnp{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;box-sizing:border-box;z-index:2147483000;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font);animation:iosFade .25s ease both;--sg:var(--ok,#1e8a5a);--sr:var(--bad,#c93a3a);--sa:#c98a12;--sv:#7c4ddb;-webkit-tap-highlight-color:transparent}
+#scnp [hidden]{display:none!important}
+#scnp .sp-in{width:100%;max-width:34rem;height:100%;margin:0 auto;display:flex;flex-direction:column;box-sizing:border-box}
+#scnp .sp-hd{flex:none;display:flex;align-items:center;gap:.75rem;padding:max(env(safe-area-inset-top,0px),.7rem) .9rem .55rem}
+#scnp .sp-ht{flex:1;min-width:0}
+#scnp h2{margin:0;font:700 1.12rem/1.2 var(--display-font)}
+#scnp .sp-sub{margin:.15rem 0 0;color:var(--mut);font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scnp .sp-ring{position:relative;width:2.9rem;height:2.9rem;flex:none}
+#scnp .sp-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+#scnp .sp-ring circle{fill:none;stroke-width:4.2;stroke:var(--line)}
+#scnp .sp-ring circle.fg{stroke:var(--p);stroke-linecap:round;stroke-dasharray:113.1;stroke-dashoffset:113.1;transition:stroke-dashoffset .5s ease}
+#scnp .sp-ring b{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-variant-numeric:tabular-nums}
+#scnp .sp-ring.done circle.fg{stroke:var(--sg)}
+#scnp .sp-stop{flex:none;min-height:2.75rem;padding:0 1.05rem;border-radius:99px;font-weight:600}
+#scnp .sp-bar{flex:none;height:5px;margin:0 .9rem;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
+#scnp .sp-bar i{display:block;height:100%;width:0;background:var(--p);border-radius:inherit;transition:width .45s ease;position:relative;overflow:hidden}
+#scnp .sp-bar i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:spShim 1.3s linear infinite}
+#scnp .sp-bar.done i::after{display:none}
+@keyframes spShim{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+#scnp .sp-main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:.8rem .9rem 1rem}
+#scnp .sp-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.9rem;display:flex;flex-direction:column;gap:.95rem;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+#scnp .sp-card.in{animation:spUp .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes spUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#scnp .sp-file{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.95rem;min-width:0}
+#scnp .sp-file span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scnp .sp-file em{flex:none;font-style:normal;font-weight:600;font-size:.74rem;color:var(--mut);background:var(--head);border-radius:99px;padding:.15rem .55rem}
+#scnp .sp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+#scnp .sp-steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:.35rem;font-size:.7rem;line-height:1.15;text-align:center;color:var(--mut)}
+#scnp .sp-steps li::after{content:"";position:absolute;top:.8rem;left:calc(50% + 1rem);right:calc(-50% + 1rem);height:2px;background:var(--line);transition:background .3s}
+#scnp .sp-steps li:last-child::after{display:none}
+#scnp .sp-steps li.ok::after{background:var(--sg)}
+#scnp .sp-dot{position:relative;width:1.6rem;height:1.6rem;border-radius:50%;border:2px solid var(--line);box-sizing:border-box;background:var(--card);display:flex;align-items:center;justify-content:center;z-index:1;transition:background .25s,border-color .25s}
+#scnp .sp-dot svg{width:.95rem;height:.95rem;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#scnp .sp-dot path{stroke-dasharray:16;stroke-dashoffset:16}
+#scnp .sp-dot .x{display:none}
 #scnp .sp-steps li.on{color:var(--ink);font-weight:600}
-#scnp .sp-steps li.on::before{border-color:var(--p);border-top-color:transparent;animation:spSpin .8s linear infinite}
-#scnp .sp-steps li.ok{color:var(--ink)}#scnp .sp-steps li.ok::before{background:var(--ok);border-color:var(--ok)}
-#scnp .sp-steps li.no{color:var(--bad)}#scnp .sp-steps li.no::before{background:var(--bad);border-color:var(--bad)}
+#scnp .sp-steps li.on .sp-dot{border-color:var(--p);border-top-color:transparent;animation:spSpin .8s linear infinite}
+#scnp .sp-steps li.ok{color:var(--ink)}
+#scnp .sp-steps li.ok .sp-dot{background:var(--sg);border-color:var(--sg);animation:spPop .35s ease}
+#scnp .sp-steps li.ok .sp-dot .c{stroke-dashoffset:0;transition:stroke-dashoffset .35s .1s ease}
+#scnp .sp-steps li.no{color:var(--sr)}
+#scnp .sp-steps li.no .sp-dot{background:var(--sr);border-color:var(--sr)}
+#scnp .sp-steps li.no .sp-dot .c{display:none}
+#scnp .sp-steps li.no .sp-dot .x{display:block;stroke-dashoffset:0}
 @keyframes spSpin{to{transform:rotate(360deg)}}
-#scnp .sp-who{display:grid;gap:.35rem;font-size:.95rem;overflow-wrap:anywhere}
-#scnp .sp-who img{width:min(100%,28rem);border:1px solid var(--line);border-radius:8px;background:#fff}
-#scnp .sp-tally{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 .2rem}
-#scnp .sp-tally span{padding:.35rem .7rem;border-radius:10px;font-size:.9rem;background:var(--head)}
-#scnp .sp-tally b{font-size:1.15rem;margin-left:.3rem;font-variant-numeric:tabular-nums}
-#scnp .sp-tally .ok{background:var(--okbg);color:var(--oktx)}#scnp .sp-tally .no{background:var(--nobg);color:var(--notx)}
-#scnp .sp-mat{max-height:34vh;overflow:auto}
-#scnp .sp-log{list-style:none;margin:0;padding:0;display:grid;gap:.25rem;font-size:.88rem;max-height:28vh;overflow:auto}
-#scnp .sp-log li{display:flex;justify-content:space-between;gap:.6rem;padding:.35rem .55rem;border-radius:8px;background:var(--card);border:1px solid var(--line)}
-#scnp .sp-log li.bad{color:var(--bad)}#scnp .sp-log li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
-#scnp .sp-ft{display:flex;justify-content:flex-end;gap:.5rem}
+@keyframes spPop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+#scnp .sp-sec h3{margin:0 0 .45rem;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}
+#scnp .sp-snap{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;min-height:3.4rem}
+#scnp .sp-snap img{display:block;width:100%;height:auto;animation:spFade .4s ease both}
+@keyframes spFade{from{opacity:0}to{opacity:1}}
+#scnp .sp-read{margin-top:.5rem;font-size:.95rem;overflow-wrap:anywhere;min-height:1.4rem}
+#scnp .sp-read b{letter-spacing:.04em}
+#scnp .sp-dots::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:spDots 1.2s steps(4,end) infinite}
+@keyframes spDots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+#scnp .sk{position:relative;overflow:hidden;background:var(--head);border-radius:10px}
+#scnp .sk::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:spShim 1.2s linear infinite}
+#scnp .sp-mt{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+#scnp .sp-mt li{position:relative;display:flex;align-items:center;gap:.6rem;min-height:2.9rem;padding:.4rem .65rem;border-radius:12px;border:1px solid var(--line);background:var(--card);overflow:hidden;animation:spUp .35s cubic-bezier(.2,.8,.2,1) both}
+#scnp .sp-mt li.sk{height:2.9rem;border:0;animation:none;background:var(--head)}
+#scnp .sp-mt .fill{position:absolute;top:0;bottom:0;left:0;width:0;background:rgba(120,130,150,.16);transition:width .7s .15s cubic-bezier(.2,.8,.2,1)}
+#scnp .sp-mt li.best{border-color:var(--sg);background:rgba(34,160,100,.12)}
+#scnp .sp-mt li.best .fill{background:rgba(34,160,100,.2)}
+#scnp .sp-mt .nm{position:relative;flex:1;min-width:0;font-weight:600;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scnp .sp-mt .pc{position:relative;flex:none;font-variant-numeric:tabular-nums;font-weight:700;font-size:.88rem;color:var(--mut)}
+#scnp .sp-mt li.best .pc{color:var(--sg)}
+#scnp .sp-mt .tick{position:relative;flex:none;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center}
+#scnp .sp-mt .tick svg{width:.8rem;height:.8rem;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:16}
+#scnp .sp-mt li.best .tick{background:var(--sg);animation:spPop .4s .2s ease both}
+#scnp .sp-mt li.best .tick svg{stroke-dashoffset:0;transition:stroke-dashoffset .35s .35s ease}
+#scnp .sp-none{padding:.65rem .8rem;border-radius:12px;background:rgba(201,138,18,.14);font-size:.9rem}
+#scnp .sp-score{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+#scnp .sp-big{font-size:2.1rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#scnp .sp-of{color:var(--mut);font-size:.95rem}
+#scnp .sp-tally{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 0}
+#scnp .sp-tally span{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .65rem;border-radius:99px;font-size:.82rem;background:var(--head);animation:spPop .35s ease both}
+#scnp .sp-tally b{font-variant-numeric:tabular-nums}
+#scnp .sp-tally .ok{background:rgba(34,160,100,.2);color:var(--sg)}
+#scnp .sp-tally .no{background:rgba(220,60,60,.18);color:var(--sr)}
+#scnp .sp-tally .bl{background:rgba(230,170,30,.22);color:var(--sa)}
+#scnp .sp-tally .mu{background:rgba(124,77,219,.18);color:var(--sv)}
+#scnp .sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.45rem,1fr));gap:.3rem}
+#scnp .sp-grid .g{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:2.7rem;border-radius:9px;border:1.5px solid var(--line);background:var(--head);font-variant-numeric:tabular-nums;animation:spPop .3s ease both}
+#scnp .sp-grid .g i{position:absolute;top:2px;left:4px;font-style:normal;font-size:.55rem;line-height:1;color:var(--mut)}
+#scnp .sp-grid .g b{font-size:1.05rem;line-height:1.1}
+#scnp .sp-grid .g small{position:absolute;bottom:1px;font-size:.55rem;line-height:1;color:var(--sr);font-weight:700}
+#scnp .sp-grid .g.ok{background:rgba(34,160,100,.22);border-color:var(--sg)}
+#scnp .sp-grid .g.no{background:rgba(220,60,60,.2);border-color:var(--sr)}
+#scnp .sp-grid .g.no b{color:var(--sr)}
+#scnp .sp-grid .g.bl{background:rgba(230,170,30,.16);border:1.5px dashed var(--sa);color:var(--sa)}
+#scnp .sp-grid .g.mu{background:rgba(124,77,219,.2);border-color:var(--sv);color:var(--sv)}
+#scnp .sp-grid .g.ok::after,#scnp .sp-grid .g.no::after{position:absolute;top:1px;right:3px;font-size:.62rem;font-weight:800;line-height:1.1}
+#scnp .sp-grid .g.ok::after{content:"\2713";color:var(--sg)}
+#scnp .sp-grid .g.no::after{content:"\2715";color:var(--sr)}
+#scnp .sp-grid .g.fl{box-shadow:0 0 0 2px rgba(230,170,30,.65)}
+#scnp .sp-legend{display:flex;flex-wrap:wrap;gap:.35rem .8rem;font-size:.74rem;color:var(--mut)}
+#scnp .sp-legend span{display:inline-flex;align-items:center;white-space:nowrap}
+#scnp .sp-legend span::before{content:"";flex:none;width:.7rem;height:.7rem;border-radius:3px;margin-right:.35rem;box-sizing:border-box}
+#scnp .sp-legend .k-f::before{border:2px solid rgba(230,170,30,.9)}
+#scnp .sp-legend .k-g::before{border:1.5px solid var(--sg);background:rgba(34,160,100,.22)}
+#scnp .sp-legend .k-r::before{border:1.5px solid var(--sr);background:rgba(220,60,60,.2)}
+#scnp .sp-legend .k-a::before{border:1.5px dashed var(--sa)}
+#scnp .sp-legend .k-v::before{border:1.5px solid var(--sv);background:rgba(124,77,219,.2)}
+#scnp .sp-err{display:flex;gap:.7rem;align-items:flex-start;padding:.8rem;border-radius:12px;background:rgba(220,60,60,.12);color:var(--ink);font-size:.92rem;animation:spUp .3s ease both}
+#scnp .sp-err b{display:block;color:var(--sr);margin-bottom:.15rem}
+#scnp .sp-ft{flex:none;display:flex;flex-direction:column;gap:.6rem;padding:.6rem .9rem max(env(safe-area-inset-bottom,0px),.8rem);border-top:1px solid var(--line);background:var(--card)}
+#scnp .sp-last{display:flex;align-items:center;gap:.6rem;min-height:2.6rem;font-size:.92rem}
+#scnp .sp-last.pop{animation:spPop .4s ease}
+#scnp .sp-lk{flex:none;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--sg);display:flex;align-items:center;justify-content:center}
+#scnp .sp-lk svg{width:.85rem;height:.85rem;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#scnp .sp-lt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+#scnp .sp-lt small{color:var(--mut);font-size:.72rem}
+#scnp .sp-ln{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scnp .sp-lc{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+#scnp .sp-more{flex:none;padding:.15rem .55rem;border-radius:99px;background:var(--head);font-weight:700;font-size:.8rem;font-variant-numeric:tabular-nums}
+#scnp .sp-miss{flex:none;color:var(--sr);font-size:.78rem;font-weight:600}
+#scnp .sp-close{width:100%;min-height:3rem;border-radius:14px;font-size:1rem;font-weight:700}
+@media(min-width:700px){#scnp .sp-in{max-width:38rem}#scnp .sp-grid{grid-template-columns:repeat(10,1fr)}}
+@keyframes spDraw{from{stroke-dashoffset:16}to{stroke-dashoffset:0}}
 .md.vw{max-width:42rem;width:94%;max-height:92vh;overflow:auto}.md.vw img{max-width:100%;height:auto;display:block;margin:.5rem auto}.md.vw pre{white-space:pre-wrap;word-break:break-word;max-height:60vh;overflow:auto;margin:.5rem 0}
 .md input{margin-top:.3rem}.md .bad{display:block;min-height:1.1em;margin-top:.2rem}
 @supports(-webkit-touch-callout:none){input,select,textarea{font-size:16px}}
@@ -1718,7 +1807,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='1.82',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];
+const VER='1.84',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -1933,7 +2022,7 @@ function fidBlobs(B,w,h){const n=w*h,lab=new Uint8Array(n),st=new Int32Array(n),
   /* how solid: pixels / the octagon spanned by the extreme points along the axes and both diagonals (a tilted square fills most of it; a ring, a letter or a frame does not) */
   const m=Math.min(bw,bh),cut=t=>{t=Math.max(0,Math.min(m,t));return t*t/2},oct=bw*bh-cut(s0-(x0+y0))-cut((x1-y0)-d1)-cut((x1+y1)-s1)-cut(d0-(x0-y1));
   if(a<oct*.58)continue;
-  out.push({x:mx+.5,y:my+.5,a,s:Math.sqrt(a)})}
+  out.push({x:mx+.5,y:my+.5,a,s:Math.sqrt(a),x0,y0,x1,y1})}
  return out.sort((p,q)=>q.a-p.a)}
 /* how well four points (TL,TR,BR,BL order) fit the printed corner squares; Infinity when they cannot be the page. skip = a rebuilt corner (its size is unknown) */
 function fidScore(P,W,H,skip,ms,C){const pw=W-20,ph=H-20;
@@ -1952,15 +2041,26 @@ function fidScore(P,W,H,skip,ms,C){const pw=W-20,ph=H-20;
  const mo=Math.min(...o)*.5,ins=q=>{for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)%4];if((b.x-a.x)*(q.y-a.y)-(b.y-a.y)*(q.x-a.x)<=0)return false}return true};
  if(C&&C.filter(q=>!P.includes(q)&&q.a>=mo&&ins(q)).length>=3)return Infinity;
  return 3*Math.abs(asp)+sz/(skip==null?4:3)+Math.abs(Math.log(big/2.25))*.5+(skip==null?0:skip===0?.8:.6)}
-function fidFind(B,w,h,W,H){const A=fidBlobs(B,w,h),C=A.slice(0,24),N=C.length,ms=.4*Math.min(w,h);let best=null,bs=Infinity;
+/* a corner square that touches the edge of the picture (a scan cropped at the paper edge) or is much smaller than it should be is cut off, so its centre is off by a few mm;
+   when exactly one of the four is like that it is rebuilt from the other three, as the far corner of the parallelogram */
+function fidClip(P,W,H,w,h){const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),pw=W-20,ph=H-20,e=[d(P[0],P[1]),d(P[1],P[2]),d(P[2],P[3]),d(P[3],P[0])],
+ k=[(e[0]/pw+e[3]/ph)/2,(e[0]/pw+e[1]/ph)/2,(e[2]/pw+e[1]/ph)/2,(e[2]/pw+e[3]/ph)/2],bad=[];
+ P.forEach((q,i)=>{if(q.x0===undefined)return;const side=Math.min(q.x1-q.x0+1,q.y1-q.y0+1),edge=q.x0<=1||q.y0<=1||q.x1>=w-2||q.y1>=h-2;if(edge||side<.7*(i?8:12)*k[i])bad.push(i)});
+ if(bad.length!==1)return P;const m=bad[0],A=P[(m+1)%4],B=P[(m+2)%4],C=P[(m+3)%4],R=[...P];R[m]={x:A.x+C.x-B.x,y:A.y+C.y-B.y,a:0,s:0,fixed:1};return R}
+/* a rebuilt top-left square can be a few mm off; a pale or half-printed square that did not look big enough is still a better guide when it sits close to the rebuilt spot */
+function fidNear(P,AL,W,H){const k=Math.hypot(P[1].x-P[0].x,P[1].y-P[0].y)/(W-20),mn=.4*Math.min(P[1].a,P[2].a,P[3].a);let b=null;
+ for(const q of AL){if(P.includes(q)||q.a<mn)continue;const d=Math.hypot(q.x-P[0].x,q.y-P[0].y);if(d<9*k&&(!b||q.a>b.a))b=q}
+ return b?[b,P[1],P[2],P[3]]:P}
+function fidFind(B,w,h,W,H){const AL=fidBlobs(B,w,h),C=AL.slice(0,24),N=C.length,ms=.4*Math.min(w,h);let best=null,bs=Infinity;
  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)for(let k=j+1;k<N;k++)for(let l=k+1;l<N;l++){const S=[C[i],C[j],C[k],C[l]],cx=(S[0].x+S[1].x+S[2].x+S[3].x)/4,cy=(S[0].y+S[1].y+S[2].y+S[3].y)/4;
-  S.sort((p,q)=>Math.atan2(p.y-cy,p.x-cx)-Math.atan2(q.y-cy,q.x-cx));let bi=0;for(let q=1;q<4;q++)if(S[q].a>S[bi].a)bi=q;const P=[...S.slice(bi),...S.slice(0,bi)],sc=fidScore(P,W,H,undefined,ms,A);if(sc<bs){bs=sc;best=P}}
- if(best)return best;
+  S.sort((p,q)=>Math.atan2(p.y-cy,p.x-cx)-Math.atan2(q.y-cy,q.x-cx));let bi=0;for(let q=1;q<4;q++)if(S[q].a>S[bi].a)bi=q;const P=[...S.slice(bi),...S.slice(0,bi)],sc=fidScore(P,W,H,undefined,ms,AL);if(sc<bs){bs=sc;best=P}}
+ if(best)return fidClip(best,W,H,w,h);
  /* only three squares seen (a thumb, a clip, the edge of the photo or a pale print hides one): rebuild the fourth as the far corner of the parallelogram */
  const perm=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],N3=Math.min(N,16);
  for(let i=0;i<N3;i++)for(let j=i+1;j<N3;j++)for(let k=j+1;k<N3;k++){const T=[C[i],C[j],C[k]];
   for(let m=0;m<4;m++)for(const pm of perm){const P=[],r=[0,1,2,3].filter(q=>q!=m);r.forEach((q,z)=>P[q]=T[pm[z]]);const A=P[(m+1)%4],Bq=P[(m+2)%4],Cq=P[(m+3)%4];
-   P[m]={x:A.x+Cq.x-Bq.x,y:A.y+Cq.y-Bq.y,a:0,s:0};if(P[m].x<-w*.1||P[m].x>w*1.1||P[m].y<-h*.1||P[m].y>h*1.1)continue;const sc=fidScore(P,W,H,m,ms,A);if(sc<bs){bs=sc;best=P}}}
+   P[m]={x:A.x+Cq.x-Bq.x,y:A.y+Cq.y-Bq.y,a:0,s:0};if(P[m].x<-w*.1||P[m].x>w*1.1||P[m].y<-h*.1||P[m].y>h*1.1)continue;const sc=fidScore(P,W,H,m,ms,AL);if(sc<bs){bs=sc;best=P}}}
+ if(best&&best[0].a===0)best=fidNear(best,AL,W,H);
  return best}
 function readPix(w,h,d,t){const g=new Uint8Array(w*h);for(let i=0;i<w*h;i++)g[i]=d[4*i]*.3+d[4*i+1]*.59+d[4*i+2]*.11;
  const I=new Float64Array((w+1)*(h+1));for(let y=0;y<h;y++){let s=0;for(let x=0;x<w;x++){s+=g[y*w+x];I[(y+1)*(w+1)+x+1]=I[y*(w+1)+x+1]+s}}
@@ -2036,7 +2136,7 @@ function readPix(w,h,d,t){const g=new Uint8Array(w*h);for(let i=0;i<w*h;i++)g[i]
   const fit=(base,dx0,dy0,S,st)=>{let b=[-1,dx0,dy0];for(let dy=dy0-S;dy<=dy0+S;dy+=st)for(let dx=dx0-S;dx<=dx0+S;dx+=st){const s=sc(base,dx,dy);if(s>b[0])b=[s,dx,dy]}return b};
   const rowFit=(y0,cnt)=>{const pts=[];for(let i=0;i<=cnt;i++)for(let q=0;q<10;q++)pts.push([i*7,.3+q*.8]);for(let q=0;q<=cnt*2;q++){pts.push([q*3.5,0]);pts.push([q*3.5,8])}
    let b=fit(pts.map(([a,c])=>hc(20+a,y0+c)),0,0,Math.round(4.5*ppm),2);b=fit(pts.map(([a,c])=>hc(20+a,y0+c)),b[1],b[2],2,1);return b};
-  const k=12,mx=.8,my=.8,cw=Math.round((7-2*mx)*k),ch=Math.round((8-2*my)*k);
+  const k=12,mx=.8,my=.8,mb=.2,cw=Math.round((7-2*mx)*k),ch=Math.round((8-my-mb)*k); /* little room is left under the letters: many people write right down to the bottom line of the box (cleanCell removes the leftover line) */
   const cut=(y0,cnt,kind)=>{const fr=rowFit(y0,cnt),cells=[];
    for(let i=0;i<cnt;i++){const pts=[];for(let q=0;q<10;q++){pts.push([i*7,.5+q*.75]);pts.push([(i+1)*7,.5+q*.75])}for(let q=0;q<8;q++){pts.push([i*7+.5+q*.85,0]);pts.push([i*7+.5+q*.85,8])}
     const f2=fit(pts.map(([a,c])=>hc(20+a,y0+c)),fr[1],fr[2],Math.round(1.3*ppm),1),v=[],a=new Uint8Array(cw*ch);
@@ -2053,7 +2153,7 @@ const loadT=()=>TQ||(TQ=new Promise((ok,no)=>{const e=document.createElement('sc
  for(let i=1;i<tPoolN();i++)Tesseract.createWorker('eng').then(tGive).catch(()=>{});return w}));
 const tTake=async()=>{await loadT();return TP.free.pop()||new Promise(ok=>TP.wait.push(ok))};
 const loadPdf=async()=>{await loadJs('pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';return pdfjsLib};
-const MAXPG=65;
+const MAXPG=65,SCANPX=1600; /* long side of the picture the sheet is read from, in pixels */
 /* keep the screen on while sheets are read: the Android app sets FLAG_KEEP_SCREEN_ON through its bridge; browsers use the Screen Wake Lock API */
 let WAKE=0,WAKEL=null;const wakeReq=async()=>{try{if(!WAKEL&&WAKE&&document.visibilityState=='visible'&&navigator.wakeLock){WAKEL=await navigator.wakeLock.request('screen');WAKEL.addEventListener('release',()=>{WAKEL=null})}}catch(_){WAKEL=null}};
 function keepAwake(on){WAKE=Math.max(0,WAKE+(on?1:-1));const want=WAKE>0;
@@ -2063,7 +2163,7 @@ document.addEventListener('visibilitychange',()=>{if(WAKE)wakeReq()});
 async function pdfPages(file){const pdfjs=await loadPdf(),data=new Uint8Array(await file.arrayBuffer()),doc=await pdfjs.getDocument({data,verbosity:0}).promise,n=doc.numPages,out=[];
  if(n>MAXPG)throw new Error('This PDF has '+n+' pages. Please use at most '+MAXPG+' bubble-sheet pages per upload.');
  /* pages are rendered one at a time when they are read (no JPEG round trip, and only one page in memory) */
- for(let p=1;p<=n;p++)out.push({name:file.name.replace(/\.pdf$/i,'')+' p'+p,page:p,pages:n,load:async()=>{const page=await doc.getPage(p),base=page.getViewport({scale:1}),scale=Math.min(2.2,2000/Math.max(base.width,base.height)),vp=page.getViewport({scale});
+ for(let p=1;p<=n;p++)out.push({name:file.name.replace(/\.pdf$/i,'')+' p'+p,page:p,pages:n,load:async()=>{const page=await doc.getPage(p),base=page.getViewport({scale:1}),scale=Math.min(2.2,SCANPX/Math.max(base.width,base.height)),vp=page.getViewport({scale});
   const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext('2d',{willReadFrequently:true}),viewport:vp}).promise;page.cleanup();return cv}})
  return out}
 async function expandFiles(files){const jobs=[];for(const f of files){const isPdf=/\.pdf$/i.test(f.name)||f.type==='application/pdf';
@@ -2102,7 +2202,7 @@ function montage(rows){if(!rows.length)return'';const s=.7,g=3,cw=rows[0].cells[
   for(let p=0;p<c.cw*c.ch;p++){const v=c.bin[p]?0:255;id.data[4*p]=id.data[4*p+1]=id.data[4*p+2]=v;id.data[4*p+3]=255}tx.putImageData(id,0,0);
   const X=g+i*(cw*s+g),Y=ri*rh+g;x.strokeStyle='#bbb';x.strokeRect(X-1.5,Y-1.5,cw*s+3,ch*s+3);x.drawImage(tc,X,Y,cw*s,ch*s)}));return cv.toDataURL('image/png')}
 /* stage 1 of a sheet: picture -> corner squares -> shaded circles, plus the name-box snapshot (no letter reading yet) */
-async function scanPix(f,t){const src=f.load?await f.load():(f.blob||f);const im=await createImageBitmap(src);if(f.load)src.width=src.height=0;const k=Math.min(1,2000/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0,w,h);im.close&&im.close();
+async function scanPix(f,t){const src=f.load?await f.load():(f.blob||f);const im=await createImageBitmap(src);if(f.load)src.width=src.height=0;const k=Math.min(1,SCANPX/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0,w,h);im.close&&im.close();
  const r=readPix(w,h,cx.getImageData(0,0,w,h).data,t);cv.width=cv.height=0;r.nm=montage(r.rows);return r}
 /* stage 2: the letter boxes. Student number first: when it matches exactly one roster number, that student is used anyway, so the slower name reading is skipped.
    Each row is read as one line, and both name rows go to the reader pool together. */
@@ -2120,37 +2220,65 @@ async function scanNames(r,t){r.txt=[];r.idt='';r.cand=[];const rows=r.rows||[];
 function scanMatch(r,t){r.sg=suggest(r.txt,t.st,r.idt,r.cand);const bi=r.idt&&r.idt.length>=3&&t.st.find(z=>z.sid&&String(z.sid).replace(/\D/g,'')==r.idt),a1=r.sg[0];r.m=bi?bi.id:a1?a1.id:'';r.byId=!!bi;return r}
 /* right / wrong / blank counts of one sheet against the key */
 function scanTally(r,t){const O=obj(t),a=norm(r.ans);let ok=0,no=0,bl=0,mu=0,key=0;O.forEach((o,i)=>{const ch=a[i]||'-';if(ch=='-')bl++;else if(ch=='*')mu++;else if(o.k){if(ch==o.k)ok++;else no++}if(o.k)key++});return{ok,no,bl,mu,key,n:O.length,fl:(r.fl||[]).length}}
-/* full-screen progress while sheets are read: the sheet being read, its steps, the name and closest match, right and wrong answers, and a running list */
+/* full-screen progress while sheets are read: fixed header with progress ring, one card for the sheet being read (steps with check marks, name picture, closest roster matches, score and a coloured answer grid), and a footer that only names the latest finished sheet (+ how many finished before it) */
 function scanUI(t){const el=document.createElement('div');el.id='scnp';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','scnpT');
- el.innerHTML=`<div class=sp-in><div class=sp-hd><div><h2 id=scnpT>Reading answer sheets</h2><p class=sp-sub aria-live=polite>Preparing files…</p></div><button type=button class=sp-stop>Stop</button></div>
-<div class=sp-bar role=progressbar aria-valuemin=0 aria-valuemax=100 aria-valuenow=0><i></i></div>
-<div class="sp-card sp-cur" hidden><div class=sp-file></div><ol class=sp-steps><li data-s=c>Finding the four corner squares</li><li data-s=b>Reading the shaded circles</li><li data-s=n>Reading the name boxes</li><li data-s=m>Matching to the class roster</li></ol>
-<div class=sp-who></div><div class=sp-tally></div><div class="sp-mat"></div></div>
-<div class="sp-card sp-done" hidden><h3>Finished sheets</h3><ul class=sp-log></ul></div>
-<div class=sp-ft hidden><button type=button class="pri sp-close">See results</button></div></div>`;
- document.body.append(el);const q=s=>el.querySelector(s),sub=q('.sp-sub'),bar=q('.sp-bar'),cur=q('.sp-cur'),log=q('.sp-log'),stopB=q('.sp-stop');
- const S={stopped:false,total:0,t0:Date.now(),n:0,closed:false};
+ const DOT='<span class=sp-dot><svg viewBox="0 0 16 16" aria-hidden="true"><path class=c d="M3.5 8.5l3 3 6-6.5"/><path class=x d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></span>',TICK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>';
+ el.innerHTML=`<div class=sp-in><div class=sp-hd><div class=sp-ring aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx=22 cy=22 r=18></circle><circle class=fg cx=22 cy=22 r=18></circle></svg><b>0%</b></div><div class=sp-ht><h2 id=scnpT>Reading answer sheets</h2><p class=sp-sub aria-live=polite>Preparing files…</p></div><button type=button class=sp-stop>Stop</button></div>
+<div class=sp-bar role=progressbar aria-label="Sheets read" aria-valuemin=0 aria-valuemax=100 aria-valuenow=0><i></i></div>
+<div class=sp-main><section class="sp-card sp-cur" hidden><div class=sp-file><span></span><em></em></div>
+<ol class=sp-steps><li data-s=c>${DOT}<span>Squares</span></li><li data-s=b>${DOT}<span>Circles</span></li><li data-s=n>${DOT}<span>Name</span></li><li data-s=m>${DOT}<span>Match</span></li></ol>
+<div class=sp-errw hidden></div>
+<div class="sp-sec sp-s1"><h3>Name on the sheet</h3><div class=sp-snap></div><div class=sp-read></div></div>
+<div class="sp-sec sp-s2"><h3>Closest matches</h3><ul class=sp-mt></ul></div>
+<div class="sp-sec sp-s3"><h3>Score</h3><div class=sp-sc></div></div>
+<div class="sp-sec sp-s4"><h3>Answers</h3><div class=sp-legend></div><div class=sp-grid></div></div></section>
+<section class="sp-card sp-fin" hidden></section></div>
+<div class=sp-ft><div class=sp-last hidden><span class=sp-lk>${TICK}</span><span class=sp-lt><span class=sp-ln></span><small></small></span><span class=sp-lc></span><span class=sp-more></span></div><div class=sp-miss hidden></div><button type=button class="pri sp-close" hidden>See results</button></div></div>`;
+ document.body.append(el);const q=s=>el.querySelector(s),sub=q('.sp-sub'),bar=q('.sp-bar'),ring=q('.sp-ring'),cur=q('.sp-cur'),fin=q('.sp-fin'),stopB=q('.sp-stop'),last=q('.sp-last'),miss=q('.sp-miss');
+ const S={stopped:false,total:0,t0:Date.now(),n:0,ok:0,bad:0,mt:0,closed:false};
  stopB.onclick=()=>{S.stopped=true;stopB.disabled=true;stopB.textContent='Stopping…'};
  const step=(k,cls)=>{const li=q(`.sp-steps li[data-s=${k}]`);if(li)li.className=cls};
  const stuName=id=>{const s=t.st.find(z=>z.id==id);return s?(s.sid?s.sid+' ':'')+s.name:''};
- const tally=r=>{const c=scanTally(r,t);return c.key?`<span class=ok>Correct<b>${c.ok}</b></span><span class=no>Wrong<b>${c.no}</b></span><span>Blank<b>${c.bl}</b></span>${c.mu?`<span>Double marks<b>${c.mu}</b></span>`:''}${c.fl?`<span>To check<b>${c.fl}</b></span>`:''}`:`<span>Answers read<b>${c.n-c.bl}</b></span><span>Blank<b>${c.bl}</b></span><span class=mut>No answer key yet</span>`};
+ const prog=n=>{const pc=S.total?Math.round(n/S.total*100):0;bar.firstElementChild.style.width=pc+'%';bar.setAttribute('aria-valuenow',pc);ring.querySelector('circle.fg').style.strokeDashoffset=String(113.1*(1-pc/100));ring.querySelector('b').textContent=pc+'%'};
+ const sk=(h)=>`<div class=sk style="height:${h}"></div>`,skRows='<li class=sk></li><li class=sk></li><li class=sk></li>';
+ const countUp=(n,node)=>{const t0=performance.now(),d=450,f=now=>{if(!node.isConnected)return;const p=Math.min(1,(now-t0)/d);node.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};node.textContent='0';requestAnimationFrame(f)};
+ const grid=r=>{const O=obj(t),a=norm(r.ans),fl=new Set(r.fl||[]);return O.map((o,i)=>{const ch=a[i]||'-',blank=ch=='-',mu=ch=='*',key=o.k;let cls='g';if(blank)cls+=' bl';else if(mu)cls+=' mu';else if(key)cls+=ch==key?' ok':' no';if(fl.has(o.no))cls+=' fl';
+  const lab='Item '+itemNo(o)+': '+(blank?'blank':mu?'double mark':ch+(key?(ch==key?', correct':', wrong, answer '+key):''));
+  return `<div class="${cls}" style="animation-delay:${Math.min(i,70)*8}ms" role=img aria-label="${esc(lab)}"><i>${itemNo(o)}</i><b>${blank?'–':mu?'••':esc(ch)}</b>${key&&!blank&&!mu&&ch!=key?`<small>${esc(key)}</small>`:''}</div>`}).join('')};
+ const legend=c=>(c.key?'<span class=k-g>Correct</span><span class=k-r>Wrong (small = answer)</span>':'')+'<span class=k-a>Blank</span><span class=k-v>Double</span>'+(c.fl?'<span class=k-f>To check</span>':'');
+ const chip=(cls,label,n,i)=>`<span class="${cls}" style="animation-delay:${i*70}ms">${label}<b>${n}</b></span>`;
+ const score=r=>{const c=scanTally(r,t),big=c.key?c.ok:c.n-c.bl,of=c.key?c.key:c.n;
+  q('.sp-sc').innerHTML=`<div class=sp-score><span class=sp-big></span><span class=sp-of>/ ${of} ${c.key?'correct':'answers read'}</span></div><div class=sp-tally>${c.key?chip('ok','Correct',c.ok,0)+chip('no','Wrong',c.no,1):''}${chip('bl','Blank',c.bl,2)}${c.mu?chip('mu','Double',c.mu,3):''}${c.fl?chip('',' To check',c.fl,4):''}</div>${c.key?'':'<p class="mut sm" style="margin:.5rem 0 0">No answer key yet, so nothing is marked right or wrong.</p>'}`;
+  countUp(big,q('.sp-big'));q('.sp-legend').innerHTML=legend(c);q('.sp-grid').innerHTML=grid(r);return c};
+ const matches=r=>{const rows=(r.sg||[]).filter(x=>t.st.some(z=>z.id==x.id));if(r.m&&!rows.some(x=>x.id==r.m))rows.unshift({id:r.m,sc:1});
+  const old=q('.sp-s2 .sp-none');if(old)old.remove();
+  if(!rows.length){q('.sp-mt').innerHTML='';q('.sp-mt').insertAdjacentHTML('afterend','<div class=sp-none>No close match found. You will choose the student after reading.</div>');return}
+  q('.sp-mt').innerHTML=rows.slice(0,3).map((x,i)=>{const pc=Math.round(x.sc*100),best=x.id==r.m;return `<li class="${best?'best':''}" style="animation-delay:${i*90}ms"><span class=fill data-w="${pc}"></span><span class=tick>${TICK}</span><span class=nm>${esc(stuName(x.id))}</span><span class=pc>${best&&r.byId?'ID match':pc+'%'}</span></li>`}).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>q('.sp-mt').querySelectorAll('.fill').forEach(f=>{f.style.width=f.dataset.w+'%'})))};
+ const latest=(name,detail,file)=>{q('.sp-ln').textContent=name;q('.sp-lt small').textContent=file?'Latest · '+file:'';q('.sp-lc').textContent=detail;const m=q('.sp-more');m.hidden=S.n<2;m.textContent='+'+(S.n-1);m.title=(S.n-1)+' more finished before this one';
+  miss.hidden=!S.bad;miss.textContent=S.bad+(S.bad==1?' sheet':' sheets')+' could not be read';last.hidden=false;last.classList.remove('pop');void last.offsetWidth;last.classList.add('pop')};
  const ui={get stopped(){return S.stopped},
   msg(s){sub.textContent=s},
   total(n){S.total=n},
   start(k,job){S.k=k;const left=S.n?Math.round((Date.now()-S.t0)/S.n*(S.total-k)/1000):0;
-   sub.textContent=`Sheet ${k+1} of ${S.total}`+(left>4?` · about ${left<90?left+' s':Math.round(left/60)+' min'} left`:'');
-   const pc=Math.round(k/S.total*100);bar.firstElementChild.style.width=pc+'%';bar.setAttribute('aria-valuenow',pc);
-   cur.hidden=false;q('.sp-file').textContent=job.name+(job.pages>1?' · page '+job.page+' of '+job.pages:'');
-   ['c','b','n','m'].forEach((s,i)=>step(s,i?'':'on'));q('.sp-who').innerHTML='';q('.sp-tally').innerHTML='';q('.sp-mat').innerHTML=''},
-  pix(r){step('c','ok');step('b','ok');step('n','on');q('.sp-tally').innerHTML=tally(r);q('.sp-mat').innerHTML=scanMat(r,t);
-   q('.sp-who').innerHTML=r.nm?`<img src="${esc(r.nm)}" alt="Name boxes on this sheet">`:''},
-  done(r){step('n',r.rerr?'no':'ok');step('m','ok');const rd=(r.txt||[]).filter(Boolean).join(' / ')+(r.idt?` · No. ${r.idt}`:''),top=(r.sg||[])[0],nm=stuName(r.m);
-   q('.sp-who').insertAdjacentHTML('beforeend',`<div>Read as: <b>${esc(rd||'(nothing readable)')}</b></div><div>Closest match: ${nm?`<b>${esc(nm)}</b> ${r.byId?'(student number)':top?Math.round(top.sc*100)+'%':''}`:'<b>none</b> — choose the student after reading'}</div>${r.rerr?`<div class="warn sm">${esc(r.rerr)}</div>`:''}`);
-   const c=scanTally(r,t);S.n++;log.insertAdjacentHTML('afterbegin',`<li><span>${esc(nm||'Unmatched')} · ${esc(r.file)}</span><span>${c.key?c.ok+' / '+c.key+' correct':(c.n-c.bl)+' answers'}</span></li>`);q('.sp-done').hidden=false},
-  fail(e,k){S.n++;step('c','no');['b','n','m'].forEach(s=>step(s,''));q('.sp-who').innerHTML=`<div class=bad>${esc(e.err)}</div>`;log.insertAdjacentHTML('afterbegin',`<li class=bad><span>${esc(e.file)}</span><span>Not read</span></li>`);q('.sp-done').hidden=false},
+   sub.textContent=`Sheet ${k+1} of ${S.total}`+(left>4?` · about ${left<90?left+' s':Math.round(left/60)+' min'} left`:'');prog(k);
+   cur.hidden=false;cur.classList.remove('in');void cur.offsetWidth;cur.classList.add('in');q('.sp-main').scrollTop=0;
+   q('.sp-file span').textContent=job.name;const em=q('.sp-file em');em.hidden=!(job.pages>1);em.textContent=job.page+' / '+job.pages;
+   ['c','b','n','m'].forEach((s,i)=>step(s,i?'':'on'));q('.sp-errw').hidden=true;['.sp-s1','.sp-s2','.sp-s3','.sp-s4'].forEach(s=>q(s).hidden=false);
+   q('.sp-snap').innerHTML=sk('3.6rem');q('.sp-read').innerHTML='<span class=sp-dots>Looking at the sheet</span>';
+   q('.sp-s2 .sp-none')&&q('.sp-s2 .sp-none').remove();q('.sp-mt').innerHTML=skRows;q('.sp-sc').innerHTML=sk('4.2rem');q('.sp-legend').innerHTML='';q('.sp-grid').innerHTML=sk('9rem').replace('class=sk','class="sk" style="grid-column:1/-1;border-radius:12px"')},
+  pix(r){step('c','ok');step('b','ok');step('n','on');q('.sp-snap').innerHTML=r.nm?`<img src="${esc(r.nm)}" alt="Name boxes on this sheet">`:'';q('.sp-read').innerHTML='<span class=sp-dots>Reading the letters</span>';score(r)},
+  done(r){step('n',r.rerr?'no':'ok');step('m','ok');const rd=(r.txt||[]).filter(Boolean).join(' / ')+(r.idt?` · No. ${r.idt}`:''),nm=stuName(r.m),c=scanTally(r,t);
+   q('.sp-read').innerHTML=`Read as <b>${esc(rd||'(nothing readable)')}</b>${r.rerr?`<div class="warn sm">${esc(r.rerr)}</div>`:''}`;matches(r);
+   S.n++;S.ok++;if(r.m)S.mt++;latest(nm||'Unmatched sheet',c.key?c.ok+' / '+c.key:(c.n-c.bl)+' read',r.file);prog(S.n)},
+  fail(e){S.n++;S.bad++;step('c','no');['b','n','m'].forEach(s=>step(s,''));['.sp-s1','.sp-s2','.sp-s3','.sp-s4'].forEach(s=>q(s).hidden=true);
+   const w=q('.sp-errw');w.hidden=false;w.innerHTML=`<div class=sp-err><div><b>This sheet could not be read</b>${esc(e.err)}</div></div>`;
+   miss.hidden=false;miss.textContent=S.bad+(S.bad==1?' sheet':' sheets')+' could not be read';if(S.ok){const m=q('.sp-more');m.hidden=S.n<2;m.textContent='+'+(S.n-1)}prog(S.n)},
   hold:ms=>new Promise(ok=>setTimeout(ok,S.stopped?0:ms)),
-  finish(read,bad,total,stopped){bar.firstElementChild.style.width='100%';bar.setAttribute('aria-valuenow',100);cur.hidden=true;stopB.hidden=true;q('.sp-ft').hidden=false;
-   sub.textContent=(stopped?`Stopped — ${read+bad} of ${total} read`:`Done — ${total} sheet${total==1?'':'s'}`)+(bad?` · ${bad} could not be read (retake those)`:'');q('.sp-close').focus()},
+  finish(read,bad,total,stopped){prog(read+bad);if(!stopped)prog(S.total);bar.classList.add('done');ring.classList.add('done');cur.hidden=true;stopB.hidden=true;fin.hidden=false;fin.classList.remove('in');void fin.offsetWidth;fin.classList.add('in');
+   fin.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;padding:.6rem 0"><span class=sp-dot style="width:4rem;height:4rem;background:var(--sg);border-color:var(--sg);animation:spPop .5s ease"><svg viewBox="0 0 16 16" style="width:2.4rem;height:2.4rem"><path class=c d="M3.5 8.5l3 3 6-6.5" style="stroke-dashoffset:0;stroke-dasharray:16;animation:spDraw .6s .2s ease both"/></svg></span>
+<b style="font-size:1.2rem">${stopped?'Stopped':'All done'}</b><span class=mut>${read} of ${total} sheet${total==1?'':'s'} read${S.mt?` · ${S.mt} matched to a student`:''}${read>S.mt?` · ${read-S.mt} to match by hand`:''}</span>${bad?`<span class=bad>${bad} could not be read. Retake those pictures.</span>`:''}</div>`;
+   sub.textContent=(stopped?`Stopped · ${read+bad} of ${total}`:`Finished · ${total} sheet${total==1?'':'s'}`);stopB.hidden=true;q('.sp-close').hidden=false;q('.sp-close').focus()},
   close(){if(S.closed)return;S.closed=true;el.remove()},
   whenClosed:()=>new Promise(ok=>{q('.sp-close').onclick=()=>{ui.close();ok()}})};
  return ui}
@@ -2348,7 +2476,7 @@ ${st('7. Distracters','<div class=w><table><tr><th>Option<th>UG<th>LG<th>All N<t
 function vIa(t){const h=vIa0(t),c=calc(t),N=c.R.length;if(N<2)return h;const n=Math.max(1,Math.round(N*t.gp/100));return h+vWork(t,c,ia(t,c,n),n,N)}
 function wireDz(){const dz=$('#dz'),fl=$('#fl'),dzf=$('#dzf');if(!dz||!fl||dz.dataset.wired)return;dz.dataset.wired='1';
  const list=()=>{const n=fl.files?fl.files.length:0;dzf.innerHTML=n?('<b>'+n+'</b> file'+(n>1?'s':'')+' selected — '+[...fl.files].slice(0,4).map(f=>f.name).join(', ')+(n>4?'…':'')):'';};
- fl.addEventListener('change',list);
+ fl.addEventListener('change',list);fl.addEventListener('change',()=>{if(fl.files.length)loadT().catch(()=>{})}); /* start loading the name reader while the person is still looking at the file list */
  ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('drag')}));
  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('drag')}));
  dz.addEventListener('drop',e=>{const dt=e.dataTransfer;if(!dt||!dt.files||!dt.files.length)return;const buf=new DataTransfer();[...dt.files].forEach(f=>buf.items.add(f));fl.files=buf.files;list()});
@@ -2490,7 +2618,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-xa]'
  }
  if(a=='scan'){const fs=[...($('#fl')||{files:[]}).files];if(!fs.length){ctx.toast('Choose one or more sheet images or a PDF first.');return}
   if(ctx.route){if(!(await ctx.route()))return;t=ctx.d}
-  keepAwake(true);const ui=scanUI(t);let shown=false,woke=true;
+  keepAwake(true);const ui=scanUI(t);let shown=false,woke=true;loadT().catch(()=>{}); /* download the name reader while the pages are being prepared */
   try{const jobs=await expandFiles(fs);const total=jobs.length;if(!total){ctx.toast('No pages found.');return}ui.total(total);
    /* while one sheet's name boxes are with the reader pool, the next sheet's picture and circles are already being worked out */
    const prep=job=>scanPix(job,t).then(r=>({r}),x=>({x})),paint=()=>new Promise(ok=>requestAnimationFrame(()=>setTimeout(ok,0)));
@@ -2503,7 +2631,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-xa]'
     if(k+1<total&&!ui.stopped)nx=prep(jobs[k+1]);
     await names;scanMatch(r,t);SC.push(r);good++;ui.done(r);
     const s1=$('#sst');if(s1)s1.textContent='Read '+(k+1)+' of '+total+'…';
-    await ui.hold(450)}
+    await ui.hold(300)}
    const s2=$('#sst');if(s2)s2.textContent=(ui.stopped?'Stopped — '+(good+bad)+' of ':'Done — ')+total+' page(s).';
    ui.finish(good,bad,total,ui.stopped&&good+bad<total);shown=true;keepAwake(false);woke=false;fin();await ui.whenClosed()}
   catch(x){ctx.toast(x.message||String(x))}finally{if(woke)keepAwake(false);if(!shown)ui.close()}fin();return}
