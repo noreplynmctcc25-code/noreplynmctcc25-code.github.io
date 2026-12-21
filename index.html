@@ -1885,6 +1885,29 @@ header{justify-content:space-between}
 .tb-pop button:hover{background:color-mix(in srgb,var(--pri) 8%,transparent)}
 .comp-pct{font-size:.75rem;color:var(--mut);margin-left:.35rem;font-variant-numeric:tabular-nums}
 @media(max-width:1080px){.home-split{grid-template-columns:1fr}.home-rail{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:1rem}}
+/* v1.92: desktop top-tabs navigation & full-width clean layout */
+@media(min-width:900px){
+ body{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}
+ header{grid-column:1/-1;grid-row:1}
+ nav{grid-column:1/-1;grid-row:2;position:sticky;top:var(--hdh,0px)!important;z-index:22;display:flex;align-items:center;gap:.2rem;flex-wrap:wrap;overflow:visible!important;max-height:none!important;padding:0 1.5rem;border-right:0;border-bottom:1px solid var(--line);background:var(--card)}
+ main{grid-column:1/-1;grid-row:3;max-width:1440px;margin:0 auto;padding:1.25rem 1.75rem}
+ nav .grp.nd{display:none!important}
+ nav .grp.nm2{display:block}
+ nav .pop-bar,nav .pop-hd{display:none}
+ nav .grp{position:relative}
+ nav .grp>.mt{width:auto;border-radius:0;border-bottom:2px solid transparent;padding:.65rem .72rem;margin:0;font-size:.86rem;font-weight:600;color:var(--mut);gap:.38rem}
+ nav .grp>.mt.on{background:transparent;color:var(--ink);border-bottom-color:var(--acc,var(--pri));box-shadow:none}
+ nav .grp>.mt:hover:not(.on){background:color-mix(in srgb,var(--pri) 6%,transparent);color:var(--ink)}
+ nav .grp>.subs{display:none!important;position:absolute;top:100%;left:0;min-width:15.5rem;max-height:72vh;overflow:auto;margin:0;padding:.4rem;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:45;opacity:1;border-left:1px solid var(--line)}
+ nav .grp:hover>.subs,nav .grp:focus-within>.subs{display:block!important}
+ nav .grp.nm2>.subs{left:auto;right:0}
+ nav .grp.nm2 .updb,nav .grp.nm2 .in>small.mut{display:none!important}
+ nav .cs{display:flex;align-items:center;gap:.35rem;margin:0 .25rem 0 .15rem;padding:0}
+ nav .cs>small{display:none}
+ nav .cs .chs{max-width:13.5rem;padding:.35rem .65rem;border:1px solid var(--line);border-radius:6px;background:var(--field);font-size:.83rem;font-weight:600}
+ nav .navft{margin-left:auto;flex-direction:row;align-items:center;gap:.35rem;margin-top:0;padding:0;border-top:0}
+ nav .navft button{padding:.32rem .55rem;font-size:.8rem;min-height:32px}
+}
 @media(max-width:899px),(hover:none) and (pointer:coarse) and (max-height:540px){
  .hd-mid{order:3;flex:1 0 100%;padding:.35rem 0 0;justify-content:stretch}
  .hd-sbtn{width:100%;justify-content:center}
@@ -1909,7 +1932,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='1.91',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='name';
+const VER='1.92',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='name';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3508,7 +3531,7 @@ function navHtml(c){if(view=='tests'&&mob()){const tc=tbCls(),op=!!(tc&&tbAll(tc
  {const G2=[['more','dots','More',[...(c?[['cal','Calendar','cal'],['notes','Notes','note'],['tests','Tests','quiz'],['syl','Syllabus','filec'],['perf','Performance','chart'],['srec','Student records','mail'],['compare','Compare','grid'],['ai','Assistant','chat'],['set','Rules','sliders']]:mob()?[['notes','Notes','note']]:[]),['diary','Diary','pencil'],['dsh','Dept. head','users'],...(isHead()?[['dept','Department','award']]:[])]]];
   if(pop)a.push('<div class=pop-bk data-a=popclose aria-hidden=true></div>');
   G2.forEach(([id,ic,l,it])=>a.push(`<div class="grp nm2 ${pop==id?'pop':''}"><button data-a=mpop data-val=${id} class="mt ${it.some(x=>x[0]==view)?'on':''}" aria-expanded="${pop==id}">${I(ic)}<span>${l}</span></button><div class=subs><div class=pop-bar></div><div class=pop-hd><b>${l}</b><button type=button class=pop-close data-a=popclose aria-label="Close menu">${I('x')}</button></div><div class=in>${(id=='prelim'||id=='midterm'||id=='final')?`<button data-v=${id} data-comp=list class="cb ${view==id&&comp=='list'?'on':''}"><span class=ci>${I('layers')}All components</span></button>`:''}${it.map(([k,n,i2])=>`<button data-v=${k} class="cb ${view==k?'on':''}"><span class=ci>${I(i2)}${n}</span></button>`).join('')}${id=='more'?`<button data-a=about class="cb"><span class=ci>${I('info')}About gradü</span></button><button data-a=upd class="cb updb"><span class=ci>${I('refresh')}Update app</span></button><small class=mut style="display:block;padding:.2rem .8rem">v ${VER}</small>`:''}</div></div></div>`))}
- if(view=='home'||view=='compare')a.push(miniCal());
+ if(mob()&&(view=='home'||view=='compare'))a.push(miniCal());
 a.push('<div class="navft dk"><button data-a=upd title="Update app" aria-label="Update app">'+I('refresh')+'<span>Update</span></button><button data-a=about class=abtb title="About gradü" aria-label="About gradü">'+I('info')+'</button><small class=mut>v '+VER+'</small></div>');
  return a.join('')}
 const COLOR_PAIRS=[
@@ -3572,7 +3595,7 @@ function homeV(){const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good 
  const hero=`<div class=hhero><div class=hhero-l>${avImg('avl')}<div><h1>${g}${n?', '+esc(n):''}</h1><p>${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}${L.length?' · '+L.length+' active class'+(L.length==1?'':'es'):''}</p></div></div><div class=hhero-r>${C()?'':`<button data-a=cimp>${I('upload')}Import</button>`}<button class=pri data-a=addclass>${I('plus')}New class</button></div></div>`;
  const clsBlock=(L.length||ARC.length)?hBar()+`<div class=cls-list data-sqc=hc>${HL.map(x=>{const q=clsSum(x),dr=x.students.filter(u=>u.drop).length;return `<div class="cls-row${x.arch?' harc':''}" style="${clsLook(x)}" data-q="${esc([cname(x),x.meta.title,sOf(x),aOf(x)].join(' ').toLowerCase())}"><button type=button class=cls-row-main data-a=open data-id=${x.id} aria-label="Open ${esc(cname(x))}"><span class=cls-row-title><b>${esc(cname(x))} ${lkChips(x)}</b><small>${esc(x.meta.title)} · ${esc([sOf(x),aOf(x)&&'A.Y. '+aOf(x)].filter(Boolean).join(' · '))}</small></span><span class=hcn title="${x.students.length} students">${I('users')} ${x.students.length}${dr?` · ${dr} drop`:''}</span></button>${q.n?`<button type=button class=cls-row-stats data-a=openp data-id=${x.id} title="Open performance"><span>Avg <b>${g1(q.avg)}</b></span><span>${Math.round(q.pass*100)}% passing</span>${q.risk?`<span class=warn><b>${q.risk}</b> at risk</span>`:''}${q.fail?`<span class=bad><b>${q.fail}</b> failing</span>`:''}</button>`:`<small class=mut>No grades yet</small>`}</div>`}).join('')}</div><p class="mut sfe" data-sqe=hc ${HL.length?'hidden':''}>${HL.length?'No classes match your search.':HF=='arch'?'No archived classes.':'No classes in this filter.'}</p>`:`<div class="card empty"><span class="ic big">${I('book')}</span><h3>No classes yet</h3><p class=mut>Create a class first. Every detail is required before it is saved.</p><button class=pri data-a=addclass>${I('plus')}New class</button></div>`;
  const mobAct=C()?'':`<div class="bar home-actions${mob()?' mo':''}" style="margin-top:.6rem">${mob()?`<button data-a=upd>${I('refresh')}Update</button><button data-a=about>${I('info')}About</button><span class=mut>v ${VER}</span>`:''}</div>`;
- if(!mob()&&L.length)return hero+`<div class=home-split><div class=home-main>${hRowW(L)}${clsBlock}</div><aside class=home-rail aria-label="Schedule and deadlines">${upcomingCard()}${dlCard()}</aside></div>`;
+ if(!mob()&&L.length)return hero+`<div class=home-split><div class=home-main>${hRowW(L)}${clsBlock}</div><aside class=home-rail aria-label="Schedule and deadlines">${miniCal()}${upcomingCard()}${dlCard()}</aside></div>`;
  return hero+(L.length?homeStrip(L)+hDash(L)+dlCard():'')+clsBlock+mobAct}
 /* ---------- views ---------- */
 /* a new class, tab, component or sub-component always opens at the top */
