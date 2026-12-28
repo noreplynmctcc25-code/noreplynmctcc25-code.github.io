@@ -1913,6 +1913,7 @@ header{justify-content:space-between}
  .hd-tab>button.on{color:var(--ink)!important;border-bottom-color:var(--acc,var(--pri))!important}
  .hd-tab .hd-dd{display:none;position:absolute;top:100%;left:0;min-width:17rem;max-height:70vh;overflow:auto;padding:.35rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:50}
  .hd-tab:hover>.hd-dd,.hd-tab:focus-within>.hd-dd{display:block}
+ .hd-nav:hover .hd-tab:not(:hover)>.hd-dd{display:none}
  .hd-dd button{width:100%;justify-content:flex-start;text-align:left;border:0!important;background:transparent!important;color:var(--ink)!important;padding:.45rem .65rem!important;border-radius:6px!important;font-size:.85rem;font-weight:600;box-shadow:none!important;white-space:nowrap}
  .hd-dd button.hd-dd-sub{padding-left:1.55rem!important;font-weight:500}
  .hd-dd-grp{padding:.42rem .65rem .18rem;font-size:.76rem;font-weight:700;color:var(--mut);white-space:nowrap}
@@ -2129,7 +2130,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.36',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.37',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -5512,6 +5513,7 @@ function pasteGrid(c,el,R){const row0=el.closest('tr,.qr'),ctl=r=>[...r.querySel
    else if(x.type=='number'){const p=pn(v);if(p===null)return;x.value=p;x.dispatchEvent(new Event('input',{bubbles:true}));n++}
    else{x.value=v.trim();x.dispatchEvent(new Event('input',{bubbles:true}));n++}})}
  if(mod){mark(c);keep()}if(n||skipD)toast(`Pasted ${n} cell${n==1?'':'s'}`+(skipD?` · ${skipD} dropped student${skipD==1?'':'s'} skipped`:''))}
+document.addEventListener('mouseover',e=>{const t=e.target&&e.target.closest&&e.target.closest('#hd .hd-tab,#hd .hd-cls');if(!t)return;const a=document.activeElement;if(a&&a!==t&&!t.contains(a)&&a.closest&&a.closest('#hd .hd-tab'))a.blur()});
 document.addEventListener('copy',e=>{const el=e.target;if(el&&el.matches&&el.matches('select[data-ga]')&&e.clipboardData){e.preventDefault();e.clipboardData.setData('text/plain',el.value||'')}});
 document.addEventListener('paste',e=>{const c=C(),el=e.target;if(!c||!el||!el.matches)return;
  const t=(e.clipboardData||window.clipboardData||{getData:()=>''}).getData('text');if(t&&el.matches('input[data-s$="|email"]')&&(view=='students'||view=='srec')){const L=mailList(t);if(L.length>1){e.preventDefault();return pasteMail(c,el,L)}}
