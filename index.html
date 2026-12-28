@@ -518,12 +518,12 @@ button.has{position:relative}button.has::after{content:"";position:absolute;top:
 .pind{display:block;font-size:.72rem;color:var(--mut);font-weight:400;letter-spacing:.02em}.pind b{color:var(--ink)}
 .qpk{position:relative;flex:1;min-width:0}.qpk .qlab{display:block;padding:.55rem 1.7rem .55rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--card);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qpk::after{content:"▾";position:absolute;right:.65rem;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--mut)}.qpk select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .nmb{display:none;white-space:nowrap}
-.nmt .nms{display:none}.sb2{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.5rem;margin:.2rem 0 .6rem}.sb2 h2{margin:0}.sb2 .sbb{display:flex;gap:.4rem;margin-left:auto}.sum-ctrl{margin-left:auto;display:flex;flex-direction:column;align-items:stretch;gap:.4rem}.sum-ctrl .sbb{margin-left:0}.sum-ctrl .stuf-inp{width:100%;min-width:0}
+.nmt .nms{display:none}.sb2{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.2rem 0 .6rem}.sb2 h2{margin:0}.sb2 .stuf-inp{width:min(13.5rem,100%);min-height:2.2rem}.sb2 .sbb{display:flex;gap:.4rem;margin-left:auto}
 .revh h2{margin:0}.revh{gap:.45rem}.revh .stuf-inp{width:min(13.5rem,100%);min-height:2.2rem}.revh-acts{display:flex;align-items:center;gap:.4rem;margin-left:auto;flex-wrap:wrap}
 @media(max-width:899px),(hover:none) and (pointer:coarse) and (max-height:540px){
 .nmb{display:inline-flex;gap:.2rem;margin-left:.3rem;vertical-align:middle}
 .nmt:not(.full) .nms{display:inline}.nmt:not(.full) .nmf{display:none}.nmt.full .nms{display:none}
-.sb2 h2{flex-basis:100%}.sb2 .sbb{margin-left:0;flex-wrap:nowrap}.sum-ctrl{margin-left:0;width:100%}
+.sb2 h2{flex-basis:100%}.sb2 .sbb{margin-left:0;flex-wrap:nowrap}
 .qr input,.qd input,.qd select,.cfg input,.cfg select{border-radius:0!important;background:transparent;box-shadow:none}
 .qr input{border:0;border-left:1px solid var(--line);align-self:stretch}.qr{padding-top:0;padding-bottom:0}.qr>span{padding:.55rem 0}
 .qd input,.qd select,.cfg input,.cfg select{border:1px solid var(--line)}
@@ -2133,7 +2133,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.42',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.43',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -4109,7 +4109,7 @@ function termV(c,t){const T=c.terms[t];let cp=null,s=null;if(comp!='rev'&&comp!=
   function termV0(c,t){const T=c.terms[t],lab=TERMS.find(x=>x[0]==t)[1];
  if(comp=='list')return compListV(c,t);
  if(comp=='rev')return revV(c,t);
- if(comp=='sum')return `<div class=sb2><h2>${lab} · Summary</h2><div class=sum-ctrl><input class=stuf-inp type=search data-stuf=1 value="${esc(stuQ)}" placeholder="Filter student by name…" aria-label="Filter student by name"><div class=sbb><button data-a=sortstu title="Sort students" aria-label="Sort students">${I('sort')}</button><button data-a=prn data-pt=${t} data-k=rec title="Print class record" aria-label="Print class record">${I('printer')}Class record</button><button data-a=prn data-pt=${t} data-k=gs title="Print grade sheet" aria-label="Print grade sheet">${I('printer')}Grade sheet</button></div></div></div>`+sumV(c,t);
+ if(comp=='sum')return `<div class=sb2><h2>${lab} · Summary</h2><input class=stuf-inp type=search data-stuf=1 value="${esc(stuQ)}" placeholder="Filter student by name…" aria-label="Filter student by name"><div class=sbb><button data-a=sortstu title="Sort students" aria-label="Sort students">${I('sort')}</button><button data-a=prn data-pt=${t} data-k=rec title="Print class record" aria-label="Print class record">${I('printer')}Class record</button><button data-a=prn data-pt=${t} data-k=gs title="Print grade sheet" aria-label="Print grade sheet">${I('printer')}Grade sheet</button></div></div>`+sumV(c,t);
  let cp,s;T.comps.forEach(x=>x.subs.forEach(y=>{if(y.id==comp){cp=x;s=y}}));
  if(!s){comp=T.comps[0].subs[0].id;return termV0(c,t)}
  if(mode()=='quick')return quickV(c,t,cp,s);
