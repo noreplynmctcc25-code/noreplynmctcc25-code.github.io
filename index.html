@@ -1974,6 +1974,12 @@ header{justify-content:space-between}
 .home-rail>.card,.home-rail>.upcoming-card{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:1rem 1.1rem!important;margin:0!important;box-shadow:none!important}
 .sched-hd{display:flex;align-items:center;gap:.5rem;margin:0 0 .15rem;font-size:1.05rem;font-weight:700;cursor:pointer}
 .sched-scroll{max-height:245px;overflow-y:auto;padding-right:.25rem;margin-top:.35rem}
+.home-bot3 .mcal{margin:0;padding:0;border:0;background:transparent}
+.home-bot3 .mcal .mdy{padding:0;border:0;border-radius:50%;background:transparent}
+.home-bot3 .mcal .mdy.td{border:2px solid var(--pri)}
+.home-bot3 .mcal .mdy.hol,.home-bot3 .mcal .wd:first-child{color:var(--bad,#dc2626)}
+.home-bot3 .mcal .mdy.hol.o{color:var(--bad,#dc2626);opacity:.45}
+.home-bot3 .mcal .dots{top:3px;right:3px;bottom:auto;left:auto;justify-content:flex-end}
 .sched-day{margin:.7rem 0 .25rem;font-size:.8rem;font-weight:700;color:var(--acc,#D97706)}
 .sched-item{padding:.38rem 0;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
 .sched-item:last-child{border-bottom:0}
@@ -2004,7 +2010,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='1.99',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.00',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3650,8 +3656,9 @@ function clsLook(x){const o=x.th||{},H=HM.find(h=>h[0]==(o.harm||''))||(!(o.sch|
  const _ink=(.2126*_lum[0]+.7152*_lum[1]+.0722*_lum[2])<=.28?'#ffffff':'#14121a';
  return `--cp:${p};--cp-ink:${_ink};--cs:${s2};--ct:${esc(tile)};--cw:${(P&&P[3])||160}px;--ch:${(P&&P[4])||160}px`}
 const onCol=()=>{try{let h=pcol('sch').replace('#','');if(h.length==3)h=h.replace(/./g,'$&$&');let c=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));if(document.documentElement.dataset.dark=='1')c=c.map(v=>v*.62+255*.38);const l=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}),L=.2126*l[0]+.7152*l[1]+.0722*l[2];return L<=.179?'#ffffff':'#111827'}catch(_){return'#ffffff'}};
-function miniCal(){const y=calM.getFullYear(),mo=calM.getMonth(),st=calAdd(new Date(y,mo,1),-new Date(y,mo,1).getDay()),ev=calEvents(st,calAdd(st,41)),by={},td=ymd(new Date()),KL={class:'Class',due:'Due',task:'Task',dept:'Dept. deadline'};ev.forEach(e=>{if(!e.skip)(by[e.d]=by[e.d]||[]).push(e)});
- const cells=Array.from({length:42},(_,i)=>{const d=calAdd(st,i),k=ymd(d),L=by[k]||[],kinds=[...new Set(L.map(e=>e.k))],tip=L.map(e=>(e.tm?t12(e.tm)+' ':'')+e.t+' ('+KL[e.k]+')').join('\n');return `<button class="mdy ${d.getMonth()!=mo?'o':''} ${k==td?'td':''} ${k==calSel&&view=='cal'?'sel':''}" data-cl=mday data-d=${k} ${tip?`data-tip="${esc(tip)}" aria-label="${esc(k+': '+tip)}"`:''}>${d.getDate()}<span class=dots>${kinds.map(q=>`<i class=k${q}></i>`).join('')}</span></button>`}).join('');
+function phHoliday(d){const m=d.getMonth()+1,dy=d.getDate(),mmdd=pd(m)+'-'+pd(dy),F={'01-01':"New Year's Day",'02-25':'EDSA People Power Anniversary','04-09':'Araw ng Kagitingan','05-01':'Labor Day','06-12':'Independence Day','08-21':'Ninoy Aquino Day','11-01':"All Saints' Day",'11-02':"All Souls' Day",'11-30':'Bonifacio Day','12-08':'Feast of the Immaculate Conception','12-24':'Christmas Eve','12-25':'Christmas Day','12-30':'Rizal Day','12-31':"New Year's Eve"};if(F[mmdd])return F[mmdd];if(m==8&&d.getDay()==1&&dy>=25)return'National Heroes Day';return''}
+function miniCal(){const y=calM.getFullYear(),mo=calM.getMonth(),fd0=new Date(y,mo,1).getDay(),dim=new Date(y,mo+1,0).getDate(),cnt=Math.min(35,Math.ceil((fd0+dim)/7)*7),st=calAdd(new Date(y,mo,1),-fd0),ev=calEvents(st,calAdd(st,cnt-1)),by={},td=ymd(new Date()),KL={class:'Class',due:'Due',task:'Task',dept:'Dept. deadline'};ev.forEach(e=>{if(!e.skip)(by[e.d]=by[e.d]||[]).push(e)});
+ const cells=Array.from({length:cnt},(_,i)=>{const d=calAdd(st,i),k=ymd(d),L=by[k]||[],kinds=[...new Set(L.map(e=>e.k))],hol=phHoliday(d),isHol=d.getDay()==0||!!hol,tip=[hol,L.map(e=>(e.tm?t12(e.tm)+' ':'')+e.t+' ('+KL[e.k]+')').join('\n')].filter(Boolean).join('\n');return `<button class="mdy ${d.getMonth()!=mo?'o':''} ${k==td?'td':''} ${isHol?'hol':''} ${k==calSel&&view=='cal'?'sel':''}" data-cl=mday data-d=${k} ${tip?`data-tip="${esc(tip)}" aria-label="${esc(k+': '+tip)}"`:''}>${d.getDate()}<span class=dots>${kinds.map(q=>`<i class=k${q}></i>`).join('')}</span></button>`}).join('');
  return `<div class="mcal dk" style="--mcf:${onCol()}"><div class=mh><button data-cl=prev aria-label="Previous month">${I('left')}</button><b>${calM.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</b><button data-cl=next aria-label="Next month">${I('right')}</button></div><div class=mg>${['S','M','T','W','T','F','S'].map(x=>`<span class=wd>${x}</span>`).join('')}${cells}</div></div>`}
 const secOfC=c=>{const raw=String((c.meta||{}).section||'').trim(),t=raw.split(/[\s\-–_]+/).filter(Boolean),i=t.findIndex(x=>/\d/.test(x));let r=i>=0?t.slice(i+1):t.length>1?t.slice(1):t;r=r.filter(x=>!/^(year|yr)\.?$/i.test(x));return (r.length?r.join(' '):raw)};
 const evKind=e=>e.k=='class'?'Class':e.k=='test'?'Test':e.k=='due'?(e.ty||'Due'):e.k=='task'?'Task':'Deadline';
