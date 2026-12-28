@@ -1889,7 +1889,7 @@ header{justify-content:space-between}
 @media(min-width:900px){
  body{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}
  header{grid-column:1/-1;grid-row:1}
- nav{grid-column:1/-1;grid-row:2;position:sticky;top:0!important;z-index:22;display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;overflow:visible!important;max-height:none!important;padding:0 1.5rem;border-right:0;border-bottom:1px solid var(--line);background:var(--card)}
+ nav{grid-column:1/-1;grid-row:2;position:sticky;top:var(--hdh,0px)!important;z-index:25;display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;overflow:visible!important;max-height:none!important;padding:0 1.5rem;border-right:0;border-bottom:1px solid var(--line);background:var(--card)}
  main{grid-column:1/-1;grid-row:3;max-width:1440px;margin:0 auto;padding:1.35rem 2rem}
  nav .grp.nd{display:none!important}
  nav .grp.nm2{display:block}
@@ -1908,30 +1908,53 @@ header{justify-content:space-between}
  nav .navft{margin-left:auto;flex-direction:row;align-items:center;gap:.35rem;margin-top:0;padding:0;border-top:0}
  nav .navft button{padding:.32rem .55rem;font-size:.8rem;min-height:32px}
 }
-/* v1.93: new design action-first hero, bold KPIs, and class cards */
-.hhero-bold{display:flex;flex-wrap:wrap;gap:1.5rem 2.25rem;align-items:flex-end;margin:.25rem 0 1.4rem;padding-bottom:1.15rem;border-bottom:1px solid var(--line)}
+/* v1.94: Screenshot 1 solid class cards, bold hero + KPIs, 3-way pill sort, bottom 3-card row & right schedule rail */
+.hhero-bold{display:flex;flex-wrap:wrap;gap:1.5rem 2.25rem;align-items:flex-end;margin:.2rem 0 1.35rem}
 .hhero-lead{flex:1 1 22rem;min-width:0}
-.hhero-date{font-size:.94rem;color:var(--mut);font-weight:500}
-.hhero-bold h1{margin:.25rem 0 0;font-size:clamp(2rem,4vw,3.35rem);line-height:1.04;letter-spacing:-.03em;font-weight:800;color:var(--ink)}
+.hhero-date{font-size:.96rem;color:var(--mut);font-weight:500}
+.hhero-bold h1{margin:.25rem 0 0;font-size:clamp(2.1rem,4.2vw,3.6rem);line-height:1.03;letter-spacing:-.03em;font-weight:800;color:var(--ink)}
 .hhero-sub{margin:.45rem 0 0;font-size:1rem;color:var(--mut)}
 .hhero-kpis{display:flex;flex-wrap:wrap;gap:1.25rem 1.85rem;align-items:flex-end}
-.hkpi b{display:block;font-size:clamp(1.75rem,2.6vw,2.35rem);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.hkpi b{display:block;font-size:clamp(1.85rem,2.7vw,2.5rem);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
 .hkpi small{display:block;font-size:.78rem;color:var(--mut);margin-top:.25rem;line-height:1.3}
 .hkpi small em{font-style:normal;color:var(--acc,#D97706);font-weight:700}
-.cls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.95rem}
-.cls-card{display:flex;flex-direction:column;gap:.35rem;padding:1.1rem;min-height:198px;border:1px solid var(--line);border-top:4px solid var(--cp,var(--pri));border-radius:14px;background:color-mix(in srgb,var(--cp,var(--pri)) 7%,var(--card));color:var(--ink);text-align:left;cursor:pointer;transition:transform .18s cubic-bezier(.4,0,.2,1),border-color .18s cubic-bezier(.4,0,.2,1),box-shadow .18s cubic-bezier(.4,0,.2,1)}
-.cls-card:hover{transform:translateY(-2px);border-color:var(--cp,var(--pri));box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.hscope-bold{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin:0 0 .9rem}
+.hscope-bold h2{margin:0 auto 0 0;font-size:1.45rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.hscope-pills{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.hscope-pills button{border-radius:999px;min-height:36px;padding:0 .9rem;font-size:.82rem;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--mut)}
+.hscope-pills button.on{background:color-mix(in srgb,var(--pri) 14%,transparent);border-color:var(--pri);color:var(--ink)}
+.hsort-pills{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.hsort-pills button{border-radius:999px;min-height:40px;padding:0 1rem;font-size:.84rem;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.hsort-pills button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:.95rem}
+.cls-card{display:flex;flex-direction:column;gap:.28rem;padding:1.1rem;min-height:196px;border:0;border-radius:20px;background:var(--cp,var(--pri));color:var(--cp-ink,#fff);text-align:left;cursor:pointer;transition:transform .18s cubic-bezier(.4,0,.2,1),filter .18s cubic-bezier(.4,0,.2,1),box-shadow .18s cubic-bezier(.4,0,.2,1)}
+.cls-card:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 12px 26px rgba(0,0,0,.2)}
 .cls-card.harc{opacity:.72}
-.cls-card-meta{font-size:.78rem;color:var(--mut);line-height:1.35}.cls-card-meta b{color:var(--ink);font-weight:700}
-.cls-card-name{margin:.15rem 0 0;font-size:1.85rem;line-height:1.08;letter-spacing:-.025em;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
-.cls-card-subj{font-size:.86rem;color:var(--mut)}
-.cls-card-avg{margin-top:auto;padding-top:.75rem;display:flex;align-items:flex-end;gap:.85rem}
-.cls-card-avg b{font-size:2.4rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
-.cls-card-avg span{font-size:.78rem;color:var(--mut);line-height:1.25;padding-bottom:.25rem}
-.cls-card-bar{margin:.45rem 0 .25rem;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
-.cls-card-bar>i{display:block;height:100%;border-radius:4px;background:var(--cp,var(--pri))}
-.cls-card-foot{display:flex;justify-content:space-between;gap:.5rem;font-size:.78rem;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
-.cls-card-foot .warn{color:var(--acc,#D97706)}.cls-card-foot .bad{color:var(--bad)}
+.cls-card-meta{font-size:.78rem;opacity:.9;line-height:1.35}.cls-card-meta b{font-weight:700}
+.cls-card-name{margin:.15rem 0 0;font-size:1.85rem;line-height:1.06;letter-spacing:-.025em;font-weight:800;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.cls-card-subj{font-size:.84rem;opacity:.88}
+.cls-card-avg{margin-top:auto;padding-top:.75rem;display:flex;align-items:flex-end;gap:.8rem}
+.cls-card-avg b{font-size:2.45rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.cls-card-avg span{font-size:.78rem;opacity:.9;line-height:1.25;padding-bottom:.22rem}
+.cls-card-bar{margin:.45rem 0 .25rem;height:10px;border-radius:5px;border:1px solid currentColor;background:transparent;overflow:hidden}
+.cls-card-bar>i{display:block;height:100%;border-radius:5px;background:currentColor}
+.cls-card-foot{display:flex;justify-content:space-between;gap:.5rem;font-size:.78rem;font-weight:700;font-variant-numeric:tabular-nums}
+.home-bot3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.95rem;margin-top:1.1rem}
+.home-bot3>.card,.home-bot3>.upcoming-card{border-radius:16px;margin:0;padding:1rem 1.1rem}
+.home-bot3 h3{margin:0 0 .5rem;font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:.45rem}
+.hgrad-row{display:flex;align-items:center;gap:.65rem;margin:.45rem 0;font-size:.84rem;cursor:pointer}
+.hgrad-pill{min-width:5.6rem;padding:.18rem .6rem;border-radius:999px;font-size:.76rem;font-weight:700;background:var(--cp,var(--pri));color:var(--cp-ink,#fff);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hgrad-bar{flex:1;height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.hgrad-bar>i{display:block;height:100%;border-radius:5px;background:var(--cp,var(--pri))}
+.hgrad-row b{min-width:2.4rem;text-align:right;font-variant-numeric:tabular-nums}
+.home-rail{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.home-rail>.card,.home-rail>.upcoming-card{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:1rem 1.1rem!important;margin:0!important;box-shadow:none!important}
+.sched-day{margin:.7rem 0 .25rem;font-size:.8rem;font-weight:700;color:var(--acc,#D97706)}
+.sched-item{padding:.38rem 0;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+.sched-item:last-child{border-bottom:0}
+.sched-item b{display:block;font-size:.86rem;color:var(--ink)}
+.sched-item small{display:block;font-size:.76rem;color:var(--mut)}
+@media(max-width:1080px){.home-split{grid-template-columns:1fr}.home-rail{padding-top:0}.home-bot3{grid-template-columns:1fr}}
 @media(max-width:899px),(hover:none) and (pointer:coarse) and (max-height:540px){
  .hd-mid{order:3;flex:1 0 100%;padding:.35rem 0 0;justify-content:stretch}
  .hd-sbtn{width:100%;justify-content:center}
@@ -1956,7 +1979,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='1.93',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='1.94',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -2888,10 +2911,10 @@ let HF='act',TF='all';const SQ={hc:'',tb:''};
 function hList(L,ARC){if(HF=='arch')return ARC;if(HF.startsWith('ay:'))return L.filter(x=>aOf(x)==HF.slice(3));if(HF.startsWith('sm:'))return L.filter(x=>sOf(x)==HF.slice(3));return L}
 function hSortList(L){const A=[...L];if(hSort=='need')return A.sort((a,b)=>{const sa=clsSum(a),sb=clsSum(b),na=(sa.risk||0)+(sa.fail||0),nb=(sb.risk||0)+(sb.fail||0);return nb-na||cname(a).localeCompare(cname(b))});if(hSort=='students')return A.sort((a,b)=>b.students.length-a.students.length||cname(a).localeCompare(cname(b)));if(hSort=='avg')return A.sort((a,b)=>{const sa=clsSum(a),sb=clsSum(b);if(sa.avg==null&&sb.avg==null)return cname(a).localeCompare(cname(b));if(sa.avg==null)return 1;if(sb.avg==null)return -1;return (a.hi?-1:1)*(sa.avg-sb.avg)});return A.sort((a,b)=>cname(a).localeCompare(cname(b)))}
 function sfBar(k,ph,act,lab){return`<div class=sfb><input type=search class=sfin data-sq=${k} placeholder="${ph}" value="${esc(SQ[k])}" aria-label="${ph}" autocomplete=off><button data-a=${act} class="sfbtn${lab?' on':''}" aria-label="Filter">${I('sliders')}<span>${lab?esc(lab):'Filter'}</span></button></div>`}
-function hBar(){const L=liveS(),A=D.classes.filter(x=>!x.d&&x.arch),ay=[...new Set(L.map(aOf).filter(Boolean))];
+function hBar(){const L=liveS(),A=D.classes.filter(x=>!x.d&&x.arch),ay=[...new Set(L.map(aOf).filter(Boolean))],HL=hList(L,A);
  const tabs=[['act','Active ('+L.length+')'],...ay.map(a=>['ay:'+a,'A.Y. '+a]),...(A.length?[['arch','Archived ('+A.length+')']]:[])];
- const sorts=[['need','Needs attention'],['name','A to Z'],['avg','Best average']];
- return `<div class=hscope role=tablist aria-label="Class scope">${tabs.map(([v,l])=>`<button data-a=hscope data-val="${esc(v)}" class="${HF==v?'on':''}" role=tab aria-selected=${HF==v}>${esc(l)}</button>`).join('')}<div class=hsort role=group aria-label="Sort classes">${sorts.map(([v,l])=>`<button type=button data-a=hsort data-val=${v} class="${hSort==v?'on':''}">${l}</button>`).join('')}</div></div>`}
+ const sorts=[['need','Needs attention first'],['name','A to Z'],['avg','Best average']];
+ return `<div class=hscope-bold><h2>${HL.length} class${HL.length==1?'':'es'}</h2>${tabs.length>1?`<div class=hscope-pills role=tablist aria-label="Class scope">${tabs.map(([v,l])=>`<button data-a=hscope data-val="${esc(v)}" class="${HF==v?'on':''}" role=tab aria-selected=${HF==v}>${esc(l)}</button>`).join('')}</div>`:''}<div class=hsort-pills role=group aria-label="Sort classes">${sorts.map(([v,l])=>`<button type=button data-a=hsort data-val=${v} class="${hSort==v?'on':''}">${l}</button>`).join('')}</div></div>`}
 function hFilt(){const L=liveS(),A=D.classes.filter(x=>!x.d&&x.arch),ay=[...new Set(L.map(aOf).filter(Boolean))],sm=[...new Set(L.map(sOf).filter(Boolean))];
  tbPicker({title:'Show classes',val:HF,opts:[{v:'act',l:'All active classes',s:L.length+' class'+(L.length==1?'':'es')},...ay.map(a=>({v:'ay:'+a,l:'A.Y. '+a,s:L.filter(x=>aOf(x)==a).length+' classes'})),...sm.map(a=>({v:'sm:'+a,l:a,s:L.filter(x=>sOf(x)==a).length+' classes'})),{v:'arch',l:'Archived classes',s:A.length?A.length+' archived':'None yet'}],cb:v=>{HF=v;render()}})}
 function tbFilt(c){const g=tbGrpOf(c),T=g.cls.flatMap(x=>tbList(x)),terms=TERMS.filter(([k])=>T.some(t=>t.term==k));
@@ -3597,7 +3620,10 @@ function clsLook(x){const o=x.th||{},H=HM.find(h=>h[0]==(o.harm||''))||(!(o.sch|
  col=(k,i)=>H?H[3][i]:(PAL.find(q=>q[0]==(o[k]||localStorage[k]||DEF[k]))||PAL.find(q=>q[0]==DEF[k]))[1],
  p=col('sch',0),s2=col('sec',1),pat=o.pat||localStorage.pat||'none',dk=document.documentElement.dataset.dark?1:0,P=PT.find(q=>q[0]==pat);
  const tile=P&&P[3]?tileUrl(pat,p,dk?.4:.3):'none';
- return `--cp:${p};--cs:${s2};--ct:${esc(tile)};--cw:${(P&&P[3])||160}px;--ch:${(P&&P[4])||160}px`}
+ const _rgb=String(p).replace('#','').match(/[\da-f]{2}/gi)||['1e','3a','8a'];
+ const _lum=_rgb.map(v=>{v=parseInt(v,16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});
+ const _ink=(.2126*_lum[0]+.7152*_lum[1]+.0722*_lum[2])<=.28?'#ffffff':'#14121a';
+ return `--cp:${p};--cp-ink:${_ink};--cs:${s2};--ct:${esc(tile)};--cw:${(P&&P[3])||160}px;--ch:${(P&&P[4])||160}px`}
 const onCol=()=>{try{let h=pcol('sch').replace('#','');if(h.length==3)h=h.replace(/./g,'$&$&');let c=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));if(document.documentElement.dataset.dark=='1')c=c.map(v=>v*.62+255*.38);const l=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}),L=.2126*l[0]+.7152*l[1]+.0722*l[2];return L<=.179?'#ffffff':'#111827'}catch(_){return'#ffffff'}};
 function miniCal(){const y=calM.getFullYear(),mo=calM.getMonth(),st=calAdd(new Date(y,mo,1),-new Date(y,mo,1).getDay()),ev=calEvents(st,calAdd(st,41)),by={},td=ymd(new Date()),KL={class:'Class',due:'Due',task:'Task',dept:'Dept. deadline'};ev.forEach(e=>{if(!e.skip)(by[e.d]=by[e.d]||[]).push(e)});
  const cells=Array.from({length:42},(_,i)=>{const d=calAdd(st,i),k=ymd(d),L=by[k]||[],kinds=[...new Set(L.map(e=>e.k))],tip=L.map(e=>(e.tm?t12(e.tm)+' ':'')+e.t+' ('+KL[e.k]+')').join('\n');return `<button class="mdy ${d.getMonth()!=mo?'o':''} ${k==td?'td':''} ${k==calSel&&view=='cal'?'sel':''}" data-cl=mday data-d=${k} ${tip?`data-tip="${esc(tip)}" aria-label="${esc(k+': '+tip)}"`:''}>${d.getDate()}<span class=dots>${kinds.map(q=>`<i class=k${q}></i>`).join('')}</span></button>`}).join('');
@@ -3615,15 +3641,27 @@ function incSide(){const{t0,by,ks}=upEv(6);
 var incOpen=0;
 function upcomingCard(){const{t0,by,ks}=upEv(2),all=ks.flatMap(k=>by[k]),shown=incOpen?all:all.slice(0,2),sh={};shown.forEach(e=>(sh[e.d]=sh[e.d]||[]).push(e));const dk=Object.keys(sh).sort();
  return `<div class="card upcoming-card"><h2 data-v=cal role=button tabindex=0 title="Open calendar" aria-label="Open calendar" style="margin:0 0 .3rem;cursor:pointer">${I('cal')}Incoming schedule <small>next 3 days</small><span class=mut style="margin-left:auto">${I('right')}</span></h2>${dk.length?dk.map(k=>`<p class=mut style="margin:.5rem 0 .1rem;font-weight:600;font-size:.82rem">${dayLb(k,t0)}</p>${sh[k].map(e=>`<div class="mi ${e.skip?'skip':''}"><div class=c1><b>${e.tm?t12(e.tm)+(e.te?' – '+t12(e.te):''):'All day'}</b><small>${e.c?esc(secOfC(e.c))||'&nbsp;':'&nbsp;'}</small></div><div class=c2><b>${esc(evWho(e))}</b><small>${evKind(e)}</small></div>${evAct(e)}</div>`).join('')}`).join(''):'<p class=mut>Nothing scheduled in the next 3 days.</p>'}${all.length>2?`<button class=incx data-cl=incx>${incOpen?'Show less':'Show '+(all.length-2)+' more'}</button>`:''}</div>`}
+function homeSchedCard(L){
+ const byD={};L.forEach(c=>((c.meta||{}).slots||[]).forEach(sl=>{(byD[sl.d]=byD[sl.d]||[]).push({c,sl})}));
+ const days=DORD.filter(d=>byD[d]&&byD[d].length);
+ if(!days.length)return '';
+ return `<div class=card><h3 style="margin:0 0 .15rem;font-size:1.05rem">${I('cal')}Class schedule</h3><small class=mut>Weekly times across active classes</small>${days.map(d=>`<div class=sched-day>${DAYS[d]}</div>${byD[d].sort((a,b)=>a.sl.s<b.sl.s?-1:1).map(({c,sl})=>`<div class=sched-item><b>${esc(c.meta.section||cname(c))}</b><small>${t12(sl.s)}–${t12(sl.e)}${c.meta.subj?' · '+esc(c.meta.subj):''}</small></div>`).join('')}`).join('')}</div>`;
+}
+function homeBot3(L){
+ const H=hData(L),LB=cmpLabs(L),lb=c=>LB.get(c.id)||cmpShort(c),av=H.aK.slice(-8).map(k=>H.pc(k)),P=L.map(hProg).filter(x=>x.ex);
+ const c1=`<div class=card><h3>Attendance, ${H.att==null?'—':paF(H.att)+'%'}</h3><small class=mut>${H.cur?(H.isNow?'This week':'Week of '+paWl(H.cur)):'No sessions yet'}</small>${hSpark(av,'#EAB308')}</div>`;
+ const c2=`<div class=card><h3>Grades encoded</h3>${P.slice(0,5).map(x=>`<div class=hgrad-row style="${clsLook(x.c)}" data-a=open data-id=${x.c.id} role=button tabindex=0><span class=hgrad-pill>${esc(x.c.meta.section||lb(x.c))}</span><span class=hgrad-bar><i style="width:${Math.min(100,x.p||0)}%"></i></span><b>${Math.round(x.p||0)}%</b></div>`).join('')||'<p class=mut>Nothing to encode yet.</p>'}</div>`;
+ return `<div class=home-bot3>${c1}${c2}${upcomingCard()}</div>`;
+}
 function homeV(){const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening',n=localStorage.gn||(localStorage.fn||'').split(' ')[0],L=liveS(),ARC=D.classes.filter(x=>!x.d&&x.arch),HL=hSortList(hList(L,ARC));
  const ns=sum(L.map(c=>c.students.length)),drTot=sum(L.map(c=>c.students.filter(u=>u.drop).length)),actTot=ns-drTot;
- const R=L.map(c=>({c,s:clsSum(c)})),G=R.filter(x=>x.s.n),tn=sum(G.map(x=>x.s.n)),pn=sum(G.map(x=>x.s.pass*x.s.n)),wa=wkAtt(L);
+ const R=L.map(c=>({c,s:clsSum(c)})),G=R.filter(x=>x.s.n),tn=sum(G.map(x=>x.s.n)),pn=sum(G.map(x=>x.s.pass*x.s.n)),wa=wkAtt(L),H=L.length?hData(L):null;
  const needList=R.map(x=>({c:x.c,n:(x.s.risk||0)+(x.s.fail||0)})).filter(x=>x.n>0),needTot=sum(needList.map(x=>x.n));
  const needSub=needTot?`${needList.slice(0,2).map(x=>`${x.n} in ${esc(x.c.meta.section||cname(x.c))}`).join(' and ')}${needList.length>2?` (+${needList.length-2} more)`:''} need attention on grades.`:'Every graded class is currently on track.';
- const hero=`<div class=hhero-bold><div class=hhero-lead><div class=hhero-date>${g}${n?', '+esc(n):''}. ${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</div><h1>${needTot?`${needTot} student${needTot==1?'':'s'} need${needTot==1?'s':''} you.`:(L.length?`${L.length} active class${L.length==1?'':'es'}.`:'Welcome to gradü.')}</h1><div class=hhero-sub>${L.length?needSub:'Create your first class to begin recording attendance and grades.'}</div></div>${L.length?`<div class=hhero-kpis><div class=hkpi><b>${ns}</b><small>total students<br><em>${drTot} dropped</em>, ${actTot} active</small></div><div class=hkpi><b>${tn?Math.round(pn/tn*100)+'%':'—'}</b><small>passing</small></div><div class=hkpi><b>${wa==null?'—':Math.round(wa*100)+'%'}</b><small>attendance this week</small></div></div>`:''}<div class=hhero-r>${C()?'':`<button data-a=cimp>${I('upload')}Import</button>`}<button class=pri data-a=addclass>${I('plus')}New class</button></div></div>`;
- const clsBlock=(L.length||ARC.length)?hBar()+`<div class=cls-grid data-sqc=hc>${HL.map(x=>{const q=clsSum(x),dr=x.students.filter(u=>u.drop).length,act=x.students.length-dr,onPct=q.n?Math.round((q.ok||0)*100/q.n):0,flags=[q.risk?`<span class=warn>${q.risk} at risk</span>`:'',q.fail?`<span class=bad>${q.fail} failing</span>`:''].filter(Boolean).join(', ');return `<button type=button class="cls-card${x.arch?' harc':''}" style="${clsLook(x)}" data-a=open data-id=${x.id} data-q="${esc([cname(x),x.meta.title,sOf(x),aOf(x)].join(' ').toLowerCase())}"><div class=cls-card-meta>${esc([x.meta.subj,x.meta.course&&x.meta.year?`${x.meta.course} ${x.meta.year}`:x.meta.course].filter(Boolean).join(' · '))}<br><b>${x.students.length} total, ${dr} dropped, ${act} active</b></div><h2 class=cls-card-name>${esc(x.meta.section||cname(x))} ${lkChips(x)}</h2><div class=cls-card-subj>${esc(x.meta.title||cname(x))}</div><div class=cls-card-avg>${q.n?`<b>${g1(q.avg)}</b><span>class average<br>${Math.round(q.pass*100)}% passing</span>`:`<b>—</b><span>No grades yet</span>`}</div><div class=cls-card-bar><i style="width:${onPct}%"></i></div><div class=cls-card-foot><span>${q.n?`${onPct}% on track`:'Not graded yet'}</span><span>${flags||(q.n?'No one at risk':'')}</span></div></button>`}).join('')}</div><p class="mut sfe" data-sqe=hc ${HL.length?'hidden':''}>${HL.length?'No classes match your search.':HF=='arch'?'No archived classes.':'No classes in this filter.'}</p>`:`<div class="card empty"><span class="ic big">${I('book')}</span><h3>No classes yet</h3><p class=mut>Create a class first. Every detail is required before it is saved.</p><button class=pri data-a=addclass>${I('plus')}New class</button></div>`;
+ const hero=`<div class=hhero-bold><div class=hhero-lead><div class=hhero-date>${g}${n?', '+esc(n):''}. ${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</div><h1>${needTot?`${needTot} student${needTot==1?'':'s'} need${needTot==1?'s':''} you.`:(L.length?`${L.length} active class${L.length==1?'':'es'}.`:'Welcome to gradü.')}</h1><div class=hhero-sub>${L.length?needSub:'Create your first class to begin recording attendance and grades.'}</div></div>${L.length?`<div class=hhero-kpis><div class=hkpi><b>${ns}</b><small>total students<br><em>${drTot} dropped</em>, ${actTot} active</small></div><div class=hkpi><b>${tn?Math.round(pn/tn*100)+'%':'—'}</b><small>passing</small></div><div class=hkpi><b>${wa!=null?Math.round(wa*100)+'%':(H&&H.att!=null?paF(H.att)+'%':'—')}</b><small>attendance${H&&H.cur?(H.isNow?', this week':', week of '+paWl(H.cur)):''}</small></div></div>`:''}<div class=hhero-r>${C()?'':`<button data-a=cimp>${I('upload')}Import</button>`}<button class=pri data-a=addclass>${I('plus')}New class</button></div></div>`;
+ const clsBlock=(L.length||ARC.length)?hBar()+`<div class=cls-grid data-sqc=hc>${HL.map(x=>{const q=clsSum(x),dr=x.students.filter(u=>u.drop).length,act=x.students.length-dr,onPct=q.n?Math.round((q.ok||0)*100/q.n):0,flags=[q.risk?`${q.risk} at risk`:'',q.fail?`${q.fail} failing`:''].filter(Boolean).join(', ');return `<button type=button class="cls-card${x.arch?' harc':''}" style="${clsLook(x)}" data-a=open data-id=${x.id} data-q="${esc([cname(x),x.meta.title,sOf(x),aOf(x)].join(' ').toLowerCase())}"><div class=cls-card-meta>${esc([x.meta.subj,x.meta.course&&x.meta.year?`${x.meta.course} ${x.meta.year}`:x.meta.course].filter(Boolean).join(' · '))}<br><b>${x.students.length} total, ${dr} dropped, ${act} active</b></div><h2 class=cls-card-name>${esc(x.meta.section||cname(x))} ${lkChips(x)}</h2><div class=cls-card-subj>${esc(x.meta.title||cname(x))}</div><div class=cls-card-avg>${q.n?`<b>${g1(q.avg)}</b><span>class average<br>${Math.round(q.pass*100)}% passing</span>`:`<b>—</b><span>No grades yet</span>`}</div><div class=cls-card-bar><i style="width:${onPct}%"></i></div><div class=cls-card-foot><span>${q.n?`${onPct}% on track`:'Not graded yet'}</span><span>${flags||(q.n?'No one at risk':'')}</span></div></button>`}).join('')}</div><p class="mut sfe" data-sqe=hc ${HL.length?'hidden':''}>${HL.length?'No classes match your search.':HF=='arch'?'No archived classes.':'No classes in this filter.'}</p>`:`<div class="card empty"><span class="ic big">${I('book')}</span><h3>No classes yet</h3><p class=mut>Create a class first. Every detail is required before it is saved.</p><button class=pri data-a=addclass>${I('plus')}New class</button></div>`;
  const mobAct=C()?'':`<div class="bar home-actions${mob()?' mo':''}" style="margin-top:.6rem">${mob()?`<button data-a=upd>${I('refresh')}Update</button><button data-a=about>${I('info')}About</button><span class=mut>v ${VER}</span>`:''}</div>`;
- if(!mob()&&L.length)return hero+`<div class=home-split><div class=home-main>${clsBlock}</div><aside class=home-rail aria-label="Schedule and deadlines">${miniCal()}${upcomingCard()}${dlCard()}</aside></div>`;
+ if(!mob()&&L.length)return hero+`<div class=home-split><div class=home-main>${clsBlock}${homeBot3(L)}</div><aside class=home-rail aria-label="Schedule and deadlines">${homeSchedCard(L)}${miniCal()}${dlCard()}</aside></div>`;
  return hero+(L.length?homeStrip(L)+hDash(L)+dlCard():'')+clsBlock+mobAct}
 /* ---------- views ---------- */
 /* a new class, tab, component or sub-component always opens at the top */
