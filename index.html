@@ -2127,7 +2127,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.32',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.33',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3917,7 +3917,7 @@ const gset=(c,t=view)=>{if(!isT(t))return null;const a=gcand(c,t);return a.find(
 const GR=(c,g)=>{g=g===undefined?gset(c):g;return g?g.groups:[]},ug=(g,u)=>g&&g.asg[u.id]||'',es=c=>{const a=GS(c);return a.find(x=>x.id==ges)||a[0]||null},
 ens=c=>{let e=es(c);if(!e){e={id:uid(),name:'Group set 1',t:[],groups:[],asg:{}};GS(c).push(e);ges=e.id}return e};
 const vis=(u,g)=>!gf||(gf=='__none'?!ug(g,u):ug(g,u)==gf);
-const gsel=(g,u)=>{const G=g.groups,cu=ug(g,u);return `<select data-ga="${g.id}|${u.id}">${['',...G,...(cu&&!G.includes(cu)?[cu]:[])].map(x=>`<option value="${esc(x)}" ${x==cu?'selected':''}>${x===''?'—':esc(x)}</option>`).join('')}</select>`};
+const gsel=(g,u)=>{const G=g.groups,cu=ug(g,u);return `<select data-native data-ga="${g.id}|${u.id}">${['',...G,...(cu&&!G.includes(cu)?[cu]:[])].map(x=>`<option value="${esc(x)}" ${x==cu?'selected':''}>${x===''?'—':esc(x)}</option>`).join('')}</select>`};
 const gBar=(c,s,i,lb)=>{const g=gset(c),cd=gcand(c,view);return `${cd.length>1?`<select class=gf data-a=gsetpick title="Group set">${cd.map(x=>`<option value="${x.id}" ${g&&x.id==g.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}<select class=gf data-a=gfilt title="Filter by group"><option value="">All groups</option>${GR(c).map(x=>`<option value="${esc(x)}" ${gf==x?'selected':''}>Group ${esc(x)}</option>`).join('')}<option value="__none" ${gf=='__none'?'selected':''}>No group</option></select><button data-a=gscore data-sub=${s.id} data-i=${i||0}>${I('users')}${lb?'Group score':'<span class=lb>Group score</span>'}</button>`};
 let nt='general',ges='',nid='',pnid='',nhScope='all',nhCid='',nhTerm='all',nhLevel='classes',nhSearch='',rt='prelim',cde='',cdeSnap=null,stuSnap=null;if(view=='notes'){nhScope='class';nhCid=cur||'';nhLevel=cur?'terms':'classes'}
 function gsetCard(c){const A=GS(c),e=es(c),ge=gsEd==c.id,dis=ge?'':'disabled';
@@ -5510,9 +5510,10 @@ function pasteGrid(c,el,R){const row0=el.closest('tr,.qr'),ctl=r=>[...r.querySel
    else if(x.type=='number'){const p=pn(v);if(p===null)return;x.value=p;x.dispatchEvent(new Event('input',{bubbles:true}));n++}
    else{x.value=v.trim();x.dispatchEvent(new Event('input',{bubbles:true}));n++}})}
  if(mod){mark(c);keep()}if(n||skipD)toast(`Pasted ${n} cell${n==1?'':'s'}`+(skipD?` · ${skipD} dropped student${skipD==1?'':'s'} skipped`:''))}
+document.addEventListener('copy',e=>{const el=e.target;if(el&&el.matches&&el.matches('select[data-ga]')&&e.clipboardData){e.preventDefault();e.clipboardData.setData('text/plain',el.value||'')}});
 document.addEventListener('paste',e=>{const c=C(),el=e.target;if(!c||!el||!el.matches)return;
  const t=(e.clipboardData||window.clipboardData||{getData:()=>''}).getData('text');if(t&&el.matches('input[data-s$="|email"]')&&(view=='students'||view=='srec')){const L=mailList(t);if(L.length>1){e.preventDefault();return pasteMail(c,el,L)}}
- if(!t||!/[\t\r\n]/.test(t))return;
+ if(!t||(!/[\t\r\n]/.test(t)&&!el.matches('select[data-ga]')))return;
  const x=el.closest('button[data-a=att]')||el;if(!x.matches('input:not([type=date]):not([type=checkbox]),select,button[data-a=att]')||!x.closest('tr,.qr'))return;
  const R=tsv(t);if(!R.length)return;e.preventDefault();
  if(view=='students'&&x.matches('[data-s],[data-ga]')&&!(R.length==1&&R[0].length==1&&x.tagName=='INPUT'))return pasteStu(c,x,R);
