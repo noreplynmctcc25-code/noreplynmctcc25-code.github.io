@@ -1994,6 +1994,7 @@ header{justify-content:space-between}
 .wrap td.nm,.wrap th.nm{box-shadow:none}
 .wrap tbody tr:nth-child(even)>td:not(.c):not(.nm){background:var(--card)}
 .wrap tbody tr:hover>td,.wrap tbody tr:hover>td.nm{background:color-mix(in srgb,var(--ink) 6%,var(--card))!important}
+.wrap tr.ft td,.wrap tr.ft td.nm{font-weight:650;background:color-mix(in srgb,var(--mut) 9%,var(--card))!important}
 .wrap td.c{background:color-mix(in srgb,var(--pri) 6%,var(--card))}
 .wrap.gw th,.wrap.gw td{padding:.22rem .55rem}
 .wrap .ss-grid th,.wrap .ss-grid td{padding:.2rem .42rem}
@@ -2082,7 +2083,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.16',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.17',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -4077,7 +4078,7 @@ function askExcuse(cb,cur,cancel){const o=document.createElement('div');o.id='md
  document.body.appendChild(o)}
 function incOf(c,t,sid,s){const T=c.terms[t],g=(u,i)=>((T.sc[u]||{})[s.id]||[])[i];return s.items.some((x,i)=>{const act=s.att?c.students.some(u=>g(u.id,i)):(+x.m>0||c.students.some(u=>hv(g(u.id,i))));return act&&!hv(g(sid,i))&&!(absLink(s)&&absAt(c,t,s,i,{id:sid}))})}
 const cnt=a=>{a=a||[];const n=k=>a.filter(x=>x==k||(k=='A'&&x=='E')).length;return `<td class="pc ok">${n('P')}</td><td class="pc warn">${n('L')}</td><td class="pc bad">${n('A')}</td>`};
- function fRows(c,T,s,gs,gr){const L=c.students.filter(u=>vis(u,gs));return [['P','Sessions present','ok'],['L','Sessions late','warn'],['A','Sessions absent','bad']].map(([k,l,cl])=>{let tot=0;const cs=s.items.map((x,i)=>{const n=L.filter(u=>(v=>v==k||(k=='A'&&v=='E'))(((T.sc[u.id]||{})[s.id]||[])[i])).length;tot+=n;return `<td class="ftc ${cl}">${n}</td>`}).join('');return `<tr class=ft><td class=nm>${l}</td>${gr?'<td></td>':''}${cs}<td class="ftc ${cl}" colspan=6>${tot}</td></tr>`}).join('')}
+ function fRows(c,T,s,gs,gr){const L=c.students.filter(u=>vis(u,gs));return [['P','Sessions present','ok',0],['L','Sessions late','warn',1],['A','Sessions absent','bad',2]].map(([k,l,cl,idx])=>{let tot=0;const cs=s.items.map((x,i)=>{const n=L.filter(u=>(v=>v==k||(k=='A'&&v=='E'))(((T.sc[u.id]||{})[s.id]||[])[i])).length;tot+=n;return `<td class="ftc ${cl}">${n}</td>`}).join('');return `<tr class=ft><td class=nm>${l}</td>${gr?'<td></td>':''}${cs}<td></td><td></td><td></td>${[0,1,2].map(j=>j==idx?`<td class="ftc ${cl}">${tot}</td>`:'<td></td>').join('')}</tr>`}).join('')}
  function recalc(sid){const c=C(),tr=$(`tr[data-sid="${sid}"]`),s=subOf(c,view,comp);if(!s)return;const qs=$(`.qsum[data-sid="${sid}"]`);if(qs)qs.outerHTML=qSummary(c,view,sid,s);if(tr){if(isPart(s)){const d=partDetails(c,view,sid,s,1),b=d.base,a=d.attendance,r=d.final,x=tr.querySelector('.c-subtotal'),n=tr.querySelector('.c-partnet'),np=tr.querySelector('.c-partnetpct'),at=tr.querySelector('.c-partattendance'),fin=tr.querySelector('.c-partfinal');if(x)x.textContent=b?f(b.to):'—';if(n)n.textContent=b?f(b.ct):'—';if(np)np.textContent=b&&b.p!=null?f(b.p):'—';if(at){const span=at.querySelector('span'),small=at.querySelector('small');if(span)span.textContent=a&&a.p!=null?f(a.to):'—';if(small)small.textContent=a&&a.p!=null?`${f(a.p)}%`:''}if(fin)fin.textContent=r&&r.p!=null?f(r.p):'—'}else{const r=sb(c,view,sid,s),x=tr.querySelector('.c-subtotal'),y=tr.querySelector('.c-total'),z=tr.querySelector('.c-percent');if(x)x.textContent=f(r&&r.to);if(y)y.textContent=f(r&&r.ct);if(z)z.textContent=f(r&&r.p)}}document.querySelectorAll('tr[data-sid]').forEach(x=>x.classList.toggle('inc',incOf(c,view,x.dataset.sid,s)))}
 const recalcAll=()=>C().students.forEach(s=>recalc(s.id));
 /* ---------- Review: every student's score on every date (Attendance, Course works, Major performance), with a Total and % for each part ---------- */
