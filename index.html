@@ -2003,13 +2003,13 @@ header{justify-content:space-between}
 .stt th,.stt th.nm,.stt th.gh,.stt th.gh.on,.stt th.rn,.stt th.stedit-id{background:var(--p)!important;color:#fff!important;text-align:left!important;padding-left:.75rem;border-bottom:0!important;top:0;z-index:4}
 .stt th.nm{z-index:6}
 .stt th button,.stt th .nmb{color:#fff!important;border-color:rgba(255,255,255,.35)!important;background:rgba(255,255,255,.12)!important}
-.stt td,.stt td.nm{text-align:left!important;background:var(--card)!important;border-bottom:1px solid var(--line)!important;border-right:1px solid color-mix(in srgb,var(--line) 55%,transparent)!important;padding:.62rem .75rem!important}
+.stt td,.stt td.nm{text-align:left!important;background:var(--card)!important;border-bottom:1px solid var(--line)!important;border-right:1px solid color-mix(in srgb,var(--line) 55%,transparent)!important;padding:.18rem .75rem!important;line-height:1.25}
 .stt td:last-child{border-right:0!important}
 .stt tbody tr:hover>td,.stt tbody tr:hover>td.nm{background:color-mix(in srgb,var(--ink) 6%,var(--card))!important}
-.stt td select,.stt td input{text-align:left!important;padding-left:0!important}
+.stt td select,.stt td input{text-align:left!important;padding:.12rem 0!important;min-height:0;line-height:1.25}
 .stt th:last-child,.stt td.acts{width:1%;text-align:center!important;white-space:nowrap}
 .stt .acts-in{display:inline-flex;align-items:center;justify-content:center;gap:1.15rem}
-.stt td.acts button{border:0!important;background:transparent!important;box-shadow:none!important;padding:.3rem!important;margin:0!important;min-height:0;color:var(--mut)}
+.stt td.acts button{border:0!important;background:transparent!important;box-shadow:none!important;padding:.15rem!important;margin:0!important;min-height:0;color:var(--mut)}
 .stt td.acts button:hover{color:var(--pri);background:transparent!important}
 .stt td.acts button.pri{color:var(--pri)}
 .stt td.acts button.drop-on,.stt td.acts button.dng{color:var(--bad)}
@@ -2062,7 +2062,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.10',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.11',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
