@@ -1889,13 +1889,13 @@ header{justify-content:space-between}
 @media(min-width:900px){
  body{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}
  header{grid-column:1/-1;grid-row:1}
- nav{grid-column:1/-1;grid-row:2;position:sticky;top:var(--hdh,0px)!important;z-index:22;display:flex;align-items:center;gap:.2rem;flex-wrap:wrap;overflow:visible!important;max-height:none!important;padding:0 1.5rem;border-right:0;border-bottom:1px solid var(--line);background:var(--card)}
- main{grid-column:1/-1;grid-row:3;max-width:1440px;margin:0 auto;padding:1.25rem 1.75rem}
+ nav{grid-column:1/-1;grid-row:2;position:sticky;top:0!important;z-index:22;display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;overflow:visible!important;max-height:none!important;padding:0 1.5rem;border-right:0;border-bottom:1px solid var(--line);background:var(--card)}
+ main{grid-column:1/-1;grid-row:3;max-width:1440px;margin:0 auto;padding:1.35rem 2rem}
  nav .grp.nd{display:none!important}
  nav .grp.nm2{display:block}
  nav .pop-bar,nav .pop-hd{display:none}
  nav .grp{position:relative}
- nav .grp>.mt{width:auto;border-radius:0;border-bottom:2px solid transparent;padding:.65rem .72rem;margin:0;font-size:.86rem;font-weight:600;color:var(--mut);gap:.38rem}
+ nav .grp>.mt{width:auto;min-height:44px;border-radius:0;border-bottom:3px solid transparent;padding:.55rem .8rem;margin:0;font-size:.92rem;font-weight:700;color:var(--mut);gap:.4rem}
  nav .grp>.mt.on{background:transparent;color:var(--ink);border-bottom-color:var(--acc,var(--pri));box-shadow:none}
  nav .grp>.mt:hover:not(.on){background:color-mix(in srgb,var(--pri) 6%,transparent);color:var(--ink)}
  nav .grp>.subs{display:none!important;position:absolute;top:100%;left:0;min-width:15.5rem;max-height:72vh;overflow:auto;margin:0;padding:.4rem;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:45;opacity:1;border-left:1px solid var(--line)}
@@ -1904,10 +1904,34 @@ header{justify-content:space-between}
  nav .grp.nm2 .updb,nav .grp.nm2 .in>small.mut{display:none!important}
  nav .cs{display:flex;align-items:center;gap:.35rem;margin:0 .25rem 0 .15rem;padding:0}
  nav .cs>small{display:none}
- nav .cs .chs{max-width:13.5rem;padding:.35rem .65rem;border:1px solid var(--line);border-radius:6px;background:var(--field);font-size:.83rem;font-weight:600}
+ nav .cs .chs{max-width:13.5rem;padding:.35rem .65rem;border:1px solid var(--line);border-radius:6px;background:var(--field);font-size:.84rem;font-weight:600}
  nav .navft{margin-left:auto;flex-direction:row;align-items:center;gap:.35rem;margin-top:0;padding:0;border-top:0}
  nav .navft button{padding:.32rem .55rem;font-size:.8rem;min-height:32px}
 }
+/* v1.93: new design action-first hero, bold KPIs, and class cards */
+.hhero-bold{display:flex;flex-wrap:wrap;gap:1.5rem 2.25rem;align-items:flex-end;margin:.25rem 0 1.4rem;padding-bottom:1.15rem;border-bottom:1px solid var(--line)}
+.hhero-lead{flex:1 1 22rem;min-width:0}
+.hhero-date{font-size:.94rem;color:var(--mut);font-weight:500}
+.hhero-bold h1{margin:.25rem 0 0;font-size:clamp(2rem,4vw,3.35rem);line-height:1.04;letter-spacing:-.03em;font-weight:800;color:var(--ink)}
+.hhero-sub{margin:.45rem 0 0;font-size:1rem;color:var(--mut)}
+.hhero-kpis{display:flex;flex-wrap:wrap;gap:1.25rem 1.85rem;align-items:flex-end}
+.hkpi b{display:block;font-size:clamp(1.75rem,2.6vw,2.35rem);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.hkpi small{display:block;font-size:.78rem;color:var(--mut);margin-top:.25rem;line-height:1.3}
+.hkpi small em{font-style:normal;color:var(--acc,#D97706);font-weight:700}
+.cls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.95rem}
+.cls-card{display:flex;flex-direction:column;gap:.35rem;padding:1.1rem;min-height:198px;border:1px solid var(--line);border-top:4px solid var(--cp,var(--pri));border-radius:14px;background:color-mix(in srgb,var(--cp,var(--pri)) 7%,var(--card));color:var(--ink);text-align:left;cursor:pointer;transition:transform .18s cubic-bezier(.4,0,.2,1),border-color .18s cubic-bezier(.4,0,.2,1),box-shadow .18s cubic-bezier(.4,0,.2,1)}
+.cls-card:hover{transform:translateY(-2px);border-color:var(--cp,var(--pri));box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.cls-card.harc{opacity:.72}
+.cls-card-meta{font-size:.78rem;color:var(--mut);line-height:1.35}.cls-card-meta b{color:var(--ink);font-weight:700}
+.cls-card-name{margin:.15rem 0 0;font-size:1.85rem;line-height:1.08;letter-spacing:-.025em;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.cls-card-subj{font-size:.86rem;color:var(--mut)}
+.cls-card-avg{margin-top:auto;padding-top:.75rem;display:flex;align-items:flex-end;gap:.85rem}
+.cls-card-avg b{font-size:2.4rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cls-card-avg span{font-size:.78rem;color:var(--mut);line-height:1.25;padding-bottom:.25rem}
+.cls-card-bar{margin:.45rem 0 .25rem;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+.cls-card-bar>i{display:block;height:100%;border-radius:4px;background:var(--cp,var(--pri))}
+.cls-card-foot{display:flex;justify-content:space-between;gap:.5rem;font-size:.78rem;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.cls-card-foot .warn{color:var(--acc,#D97706)}.cls-card-foot .bad{color:var(--bad)}
 @media(max-width:899px),(hover:none) and (pointer:coarse) and (max-height:540px){
  .hd-mid{order:3;flex:1 0 100%;padding:.35rem 0 0;justify-content:stretch}
  .hd-sbtn{width:100%;justify-content:center}
@@ -1932,7 +1956,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='1.92',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='name';
+const VER='1.93',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -2862,11 +2886,11 @@ document.addEventListener('keydown',e=>{const x=e.target;if(!x||x.tagName!='SELE
 /* v138: search + filter (Home and Tests), archive */
 let HF='act',TF='all';const SQ={hc:'',tb:''};
 function hList(L,ARC){if(HF=='arch')return ARC;if(HF.startsWith('ay:'))return L.filter(x=>aOf(x)==HF.slice(3));if(HF.startsWith('sm:'))return L.filter(x=>sOf(x)==HF.slice(3));return L}
-function hSortList(L){const A=[...L];if(hSort=='students')return A.sort((a,b)=>b.students.length-a.students.length||cname(a).localeCompare(cname(b)));if(hSort=='avg')return A.sort((a,b)=>{const sa=clsSum(a),sb=clsSum(b);if(sa.avg==null&&sb.avg==null)return cname(a).localeCompare(cname(b));if(sa.avg==null)return 1;if(sb.avg==null)return -1;return (a.hi?-1:1)*(sa.avg-sb.avg)});return A.sort((a,b)=>cname(a).localeCompare(cname(b)))}
+function hSortList(L){const A=[...L];if(hSort=='need')return A.sort((a,b)=>{const sa=clsSum(a),sb=clsSum(b),na=(sa.risk||0)+(sa.fail||0),nb=(sb.risk||0)+(sb.fail||0);return nb-na||cname(a).localeCompare(cname(b))});if(hSort=='students')return A.sort((a,b)=>b.students.length-a.students.length||cname(a).localeCompare(cname(b)));if(hSort=='avg')return A.sort((a,b)=>{const sa=clsSum(a),sb=clsSum(b);if(sa.avg==null&&sb.avg==null)return cname(a).localeCompare(cname(b));if(sa.avg==null)return 1;if(sb.avg==null)return -1;return (a.hi?-1:1)*(sa.avg-sb.avg)});return A.sort((a,b)=>cname(a).localeCompare(cname(b)))}
 function sfBar(k,ph,act,lab){return`<div class=sfb><input type=search class=sfin data-sq=${k} placeholder="${ph}" value="${esc(SQ[k])}" aria-label="${ph}" autocomplete=off><button data-a=${act} class="sfbtn${lab?' on':''}" aria-label="Filter">${I('sliders')}<span>${lab?esc(lab):'Filter'}</span></button></div>`}
 function hBar(){const L=liveS(),A=D.classes.filter(x=>!x.d&&x.arch),ay=[...new Set(L.map(aOf).filter(Boolean))];
  const tabs=[['act','Active ('+L.length+')'],...ay.map(a=>['ay:'+a,'A.Y. '+a]),...(A.length?[['arch','Archived ('+A.length+')']]:[])];
- const sorts=[['name','Name'],['avg','Avg'],['students','Students']];
+ const sorts=[['need','Needs attention'],['name','A to Z'],['avg','Best average']];
  return `<div class=hscope role=tablist aria-label="Class scope">${tabs.map(([v,l])=>`<button data-a=hscope data-val="${esc(v)}" class="${HF==v?'on':''}" role=tab aria-selected=${HF==v}>${esc(l)}</button>`).join('')}<div class=hsort role=group aria-label="Sort classes">${sorts.map(([v,l])=>`<button type=button data-a=hsort data-val=${v} class="${hSort==v?'on':''}">${l}</button>`).join('')}</div></div>`}
 function hFilt(){const L=liveS(),A=D.classes.filter(x=>!x.d&&x.arch),ay=[...new Set(L.map(aOf).filter(Boolean))],sm=[...new Set(L.map(sOf).filter(Boolean))];
  tbPicker({title:'Show classes',val:HF,opts:[{v:'act',l:'All active classes',s:L.length+' class'+(L.length==1?'':'es')},...ay.map(a=>({v:'ay:'+a,l:'A.Y. '+a,s:L.filter(x=>aOf(x)==a).length+' classes'})),...sm.map(a=>({v:'sm:'+a,l:a,s:L.filter(x=>sOf(x)==a).length+' classes'})),{v:'arch',l:'Archived classes',s:A.length?A.length+' archived':'None yet'}],cb:v=>{HF=v;render()}})}
@@ -3592,10 +3616,14 @@ var incOpen=0;
 function upcomingCard(){const{t0,by,ks}=upEv(2),all=ks.flatMap(k=>by[k]),shown=incOpen?all:all.slice(0,2),sh={};shown.forEach(e=>(sh[e.d]=sh[e.d]||[]).push(e));const dk=Object.keys(sh).sort();
  return `<div class="card upcoming-card"><h2 data-v=cal role=button tabindex=0 title="Open calendar" aria-label="Open calendar" style="margin:0 0 .3rem;cursor:pointer">${I('cal')}Incoming schedule <small>next 3 days</small><span class=mut style="margin-left:auto">${I('right')}</span></h2>${dk.length?dk.map(k=>`<p class=mut style="margin:.5rem 0 .1rem;font-weight:600;font-size:.82rem">${dayLb(k,t0)}</p>${sh[k].map(e=>`<div class="mi ${e.skip?'skip':''}"><div class=c1><b>${e.tm?t12(e.tm)+(e.te?' – '+t12(e.te):''):'All day'}</b><small>${e.c?esc(secOfC(e.c))||'&nbsp;':'&nbsp;'}</small></div><div class=c2><b>${esc(evWho(e))}</b><small>${evKind(e)}</small></div>${evAct(e)}</div>`).join('')}`).join(''):'<p class=mut>Nothing scheduled in the next 3 days.</p>'}${all.length>2?`<button class=incx data-cl=incx>${incOpen?'Show less':'Show '+(all.length-2)+' more'}</button>`:''}</div>`}
 function homeV(){const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening',n=localStorage.gn||(localStorage.fn||'').split(' ')[0],L=liveS(),ARC=D.classes.filter(x=>!x.d&&x.arch),HL=hSortList(hList(L,ARC));
- const hero=`<div class=hhero><div class=hhero-l>${avImg('avl')}<div><h1>${g}${n?', '+esc(n):''}</h1><p>${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}${L.length?' · '+L.length+' active class'+(L.length==1?'':'es'):''}</p></div></div><div class=hhero-r>${C()?'':`<button data-a=cimp>${I('upload')}Import</button>`}<button class=pri data-a=addclass>${I('plus')}New class</button></div></div>`;
- const clsBlock=(L.length||ARC.length)?hBar()+`<div class=cls-list data-sqc=hc>${HL.map(x=>{const q=clsSum(x),dr=x.students.filter(u=>u.drop).length;return `<div class="cls-row${x.arch?' harc':''}" style="${clsLook(x)}" data-q="${esc([cname(x),x.meta.title,sOf(x),aOf(x)].join(' ').toLowerCase())}"><button type=button class=cls-row-main data-a=open data-id=${x.id} aria-label="Open ${esc(cname(x))}"><span class=cls-row-title><b>${esc(cname(x))} ${lkChips(x)}</b><small>${esc(x.meta.title)} · ${esc([sOf(x),aOf(x)&&'A.Y. '+aOf(x)].filter(Boolean).join(' · '))}</small></span><span class=hcn title="${x.students.length} students">${I('users')} ${x.students.length}${dr?` · ${dr} drop`:''}</span></button>${q.n?`<button type=button class=cls-row-stats data-a=openp data-id=${x.id} title="Open performance"><span>Avg <b>${g1(q.avg)}</b></span><span>${Math.round(q.pass*100)}% passing</span>${q.risk?`<span class=warn><b>${q.risk}</b> at risk</span>`:''}${q.fail?`<span class=bad><b>${q.fail}</b> failing</span>`:''}</button>`:`<small class=mut>No grades yet</small>`}</div>`}).join('')}</div><p class="mut sfe" data-sqe=hc ${HL.length?'hidden':''}>${HL.length?'No classes match your search.':HF=='arch'?'No archived classes.':'No classes in this filter.'}</p>`:`<div class="card empty"><span class="ic big">${I('book')}</span><h3>No classes yet</h3><p class=mut>Create a class first. Every detail is required before it is saved.</p><button class=pri data-a=addclass>${I('plus')}New class</button></div>`;
+ const ns=sum(L.map(c=>c.students.length)),drTot=sum(L.map(c=>c.students.filter(u=>u.drop).length)),actTot=ns-drTot;
+ const R=L.map(c=>({c,s:clsSum(c)})),G=R.filter(x=>x.s.n),tn=sum(G.map(x=>x.s.n)),pn=sum(G.map(x=>x.s.pass*x.s.n)),wa=wkAtt(L);
+ const needList=R.map(x=>({c:x.c,n:(x.s.risk||0)+(x.s.fail||0)})).filter(x=>x.n>0),needTot=sum(needList.map(x=>x.n));
+ const needSub=needTot?`${needList.slice(0,2).map(x=>`${x.n} in ${esc(x.c.meta.section||cname(x.c))}`).join(' and ')}${needList.length>2?` (+${needList.length-2} more)`:''} need attention on grades.`:'Every graded class is currently on track.';
+ const hero=`<div class=hhero-bold><div class=hhero-lead><div class=hhero-date>${g}${n?', '+esc(n):''}. ${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</div><h1>${needTot?`${needTot} student${needTot==1?'':'s'} need${needTot==1?'s':''} you.`:(L.length?`${L.length} active class${L.length==1?'':'es'}.`:'Welcome to gradü.')}</h1><div class=hhero-sub>${L.length?needSub:'Create your first class to begin recording attendance and grades.'}</div></div>${L.length?`<div class=hhero-kpis><div class=hkpi><b>${ns}</b><small>total students<br><em>${drTot} dropped</em>, ${actTot} active</small></div><div class=hkpi><b>${tn?Math.round(pn/tn*100)+'%':'—'}</b><small>passing</small></div><div class=hkpi><b>${wa==null?'—':Math.round(wa*100)+'%'}</b><small>attendance this week</small></div></div>`:''}<div class=hhero-r>${C()?'':`<button data-a=cimp>${I('upload')}Import</button>`}<button class=pri data-a=addclass>${I('plus')}New class</button></div></div>`;
+ const clsBlock=(L.length||ARC.length)?hBar()+`<div class=cls-grid data-sqc=hc>${HL.map(x=>{const q=clsSum(x),dr=x.students.filter(u=>u.drop).length,act=x.students.length-dr,onPct=q.n?Math.round((q.ok||0)*100/q.n):0,flags=[q.risk?`<span class=warn>${q.risk} at risk</span>`:'',q.fail?`<span class=bad>${q.fail} failing</span>`:''].filter(Boolean).join(', ');return `<button type=button class="cls-card${x.arch?' harc':''}" style="${clsLook(x)}" data-a=open data-id=${x.id} data-q="${esc([cname(x),x.meta.title,sOf(x),aOf(x)].join(' ').toLowerCase())}"><div class=cls-card-meta>${esc([x.meta.subj,x.meta.course&&x.meta.year?`${x.meta.course} ${x.meta.year}`:x.meta.course].filter(Boolean).join(' · '))}<br><b>${x.students.length} total, ${dr} dropped, ${act} active</b></div><h2 class=cls-card-name>${esc(x.meta.section||cname(x))} ${lkChips(x)}</h2><div class=cls-card-subj>${esc(x.meta.title||cname(x))}</div><div class=cls-card-avg>${q.n?`<b>${g1(q.avg)}</b><span>class average<br>${Math.round(q.pass*100)}% passing</span>`:`<b>—</b><span>No grades yet</span>`}</div><div class=cls-card-bar><i style="width:${onPct}%"></i></div><div class=cls-card-foot><span>${q.n?`${onPct}% on track`:'Not graded yet'}</span><span>${flags||(q.n?'No one at risk':'')}</span></div></button>`}).join('')}</div><p class="mut sfe" data-sqe=hc ${HL.length?'hidden':''}>${HL.length?'No classes match your search.':HF=='arch'?'No archived classes.':'No classes in this filter.'}</p>`:`<div class="card empty"><span class="ic big">${I('book')}</span><h3>No classes yet</h3><p class=mut>Create a class first. Every detail is required before it is saved.</p><button class=pri data-a=addclass>${I('plus')}New class</button></div>`;
  const mobAct=C()?'':`<div class="bar home-actions${mob()?' mo':''}" style="margin-top:.6rem">${mob()?`<button data-a=upd>${I('refresh')}Update</button><button data-a=about>${I('info')}About</button><span class=mut>v ${VER}</span>`:''}</div>`;
- if(!mob()&&L.length)return hero+`<div class=home-split><div class=home-main>${hRowW(L)}${clsBlock}</div><aside class=home-rail aria-label="Schedule and deadlines">${miniCal()}${upcomingCard()}${dlCard()}</aside></div>`;
+ if(!mob()&&L.length)return hero+`<div class=home-split><div class=home-main>${clsBlock}</div><aside class=home-rail aria-label="Schedule and deadlines">${miniCal()}${upcomingCard()}${dlCard()}</aside></div>`;
  return hero+(L.length?homeStrip(L)+hDash(L)+dlCard():'')+clsBlock+mobAct}
 /* ---------- views ---------- */
 /* a new class, tab, component or sub-component always opens at the top */
@@ -4814,7 +4842,7 @@ function itV(c){const out=[],all=[];
 let itT='';
 /* Home card: same basis as the class record and the Grades tab (blank scores count as zero), dropped students left out */
 function clsSum(c){const A=c.students.filter(u=>!u.drop).map(u=>{const g=grades(c,u.id,1),o={last:null};TERMS.forEach(([t])=>{const x=g[t].g;o[t]=x==null?null:t=='final'?fnlG(c,x):x;if(o[t]!=null)o.last=o[t]});return o}),G=A.map(o=>o.last).filter(x=>x!=null),q={ok:0,risk:0,failed:0};G.forEach(g=>q[stat(c,g)]++);
- return{n:G.length,avg:avg(G),pass:G.length?(q.ok+q.risk)/G.length:null,risk:q.risk,fail:q.failed,tr:TERMS.map(([t])=>avg(A.map(o=>o[t]).filter(x=>x!=null)))}}
+ return{n:G.length,avg:avg(G),pass:G.length?(q.ok+q.risk)/G.length:null,ok:q.ok,risk:q.risk,fail:q.failed,tr:TERMS.map(([t])=>avg(A.map(o=>o[t]).filter(x=>x!=null)))}}
 function wkAtt(cs){const ty=new Date(),t0=ty.getFullYear()+'-'+pd(ty.getMonth()+1)+'-'+pd(ty.getDate()),k=wk(t0);let a=0,n=0;
  cs.forEach(c=>sessOf(c).forEach(e=>{if(!e.d||wk(e.d)!=k)return;c.students.forEach(u=>{n++;if(aval(c,e,u)!='A')a++})}));return n?a/n:null}
 /* ---------- v179: Home "At a glance" dashboard (phone and web layouts differ) ---------- */
