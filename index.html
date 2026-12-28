@@ -1887,10 +1887,10 @@ header{justify-content:space-between}
 @media(max-width:1080px){.home-split{grid-template-columns:1fr}.home-rail{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:1rem}}
 /* v1.96: single slim clean desktop header (no theme strip, no borders on nav buttons, vertical 3-dots, Drive check icon), full-width main, rectangular 5-col / 6->4-col cards */
 @media(min-width:900px){
- body{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ body,body.hascb,body:not(.hascb){grid-template-columns:1fr;grid-template-rows:auto 1fr}
  header,html[data-gradu] header{grid-column:1/-1;grid-row:1;position:sticky;top:0;z-index:30;padding:.35rem 1.5rem!important;min-height:50px;gap:.55rem!important;flex-wrap:nowrap!important;background:var(--card)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
- nav,#cb{display:none!important}
- main,#main{grid-column:1/-1;grid-row:2;width:100%!important;max-width:none!important;margin:0!important;padding:1.1rem 1.5rem!important}
+ nav,#cb,body.hascb #cb{display:none!important}
+ main,#main,body.hascb #main,body:not(.hascb) #main{grid-column:1/-1!important;grid-row:2!important;align-self:start;width:100%!important;max-width:none!important;margin:0!important;padding:1.1rem 1.5rem!important}
  .gbrand .gsub,.gbrand .bdv{display:none}
  .gbrand img{width:1.95rem;height:1.95rem}
  .hd-nav{display:flex;align-items:center;gap:.1rem;margin-left:auto}
@@ -2025,7 +2025,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.03',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.04',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
