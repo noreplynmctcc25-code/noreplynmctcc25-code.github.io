@@ -11,7 +11,7 @@
 <script>/* Gradu theme boot: applies the right colors before the page paints */
 (function(){try{var L=localStorage,h=document.documentElement,m=L.theme||'system',hr=L.harm||((L.sch||L.sec||L.ter)?'x':L.pair?'x':'auto');var n=new Date(),hh=n.getHours(),night=m=='dark'||(m=='system'&&matchMedia('(prefers-color-scheme:dark)').matches)||(m=='auto'&&(hh<6||hh>=18));if(night)h.dataset.dark=1;if(hr=='auto'){var y=h.style;y.setProperty('--p','#1E3A8A');y.setProperty('--sec','#3B82F6');y.setProperty('--ter','#0E7490');if(!night){y.setProperty('--bg','#F8FAFC');y.setProperty('--ink','#0F172A')}return}if(hr!='gradu')return;var T=[['#0F766E','#D97706','#F8FAFC','#0F172A'],['#1D4E89','#D97706','#F8FAFC','#0F172A'],['#1E3A5F','#38BDF8','#F8FAFC','#0F172A'],['#374151','#0E7490','#F8FAFC','#0F172A'],['#1E40AF','#B45309','#F8FAFC','#0F172A'],['#1E6B4A','#D97706','#F8FAFC','#0F172A'],['#475569','#D97706','#F8FAFC','#0F172A']][n.getDay()],y=h.style;h.dataset.gradu=1;if(night){y.setProperty('--p','#60A5FA');y.setProperty('--sec','#EAB308');y.setProperty('--bg','#121116');y.setProperty('--onp','#121116')}else{y.setProperty('--p',T[0]);y.setProperty('--sec',T[1]);y.setProperty('--bg',T[2]);y.setProperty('--ink',T[3]);y.setProperty('--onp','#FFFFFF')}}catch(e){}})();</script>
 <style>
-:root{--p:#8a5a3b;--h1:#613f29;--pri:var(--p);--bg:#f3f5fa;--card:#fff;--ink:#0f1f3d;--mut:#64708a;--line:#dfe4ee;--table-line:color-mix(in srgb,var(--ink) 50%,var(--line));--head:#eaeff8;--field:#fff;--sec:#f2b705;--ter:#0e8f9c;--ok:#1e8a5a;--bad:#c93a3a;--hl:#fff6cf}
+:root{--p:#8a5a3b;--h1:#613f29;--pri:var(--p);--bg:#f3f5fa;--card:#fff;--ink:#0f1f3d;--mut:#475569;--line:#dfe4ee;--table-line:color-mix(in srgb,var(--ink) 50%,var(--line));--head:#eaeff8;--field:#fff;--sec:#f2b705;--ter:#0e8f9c;--ok:#1e8a5a;--bad:#c93a3a;--hl:#fff6cf}
 html.gsw body>*:not(#gsp){visibility:hidden!important}
 html.gsw,html.gsw body,body.gspin{overflow:hidden!important;scrollbar-width:none!important}
 html.gsw *,body.gspin *{scrollbar-width:none!important}
@@ -40,7 +40,7 @@ html.gsw::-webkit-scrollbar,body.gspin::-webkit-scrollbar,html.gsw *::-webkit-sc
 @media(prefers-reduced-motion:reduce){.gwmw::after,#gsp .gspww::after,.gwmw .gwm circle,#gsp .gspw circle{animation:none!important}}
 @media(prefers-reduced-motion:reduce){.gi-live,.gi-live *,.gi-once *{animation:none!important}}
 
-html[data-dark="1"]{--pri:color-mix(in srgb,var(--p) 62%,#fff);--bg:#121116;--card:#1C1B22;--ink:#F8FAFC;--mut:#A1A1AA;--line:#2E2B38;--head:#24222D;--field:#18171F;--hl:#3A300B;--ok:#5dd39b;--bad:#ff8686;--acc:#EAB308;color-scheme:dark}
+html[data-dark="1"]{--pri:color-mix(in srgb,var(--p) 62%,#fff);--bg:#121116;--card:#1C1B22;--ink:#F8FAFC;--mut:#B8BDC7;--line:#2E2B38;--head:#24222D;--field:#18171F;--hl:#3A300B;--ok:#5dd39b;--bad:#ff8686;--acc:#EAB308;color-scheme:dark}
 *{box-sizing:border-box}
 ::-webkit-scrollbar{width:9px;height:9px}
 ::-webkit-scrollbar-track{background:color-mix(in srgb,var(--mut) 10%,transparent);border-radius:999px}
@@ -214,7 +214,7 @@ button.pri .gtag{background:#ffffff33;color:#fff}
 /* ---- v17 ---- */
 :root{--mqh:calc(1.7rem + env(safe-area-inset-bottom,0px))}
 body{padding-bottom:var(--mqh)}nav{max-height:calc(100vh - var(--mqh))}
-#mq{position:fixed;left:0;right:0;bottom:0;height:var(--mqh);padding-bottom:env(safe-area-inset-bottom,0px);overflow:hidden;white-space:nowrap;display:flex;align-items:center;background:var(--p);color:#fff;border-top:2px solid var(--sec);font-size:.76rem;letter-spacing:.04em;z-index:30}
+#mq{position:fixed;left:0;right:0;bottom:0;height:var(--mqh);padding-bottom:env(safe-area-inset-bottom,0px);overflow:hidden;white-space:nowrap;display:flex;align-items:center;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--mut);border-top:1px solid var(--line);font-size:.76rem;letter-spacing:.03em;z-index:30}
 #mq span{display:inline-block;padding-left:100%;animation:mq 18s linear infinite;will-change:transform}#mq:hover span{animation-play-state:paused}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){#mq{justify-content:center}#mq span{animation:none!important;padding-left:0}}
@@ -2013,7 +2013,7 @@ header{justify-content:space-between}
 .stt td.acts button:hover{color:var(--pri);background:transparent!important}
 .stt td.acts button.pri{color:var(--pri)}
 .stt td.acts button.drop-on,.stt td.acts button.dng{color:var(--bad)}
-.stu-note{margin:.85rem 0 0;font-size:.84rem;color:var(--ink);opacity:.72}
+.stu-note{margin:.85rem 0 0;font-size:.84rem;color:var(--mut);opacity:1}
 .home-bot3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.95rem;margin-top:1.1rem}
 .home-bot3>.card,.home-bot3>.upcoming-card{border-radius:16px;margin:0;padding:1rem 1.1rem}
 .home-bot3 h3{margin:0 0 .5rem;font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:.45rem}
@@ -2062,7 +2062,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.11',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.12',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
