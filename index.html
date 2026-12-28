@@ -483,7 +483,7 @@ th{font-size:.76rem;font-weight:650;letter-spacing:0}
 .pc{text-align:center;font-weight:650;min-width:2.3rem}
 tr.ft td{font-weight:650;text-align:center;background:color-mix(in srgb,var(--mut) 9%,var(--card))}
 tr.ft td.nm{text-align:left}
-tr.inc td{background:color-mix(in srgb,#f59e0b 10%,var(--card))}
+tr.inc td:not(.nm):not(.gc):not(.c){background:color-mix(in srgb,#f59e0b 10%,var(--card))}
 tr.inc td.nm{box-shadow:inset 3px 0 0 #f59e0b99}
 .qr.inc{background:color-mix(in srgb,#f59e0b 11%,transparent);border-radius:0;margin:0;padding-top:0;padding-bottom:0;border-left:0;border-right:0;border-top:0;max-height:none;overflow:visible}
 #hd,#main{transition:filter .2s ease,opacity .2s ease}
@@ -2133,7 +2133,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.46',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.47',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
