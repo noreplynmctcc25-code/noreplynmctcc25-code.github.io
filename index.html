@@ -57,7 +57,7 @@ header{grid-column:1/3;background:var(--p);color:#fff;border-bottom:3px solid va
 header:empty,nav:empty{display:none}body:has(nav:empty) main{grid-column:1/3}
 .brand{display:flex;align-items:center;gap:.6rem}.brand img{width:2.7rem;height:2.7rem;background:#fff;border-radius:50%;padding:2px}
 .brand small{display:block;font-size:.65rem;opacity:.85;letter-spacing:.01em;text-transform:uppercase}.brand b{font-size:1.05rem}
-header select{width:auto;max-width:13rem;background:#ffffff1f;color:#fff;border-color:#ffffff50}option{color:#000}
+header select{width:auto;max-width:13rem;background:#ffffff1f;color:#fff;border-color:#ffffff50}option{background:var(--card);color:var(--ink)}
 .sp{flex:1}#st{font-size:.75rem;background:#ffffff1f;padding:.2rem .65rem;border-radius:4px}#st:empty{display:none}#st[data-state=sending]{white-space:nowrap}.em{font-size:.8rem;opacity:.85}.hr{display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;min-width:0;max-width:100%}.hl{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.2rem .5rem;max-width:100%}.hb{display:flex;gap:.4rem;justify-content:flex-end}.hr .em{display:inline-block;max-width:16rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hl .em::after{content:'|';margin-left:.5rem;opacity:.7}.hl:has(#st:empty) .em::after{display:none}
 button,select,input,textarea{font:inherit;color:inherit}
 button{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:.45rem .85rem;font-weight:550;cursor:pointer;transition:background-color .15s,border-color .15s,transform .12s}
@@ -82,7 +82,7 @@ main{grid-column:2;grid-row:2;min-width:0;width:100%;max-width:none;margin:0;pad
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;margin-bottom:1rem;box-shadow:none}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem}.tbls{display:flex;gap:1rem;flex-wrap:wrap}.tbls .wrap{flex:1;min-width:15rem}
 label{display:block;font-size:.78rem;color:var(--mut)}
-input,textarea,select{width:100%;border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem;background:var(--field)}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem;background:var(--field);color:var(--ink)}
 input:focus,textarea:focus,select:focus{outline:2px solid var(--pri);outline-offset:-1px}
 .wrap{overflow:auto;border:1px solid color-mix(in srgb,var(--line) 90%,transparent);border-radius:6px;background:var(--card)}.wrap th{position:sticky;top:0;z-index:2}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
@@ -100,7 +100,7 @@ td.c{font-weight:600;min-width:3.4rem;background:var(--head)}.grid td.c-partatte
 .ab.P{background:#1e8a5a;border-color:#1e8a5a;color:#fff}.ab.L{background:#d99a00;border-color:#d99a00;color:#fff}.ab.A{background:#c93a3a;border-color:#c93a3a;color:#fff}
 .seg{display:flex;gap:.3rem}.seg .ab{min-width:3.2rem;padding:.6rem}.mini{padding:.05rem .3rem;font-size:.7rem;border-radius:6px}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.mut{color:var(--mut)}.chk{margin-left:.5rem;font-size:.85rem}
-.chip{display:inline-block;padding:.12rem .55rem;border-radius:4px;font-size:.76rem;font-weight:700;background:#8883}.chip.ok{background:#1e8a5a26}.chip.bad{background:#c93a3a26}
+.chip{display:inline-block;padding:.12rem .55rem;border-radius:4px;font-size:.76rem;font-weight:700;background:#8883;color:var(--ink)}.chip.ok{background:#1e8a5a26;color:var(--ok)}.chip.bad{background:#c93a3a26;color:var(--bad)}
 .hero{background:var(--p);color:#fff;border-radius:8px;padding:1.25rem 1.4rem;margin-bottom:1rem}.hero h1{margin:0 0 .2rem;font-size:1.65rem}.hero p{margin:.1rem 0;opacity:.92}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.8rem}
 .hc{flex-direction:column;align-items:flex-start;gap:.15rem;padding:1rem;border-radius:8px;text-align:left;box-shadow:none}.hc:hover{border-color:var(--pri)}
@@ -144,7 +144,7 @@ td.wk{background:color-mix(in srgb,var(--wc) 11%,var(--card))}th.wk{background:c
 button.pri.dng2{background:var(--bad);border-color:var(--bad)}
 .wrap.gw{max-height:max(14rem,calc(100dvh - 14rem))}.wrap.free{max-height:none;overflow-x:auto;overflow-y:hidden;max-width:100%}
 .wrap.gw tr.max th{top:var(--h1r,2.4rem)}
-.wrap td:has(>select){padding:0}.wrap td>select{width:100%;min-width:5rem;border:0;border-radius:0;background:transparent;text-align:center;padding:.5rem .3rem;cursor:pointer}
+.wrap td:has(>select){padding:0}.wrap td>select{width:100%;min-width:5rem;border:0;border-radius:0;background:transparent;color:var(--ink);text-align:center;padding:.5rem .3rem;cursor:pointer}
 .wrap td.gc,.wrap td.gc>select{text-align:left}.wrap td.gc>select{padding-left:.5rem;padding-right:.5rem}
 .wrap td>select:focus{outline:2px solid var(--pri);outline-offset:-2px;background:var(--field)}
 .gtag{display:inline-block;margin-left:.45rem;padding:.04rem .45rem;border-radius:4px;font-size:.7rem;font-weight:700;background:color-mix(in srgb,var(--ter) 22%,transparent);color:color-mix(in srgb,var(--ter) 70%,var(--ink))}
@@ -2135,7 +2135,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.50',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.51',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
