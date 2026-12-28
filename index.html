@@ -1985,13 +1985,17 @@ header{justify-content:space-between}
 .wrap th,.wrap th.nm,.wrap th.gh,.wrap th.gh.on,.wrap th.rn,.wrap th.stedit-id,.wrap th.wk,.wrap th.w0,.wrap th.w1,.wrap th.w2,.wrap th.w3,.wrap th.cg,.wrap th.cg2{background:var(--p)!important;color:#fff!important;border-right:1px solid rgba(255,255,255,.16)!important;border-bottom:1px solid rgba(255,255,255,.18)!important;padding:.45rem .65rem;font-size:.76rem;font-weight:700;text-transform:none;letter-spacing:0}
 .wrap th:last-child{border-right:0!important}
 .wrap th .dt,.wrap th .dt span,.wrap th small{color:#fff!important;opacity:1!important}
-.wrap th button:not(.allp-ic),.wrap th .nmb,.wrap th .mini:not(.allp-ic){color:#fff!important;border-color:rgba(255,255,255,.35)!important;background:rgba(255,255,255,.14)!important}
+.wrap th button:not(.allp-ic):not(.sesb),.wrap th .nmb,.wrap th .mini:not(.allp-ic):not(.sesb){color:#fff!important;border-color:rgba(255,255,255,.35)!important;background:rgba(255,255,255,.14)!important}
 .wrap th button.allp-ic{background:transparent!important;border:0!important;padding:0!important;margin-left:.2rem;min-height:0;vertical-align:middle;box-shadow:none!important;display:inline-flex;align-items:center;justify-content:center}
 .wrap th .th-dt-row{display:inline-flex;align-items:center;justify-content:center;gap:.25rem;white-space:nowrap}
 .wrap th .dt{display:inline-block}
 .wrap th button.sesb{display:inline!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;font-size:.76rem;font-weight:700;color:#fff!important;opacity:.92}
 .wrap th button.sesb:hover{opacity:1;text-decoration:underline}
-.wrap th input{background:rgba(255,255,255,.16)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important;padding:.14rem .3rem;min-height:0;font-size:.76rem;font-weight:700;text-align:center}
+.wrap th input{background:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid transparent!important;padding:.14rem .3rem;min-height:0;font-size:.76rem;font-weight:700;text-align:center}
+.wrap th input:hover:not(:disabled){border-color:rgba(255,255,255,.35)!important;background:rgba(255,255,255,.1)!important}
+.wrap th input:focus{border-color:#fff!important;background:rgba(255,255,255,.18)!important;outline:0}
+.wrap td.num-dec{text-align:right!important;font-variant-numeric:tabular-nums}
+.wrap td.num-int{text-align:center!important;font-variant-numeric:tabular-nums}
 .wrap tr.max th{font-weight:700}
 .wrap th input::placeholder{color:rgba(255,255,255,.72)}
 .wrap td,.wrap td.nm,.wrap .revgrid td,.wrap .ss-grid td{border-right:1px solid color-mix(in srgb,var(--line) 55%,transparent)!important;border-bottom:1px solid var(--line)!important;padding:.22rem .65rem;line-height:1.25;background:var(--card)}
@@ -2092,7 +2096,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.20',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.21',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3809,6 +3813,16 @@ function render(){try{render.mob=mob()}catch(_){}if(cur&&!['tests','home','cal',
  const en=[cur,view,comp,localStorage.mode,gf===''?0:1].join('|')!=render.k;render.k=[cur,view,comp,localStorage.mode,gf===''?0:1].join('|');const MN=$('#main');MN.classList.remove('enter');const clsBanner=(!mob()&&view!='home')?`<div class=cls-banner style="${clsLook(c)}"><span class=cls-banner-dot style="background:var(--cp,var(--pri))"></span><b>${esc(cname(c))}</b>${secT(c)?`<span>· ${esc(secT(c))}</span>`:''}</div>`:'';MN.innerHTML=clsBanner+(view=='home'?homeV():view=='students'?stuV(c):view=='syl'?sylV(c):view=='notes'?notesV(c):view=='grades'?gradV(c):view=='set'?setV(c):view=='srec'?srecV(c):view=='ai'?aiV(c):view=='perf'?statV(c):view=='compare'?cmpSafeV():view=='diary'?diaryV():view=='tests'?testsV():view=='cal'?calV():view=='dept'?deptV():view=='dsh'?dCard()+dsCard():termV(c,view));if(en){void MN.offsetWidth;MN.classList.add('enter');clearTimeout(render.t);render.t=setTimeout(()=>MN.classList.remove('enter'),600)}fit();topOnNav([cur,view,comp].join('|'));
  if(isT(view)&&comp!='sum'&&comp!='rev'&&comp!='list')recalcAll();if(view=='ai')aiPaint();if(view=='syl')sylPaint();fixHdr();updChk();if(view=='notes'){nthumbs();nfPaint()}
  document.querySelectorAll('.wrap td>input,.wrap th>input,.wrap td>select,.grid td>.ab').forEach(e=>e.parentNode.classList.add('ce'));
+ numAlign();
+}
+function numAlign(root){
+ (root||document).querySelectorAll('.wrap td:not(.nm):not(.gc):not(.acts)').forEach(td=>{
+  if(td.querySelector('input,select,button'))return;
+  const tx=td.textContent.trim();
+  const isDec=/^-?\d+\.\d+%?$/.test(tx),isInt=/^-?\d+%?$/.test(tx);
+  td.classList.toggle('num-dec',isDec);
+  td.classList.toggle('num-int',isInt);
+ });
 }
 function searchModal(){
  const c=C(),o=dlg(`<div class=srch-top>${I('search')}<input id=srch_inp type=search value="${esc(c?stuQ:SQ.hc)}" placeholder="${c?'Search students in '+esc(cname(c))+'…':'Search classes, subjects, sections…'}" autocomplete=off><button data-x=0 aria-label="Close search">${I('x')}</button></div><div id=srch_res class=srch-res></div>`,'srch-mdl');
@@ -4088,7 +4102,7 @@ function askExcuse(cb,cur,cancel){const o=document.createElement('div');o.id='md
 function incOf(c,t,sid,s){const T=c.terms[t],g=(u,i)=>((T.sc[u]||{})[s.id]||[])[i];return s.items.some((x,i)=>{const act=s.att?c.students.some(u=>g(u.id,i)):(+x.m>0||c.students.some(u=>hv(g(u.id,i))));return act&&!hv(g(sid,i))&&!(absLink(s)&&absAt(c,t,s,i,{id:sid}))})}
 const cnt=a=>{a=a||[];const n=k=>a.filter(x=>x==k||(k=='A'&&x=='E')).length;return `<td class="pc ok">${n('P')}</td><td class="pc warn">${n('L')}</td><td class="pc bad">${n('A')}</td>`};
  function fRows(c,T,s,gs,gr){const L=c.students.filter(u=>vis(u,gs));return [['P','Sessions present','ok',0],['L','Sessions late','warn',1],['A','Sessions absent','bad',2]].map(([k,l,cl,idx])=>{let tot=0;const cs=s.items.map((x,i)=>{const n=L.filter(u=>(v=>v==k||(k=='A'&&v=='E'))(((T.sc[u.id]||{})[s.id]||[])[i])).length;tot+=n;return `<td class="ftc ${cl}">${n}</td>`}).join('');return `<tr class=ft><td class=nm>${l}</td>${gr?'<td></td>':''}${cs}<td></td><td></td><td></td>${[0,1,2].map(j=>j==idx?`<td class="ftc ${cl}">${tot}</td>`:'<td></td>').join('')}</tr>`}).join('')}
- function recalc(sid){const c=C(),tr=$(`tr[data-sid="${sid}"]`),s=subOf(c,view,comp);if(!s)return;const qs=$(`.qsum[data-sid="${sid}"]`);if(qs)qs.outerHTML=qSummary(c,view,sid,s);if(tr){if(isPart(s)){const d=partDetails(c,view,sid,s,1),b=d.base,a=d.attendance,r=d.final,x=tr.querySelector('.c-subtotal'),n=tr.querySelector('.c-partnet'),np=tr.querySelector('.c-partnetpct'),at=tr.querySelector('.c-partattendance'),ap=tr.querySelector('.c-partattpct'),fin=tr.querySelector('.c-partfinal');if(x)x.textContent=b?f(b.to):'—';if(n)n.textContent=b?f(b.ct):'—';if(np)np.textContent=b&&b.p!=null?f(b.p):'—';if(at)at.textContent=a&&a.p!=null?f(a.to):'—';if(ap)ap.textContent=a&&a.p!=null?f(a.p):'—';if(fin)fin.textContent=r&&r.p!=null?f(r.p):'—'}else{const r=sb(c,view,sid,s),x=tr.querySelector('.c-subtotal'),y=tr.querySelector('.c-total'),z=tr.querySelector('.c-percent');if(x)x.textContent=f(r&&r.to);if(y)y.textContent=f(r&&r.ct);if(z)z.textContent=f(r&&r.p)}}document.querySelectorAll('tr[data-sid]').forEach(x=>x.classList.toggle('inc',incOf(c,view,x.dataset.sid,s)))}
+ function recalc(sid){const c=C(),tr=$(`tr[data-sid="${sid}"]`),s=subOf(c,view,comp);if(!s)return;const qs=$(`.qsum[data-sid="${sid}"]`);if(qs)qs.outerHTML=qSummary(c,view,sid,s);if(tr){if(isPart(s)){const d=partDetails(c,view,sid,s,1),b=d.base,a=d.attendance,r=d.final,x=tr.querySelector('.c-subtotal'),n=tr.querySelector('.c-partnet'),np=tr.querySelector('.c-partnetpct'),at=tr.querySelector('.c-partattendance'),ap=tr.querySelector('.c-partattpct'),fin=tr.querySelector('.c-partfinal');if(x)x.textContent=b?f(b.to):'—';if(n)n.textContent=b?f(b.ct):'—';if(np)np.textContent=b&&b.p!=null?f(b.p):'—';if(at)at.textContent=a&&a.p!=null?f(a.to):'—';if(ap)ap.textContent=a&&a.p!=null?f(a.p):'—';if(fin)fin.textContent=r&&r.p!=null?f(r.p):'—'}else{const r=sb(c,view,sid,s),x=tr.querySelector('.c-subtotal'),y=tr.querySelector('.c-total'),z=tr.querySelector('.c-percent');if(x)x.textContent=f(r&&r.to);if(y)y.textContent=f(r&&r.ct);if(z)z.textContent=f(r&&r.p)}}if(tr)numAlign(tr);document.querySelectorAll('tr[data-sid]').forEach(x=>x.classList.toggle('inc',incOf(c,view,x.dataset.sid,s)))}
 const recalcAll=()=>C().students.forEach(s=>recalc(s.id));
 /* ---------- Review: every student's score on every date (Attendance, Course works, Major performance), with a Total and % for each part ---------- */
 let revDetail=1;
@@ -4645,7 +4659,7 @@ function ssRecalcRow(c,t,sid){const tr=document.querySelector(`tr[data-ssrow="${
  const T=c.terms[t],g=grades(c,sid,1),f1=v=>v==null||v===''?'—':fx(v,1);
  T.comps.forEach(cp=>{const el=tr.querySelector(`[data-sscp="${cp.id}"]`);if(el){const x=cmp(c,t,sid,cp,1);el.textContent=x.g!=null?`${f(x.g,1)} (${f(x.w,1)})`:'—'}});
  const sx=tr.querySelector('[data-ssts]'),sg=tr.querySelector('[data-sstg]');
- if(sx)sx.textContent=f1(g[t].x);if(sg)sg.textContent=f1(g[t].g)}
+ if(sx)sx.textContent=f1(g[t].x);if(sg)sg.textContent=f1(g[t].g);numAlign(tr)}
 function ssBar(inp){const bar=$('#ssfbar');if(!bar||!inp)return;
  const c=C();if(!c)return;const d=inp.dataset.ss;if(!d)return;
  const[sid,subId,idx]=d.split('|'),u=c.students.find(x=>x.id==sid),t=grT,s=subOf(c,t,subId);if(!u||!s)return;
