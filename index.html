@@ -164,6 +164,13 @@ button:active:not(.fab){transform:scale(.97)}.hc:hover{box-shadow:0 8px 20px col
 @keyframes popin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 #main.enter>*{animation:vin .34s cubic-bezier(.2,.8,.2,1) both}#main.enter>*:nth-child(2){animation-delay:.04s}#main.enter>*:nth-child(3){animation-delay:.08s}#main.enter>*:nth-child(4){animation-delay:.12s}#main.enter>*:nth-child(n+5){animation-delay:.16s}
 #mdl{animation:fin .2s ease both}.md{animation:mdin .26s cubic-bezier(.2,.8,.2,1) both}#mdl.out{animation:fout .18s ease both}#mdl.out .md{animation:mdout .18s ease both}
+#mdl:has(.md.rdrawer){display:flex;justify-content:flex-end;align-items:stretch;padding:0!important}
+.md.rdrawer{width:min(25rem,92vw);max-width:none;height:100vh;height:100dvh;border-radius:0;border-left:1px solid var(--line);margin:0;padding:1.25rem;display:flex;flex-direction:column;gap:.35rem;box-shadow:-12px 0 36px rgba(0,0,0,.18);animation:rdrawin .24s cubic-bezier(.4,0,.2,1) both}
+#mdl.out .md.rdrawer{animation:rdrawout .18s cubic-bezier(.4,0,.2,1) both}
+.md.rdrawer .rd-list{flex:1;min-height:0;overflow-y:auto;margin:.35rem -.35rem;padding:0 .35rem}
+.md.rdrawer .bar{margin-top:auto;padding-top:.75rem;border-top:1px solid var(--line)}
+@keyframes rdrawin{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:none}}
+@keyframes rdrawout{from{opacity:1;transform:none}to{opacity:0;transform:translateX(100%)}}
 #tp.in{animation:tpin .24s cubic-bezier(.2,.8,.2,1) both}#tp.out{animation:tpout .18s ease both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 .gts{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0}.gsb{border-top:1px solid var(--line);margin-top:.6rem;padding-top:.6rem}
@@ -2117,7 +2124,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.29',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.30',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3666,10 +3673,10 @@ function classForm(){const F=[['school','School'],['dept','Department'],['instru
   closeMdl(o)};
  o.addEventListener('input',e=>e.target.classList.remove('badf'));document.body.appendChild(o)}
 function classPicker(){const L=liveS(),o=document.createElement('div');o.id='mdl';
- o.innerHTML=`<div class="md am pk"><h3>Choose class</h3><p class=mut>${L.length?'Most recent academic year first.':'You have no classes yet.'}</p>${L.map(x=>`<button class="ao ${x.id==cur?'on':''}" data-cid=${x.id}><span class=ic>${I('book')}</span><span><b>${esc(cname(x))}</b><small>${esc(x.meta.title)}${sOf(x)||aOf(x)?' · '+esc([sOf(x),aOf(x)].filter(Boolean).join(' · ')):''}</small></span></button>`).join('')}<div class=bar><button data-x=0>Cancel</button><button class=pri data-x=2>${I('plus')}New class</button></div></div>`;
+ o.innerHTML=`<div class="md am pk rdrawer"><div class=bar style="margin:0;padding:0;border:0;justify-content:space-between"><h3 style="margin:0">Choose class</h3><button type=button data-x=0 aria-label="Close" style="border:0;background:transparent;padding:.3rem;min-height:0;box-shadow:none">${I('x')}</button></div><p class=mut style="margin:0">${L.length?'Most recent academic year first.':'You have no classes yet.'}</p><div class=rd-list>${L.map(x=>`<button class="ao ${x.id==cur?'on':''}" data-cid=${x.id}><span class=ic>${I('book')}</span><span><b>${esc(cname(x))}</b><small>${esc(x.meta.title)}${sOf(x)||aOf(x)?' · '+esc([sOf(x),aOf(x)].filter(Boolean).join(' · ')):''}</small></span></button>`).join('')}</div><div class=bar><button data-x=0>Cancel</button><button class=pri data-x=2>${I('plus')}New class</button></div></div>`;
  o.onclick=e=>{if(o.classList.contains('out'))return;const b=e.target.closest('[data-cid]');
   if(b){cur=b.dataset.cid;gf='';view='students';closeMdl(o);render();scrollTo(0,0);return}
-  const x=e.target.dataset.x;if(x==='2'){closeMdl(o);classForm();return}if(x!==undefined||e.target===o)closeMdl(o)};
+  const xb=e.target.closest('[data-x]'),x=xb?xb.dataset.x:undefined;if(x==='2'){closeMdl(o);classForm();return}if(x!==undefined||e.target===o)closeMdl(o)};
  document.body.appendChild(o)}
 /* ─────────────────────────────────────────────────────────────────────
    TIMAAN SA PAGHIMO (dili makita sa app)
