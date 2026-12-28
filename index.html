@@ -2096,7 +2096,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.21',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.22',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3816,12 +3816,35 @@ function render(){try{render.mob=mob()}catch(_){}if(cur&&!['tests','home','cal',
  numAlign();
 }
 function numAlign(root){
- (root||document).querySelectorAll('.wrap td:not(.nm):not(.gc):not(.acts)').forEach(td=>{
-  if(td.querySelector('input,select,button'))return;
-  const tx=td.textContent.trim();
-  const isDec=/^-?\d+\.\d+%?$/.test(tx),isInt=/^-?\d+%?$/.test(tx);
-  td.classList.toggle('num-dec',isDec);
-  td.classList.toggle('num-int',isInt);
+ const tbls=root&&root.tagName=='TABLE'?[root]:[...(root||document).querySelectorAll('.wrap table')];
+ tbls.forEach(tb=>{
+  const cols=new Map();
+  tb.querySelectorAll('tbody tr:not(.max):not(.ft)').forEach(tr=>{
+   [...tr.children].forEach((td,ci)=>{
+    if(td.tagName!='TD'||td.matches('.nm,.gc,.acts')||td.querySelector('input,select,button'))return;
+    const cur=td.textContent.trim();
+    if(td.dataset.alignedVal!==cur)td.dataset.raw=cur;
+    const raw=td.dataset.raw;
+    const m=raw.match(/^(-?\d+)(?:\.(\d+))?(%?)$/);
+    if(!m){td.classList.remove('num-dec','num-int');return}
+    if(!cols.has(ci))cols.set(ci,[]);
+    cols.get(ci).push({td,raw,dec:m[2]?m[2].length:0,pct:m[3],num:+raw.replace('%','')});
+   });
+  });
+  cols.forEach(list=>{
+   const maxD=Math.max(...list.map(x=>x.dec));
+   list.forEach(({td,raw,pct,num})=>{
+    if(maxD>0&&Number.isFinite(num)){
+     const out=num.toFixed(maxD)+pct;
+     td.textContent=out;td.dataset.alignedVal=out;
+     td.classList.add('num-dec');td.classList.remove('num-int');
+    }else{
+     if(td.textContent.trim()!==raw)td.textContent=raw;
+     td.dataset.alignedVal=raw;
+     td.classList.add('num-int');td.classList.remove('num-dec');
+    }
+   });
+  });
  });
 }
 function searchModal(){
@@ -4102,7 +4125,7 @@ function askExcuse(cb,cur,cancel){const o=document.createElement('div');o.id='md
 function incOf(c,t,sid,s){const T=c.terms[t],g=(u,i)=>((T.sc[u]||{})[s.id]||[])[i];return s.items.some((x,i)=>{const act=s.att?c.students.some(u=>g(u.id,i)):(+x.m>0||c.students.some(u=>hv(g(u.id,i))));return act&&!hv(g(sid,i))&&!(absLink(s)&&absAt(c,t,s,i,{id:sid}))})}
 const cnt=a=>{a=a||[];const n=k=>a.filter(x=>x==k||(k=='A'&&x=='E')).length;return `<td class="pc ok">${n('P')}</td><td class="pc warn">${n('L')}</td><td class="pc bad">${n('A')}</td>`};
  function fRows(c,T,s,gs,gr){const L=c.students.filter(u=>vis(u,gs));return [['P','Sessions present','ok',0],['L','Sessions late','warn',1],['A','Sessions absent','bad',2]].map(([k,l,cl,idx])=>{let tot=0;const cs=s.items.map((x,i)=>{const n=L.filter(u=>(v=>v==k||(k=='A'&&v=='E'))(((T.sc[u.id]||{})[s.id]||[])[i])).length;tot+=n;return `<td class="ftc ${cl}">${n}</td>`}).join('');return `<tr class=ft><td class=nm>${l}</td>${gr?'<td></td>':''}${cs}<td></td><td></td><td></td>${[0,1,2].map(j=>j==idx?`<td class="ftc ${cl}">${tot}</td>`:'<td></td>').join('')}</tr>`}).join('')}
- function recalc(sid){const c=C(),tr=$(`tr[data-sid="${sid}"]`),s=subOf(c,view,comp);if(!s)return;const qs=$(`.qsum[data-sid="${sid}"]`);if(qs)qs.outerHTML=qSummary(c,view,sid,s);if(tr){if(isPart(s)){const d=partDetails(c,view,sid,s,1),b=d.base,a=d.attendance,r=d.final,x=tr.querySelector('.c-subtotal'),n=tr.querySelector('.c-partnet'),np=tr.querySelector('.c-partnetpct'),at=tr.querySelector('.c-partattendance'),ap=tr.querySelector('.c-partattpct'),fin=tr.querySelector('.c-partfinal');if(x)x.textContent=b?f(b.to):'—';if(n)n.textContent=b?f(b.ct):'—';if(np)np.textContent=b&&b.p!=null?f(b.p):'—';if(at)at.textContent=a&&a.p!=null?f(a.to):'—';if(ap)ap.textContent=a&&a.p!=null?f(a.p):'—';if(fin)fin.textContent=r&&r.p!=null?f(r.p):'—'}else{const r=sb(c,view,sid,s),x=tr.querySelector('.c-subtotal'),y=tr.querySelector('.c-total'),z=tr.querySelector('.c-percent');if(x)x.textContent=f(r&&r.to);if(y)y.textContent=f(r&&r.ct);if(z)z.textContent=f(r&&r.p)}}if(tr)numAlign(tr);document.querySelectorAll('tr[data-sid]').forEach(x=>x.classList.toggle('inc',incOf(c,view,x.dataset.sid,s)))}
+ function recalc(sid){const c=C(),tr=$(`tr[data-sid="${sid}"]`),s=subOf(c,view,comp);if(!s)return;const qs=$(`.qsum[data-sid="${sid}"]`);if(qs)qs.outerHTML=qSummary(c,view,sid,s);if(tr){if(isPart(s)){const d=partDetails(c,view,sid,s,1),b=d.base,a=d.attendance,r=d.final,x=tr.querySelector('.c-subtotal'),n=tr.querySelector('.c-partnet'),np=tr.querySelector('.c-partnetpct'),at=tr.querySelector('.c-partattendance'),ap=tr.querySelector('.c-partattpct'),fin=tr.querySelector('.c-partfinal');if(x)x.textContent=b?f(b.to):'—';if(n)n.textContent=b?f(b.ct):'—';if(np)np.textContent=b&&b.p!=null?f(b.p):'—';if(at)at.textContent=a&&a.p!=null?f(a.to):'—';if(ap)ap.textContent=a&&a.p!=null?f(a.p):'—';if(fin)fin.textContent=r&&r.p!=null?f(r.p):'—'}else{const r=sb(c,view,sid,s),x=tr.querySelector('.c-subtotal'),y=tr.querySelector('.c-total'),z=tr.querySelector('.c-percent');if(x)x.textContent=f(r&&r.to);if(y)y.textContent=f(r&&r.ct);if(z)z.textContent=f(r&&r.p)}}if(tr)numAlign(tr.closest('table'));document.querySelectorAll('tr[data-sid]').forEach(x=>x.classList.toggle('inc',incOf(c,view,x.dataset.sid,s)))}
 const recalcAll=()=>C().students.forEach(s=>recalc(s.id));
 /* ---------- Review: every student's score on every date (Attendance, Course works, Major performance), with a Total and % for each part ---------- */
 let revDetail=1;
@@ -4659,7 +4682,7 @@ function ssRecalcRow(c,t,sid){const tr=document.querySelector(`tr[data-ssrow="${
  const T=c.terms[t],g=grades(c,sid,1),f1=v=>v==null||v===''?'—':fx(v,1);
  T.comps.forEach(cp=>{const el=tr.querySelector(`[data-sscp="${cp.id}"]`);if(el){const x=cmp(c,t,sid,cp,1);el.textContent=x.g!=null?`${f(x.g,1)} (${f(x.w,1)})`:'—'}});
  const sx=tr.querySelector('[data-ssts]'),sg=tr.querySelector('[data-sstg]');
- if(sx)sx.textContent=f1(g[t].x);if(sg)sg.textContent=f1(g[t].g);numAlign(tr)}
+ if(sx)sx.textContent=f1(g[t].x);if(sg)sg.textContent=f1(g[t].g);numAlign(tr.closest('table'))}
 function ssBar(inp){const bar=$('#ssfbar');if(!bar||!inp)return;
  const c=C();if(!c)return;const d=inp.dataset.ss;if(!d)return;
  const[sid,subId,idx]=d.split('|'),u=c.students.find(x=>x.id==sid),t=grT,s=subOf(c,t,subId);if(!u||!s)return;
