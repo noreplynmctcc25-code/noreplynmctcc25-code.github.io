@@ -2028,6 +2028,9 @@ header{justify-content:space-between}
 .htrivia-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.78rem;font-weight:600;padding:.2rem .65rem;border-radius:999px;min-height:0;cursor:pointer}
 .htrivia-btn:hover{border-color:var(--pri);color:var(--pri)}
 .htrivia-ans{font-size:.88rem;color:var(--ink)}
+.hquote-line{margin-top:.55rem;font-size:.84rem;line-height:1.4;color:var(--mut);max-width:58ch}
+.hquote-line b{color:var(--ink);font-weight:600}
+.hquote-line em{font-style:italic}
 .hhero-sub{margin:.4rem 0 0;font-size:.98rem;color:var(--mut)}
 .hhero-kpis{display:flex;flex-wrap:wrap;gap:1.25rem 1.85rem;align-items:flex-start}
 .hkpi b{display:block;font-size:clamp(1.85rem,2.6vw,2.45rem);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -2230,7 +2233,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='3.12',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='3.13',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3962,11 +3965,42 @@ function fetchDailyTrivia(){
    requestAnimationFrame(homeAlign);
   }).catch(()=>{}).finally(()=>{trivBusy=0});
 }
+const QUOTE_FALLBACK=[
+ {t:'“Education is the most powerful weapon which you can use to change the world.”',a:'Nelson Mandela'},
+ {t:'“The mind is not a vessel to be filled, but a fire to be kindled.”',a:'Plutarch'},
+ {t:'“Tell me and I forget. Teach me and I remember. Involve me and I learn.”',a:'Benjamin Franklin'},
+ {t:'“It is the mark of an educated mind to be able to entertain a thought without accepting it.”',a:'Aristotle'},
+ {t:'“Live as if you were to die tomorrow. Learn as if you were to live forever.”',a:'Mahatma Gandhi'},
+ {t:'“Hope is the thing with feathers that perches in the soul, and sings the tune without the words.”',a:'Emily Dickinson'},
+ {t:'“A teacher affects eternity; he can never tell where his influence stops.”',a:'Henry Adams'}
+];
+function getDailyQuote(){
+ const day=trivDay(),uid0=trivUid();
+ try{const s=JSON.parse(localStorage['gradu.quote']||'null');if(s&&s.day===day&&s.uid===uid0&&s.t&&s.a)return s}catch(_){}
+ const pick=QUOTE_FALLBACK[Math.random()*QUOTE_FALLBACK.length|0];
+ const item={day,uid:uid0,t:pick.t,a:pick.a,live:0};
+ try{localStorage['gradu.quote']=JSON.stringify(item)}catch(_){}
+ return item;
+}
+let quoteBusy=0;
+function fetchDailyQuote(){
+ const cur0=getDailyQuote();if(cur0.live||quoteBusy||!navigator.onLine)return;
+ quoteBusy=1;
+ const usePoem=Math.random()<0.35;
+ const req=usePoem
+  ?fetch('https://poetrydb.org/random,linecount/1;2/title,author,lines.json').then(r=>r.ok?r.json():null).then(d=>{const p=Array.isArray(d)?d[0]:null;if(!p||!p.lines||!p.lines.length)return null;return{t:'“'+p.lines.slice(0,2).join(' / ')+'”',a:p.author+(p.title?' · '+p.title:'')}})
+  :fetch('https://dummyjson.com/quotes/random').then(r=>r.ok?r.json():null).then(d=>d&&d.quote?{t:'“'+d.quote+'”',a:d.author||'Unknown'}:null);
+ req.then(res=>{if(!res)return;
+  const item={day:trivDay(),uid:trivUid(),t:res.t,a:res.a,live:1};
+  try{localStorage['gradu.quote']=JSON.stringify(item)}catch(_){}
+  const el=$('#hquote-line');if(el){el.innerHTML=`<em>${esc(item.t)}</em> — <b>${esc(item.a)}</b>`;requestAnimationFrame(homeAlign)}
+ }).catch(()=>{}).finally(()=>{quoteBusy=0});
+}
 function homeV(){const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening',n=localStorage.gn||(localStorage.fn||'').split(' ')[0],L=liveS(),ARC=D.classes.filter(x=>!x.d&&x.arch),HL=hSortList(hList(L,ARC));
  const ns=sum(L.map(c=>c.students.length)),drTot=sum(L.map(c=>c.students.filter(u=>u.drop).length)),actTot=ns-drTot;
  const R=L.map(c=>({c,s:clsSum(c)})),G=R.filter(x=>x.s.n),tn=sum(G.map(x=>x.s.n)),pn=sum(G.map(x=>x.s.pass*x.s.n)),wa=wkAtt(L),H=L.length?hData(L):null;
- const tv=getDailyTrivia();if(!tv.live)setTimeout(fetchDailyTrivia,0);
- const hero=`<div class=hhero-bold><div class=hhero-lead><div class=hhero-date>${g}${n?', '+esc(n):''}. ${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</div><h1 id=htrivia-q class=htrivia-q>${esc(tv.q)}</h1><div class=htrivia-bar><span id=htrivia-cat class=htrivia-tag>Daily Trivia · ${esc(tv.cat)}</span><button type=button class=htrivia-btn data-a=trivans>${tv.rev?'Hide answer':'Show answer'}</button><span id=htrivia-ans class=htrivia-ans${tv.rev?'':' hidden'}>Answer: <b>${esc(tv.a)}</b></span></div></div>${L.length?`<div class=hhero-kpis><div class=hkpi><b>${ns}</b><small>total students<br><em>${drTot} dropped</em>, ${actTot} active</small></div><div class=hkpi><b>${tn?Math.round(pn/tn*100)+'%':'—'}</b><small>passing</small></div><div class=hkpi><b>${wa!=null?Math.round(wa*100)+'%':(H&&H.att!=null?paF(H.att)+'%':'—')}</b><small>attendance${H&&H.cur?(H.isNow?', this week':', week of '+paWl(H.cur)):''}</small></div></div>`:''}</div>`;
+ const tv=getDailyTrivia(),qt=getDailyQuote();if(!tv.live)setTimeout(fetchDailyTrivia,0);if(!qt.live)setTimeout(fetchDailyQuote,0);
+ const hero=`<div class=hhero-bold><div class=hhero-lead><div class=hhero-date>${g}${n?', '+esc(n):''}. ${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</div><h1 id=htrivia-q class=htrivia-q>${esc(tv.q)}</h1><div class=htrivia-bar><span id=htrivia-cat class=htrivia-tag>Daily Trivia · ${esc(tv.cat)}</span><button type=button class=htrivia-btn data-a=trivans>${tv.rev?'Hide answer':'Show answer'}</button><span id=htrivia-ans class=htrivia-ans${tv.rev?'':' hidden'}>Answer: <b>${esc(tv.a)}</b></span></div><div id=hquote-line class=hquote-line><em>${esc(qt.t)}</em> — <b>${esc(qt.a)}</b></div></div>${L.length?`<div class=hhero-kpis><div class=hkpi><b>${ns}</b><small>total students<br><em>${drTot} dropped</em>, ${actTot} active</small></div><div class=hkpi><b>${tn?Math.round(pn/tn*100)+'%':'—'}</b><small>passing</small></div><div class=hkpi><b>${wa!=null?Math.round(wa*100)+'%':(H&&H.att!=null?paF(H.att)+'%':'—')}</b><small>attendance${H&&H.cur?(H.isNow?', this week':', week of '+paWl(H.cur)):''}</small></div></div>`:''}</div>`;
  const clsBlock=(L.length||ARC.length)?hBar()+`<div class="cls-grid${HL.length==6?' cols-4':''}" data-sqc=hc>${HL.map(x=>{const q=clsSum(x),dr=x.students.filter(u=>u.drop).length,act=x.students.length-dr,onPct=q.n?Math.round((q.ok||0)*100/q.n):0,flags=[q.risk?`${q.risk} at risk`:'',q.fail?`${q.fail} failing`:''].filter(Boolean).join(', ');return `<button type=button class="cls-card${x.arch?' harc':''}" style="${clsLook(x)}" data-a=open data-id=${x.id} data-q="${esc([cname(x),x.meta.title,sOf(x),aOf(x)].join(' ').toLowerCase())}"><div class=cls-card-meta>${esc([x.meta.subj,x.meta.course&&x.meta.year?`${x.meta.course} ${x.meta.year}`:x.meta.course].filter(Boolean).join(' · '))}<br><b>${x.students.length} total, ${dr} dropped, ${act} active</b></div><h2 class=cls-card-name>${esc(x.meta.section||cname(x))} ${lkChips(x)}</h2><div class=cls-card-subj>${esc(x.meta.title||cname(x))}</div><div class=cls-card-avg>${q.n?`<b>${g1(q.avg)}</b><span>class average<br>${Math.round(q.pass*100)}% passing</span>`:`<b>—</b><span>No grades yet</span>`}</div><div class=cls-card-bar><i style="width:${onPct}%"></i></div><div class=cls-card-foot><span>${q.n?`${onPct}% on track`:'Not graded yet'}</span><span>${flags||(q.n?'No one at risk':'')}</span></div></button>`}).join('')}</div><p class="mut sfe" data-sqe=hc ${HL.length?'hidden':''}>${HL.length?'No classes match your search.':HF=='arch'?'No archived classes.':'No classes in this filter.'}</p>`:`<div class="card empty"><span class="ic big">${I('book')}</span><h3>No classes yet</h3><p class=mut>Create a class first. Every detail is required before it is saved.</p><button class=pri data-a=addclass>${I('plus')}New class</button></div>`;
  const mobAct=C()?'':`<div class="bar home-actions${mob()?' mo':''}" style="margin-top:.6rem">${mob()?`<button data-a=upd>${I('refresh')}Update</button><button data-a=about>${I('info')}About</button><span class=mut>v ${VER}</span>`:''}</div>`;
  if(!mob()&&L.length)return `<div class=home-split><div class=home-main>${hero}${clsBlock}${homeBot3(L)}</div><aside class=home-rail aria-label="Schedule and deadlines">${homeSchedCard(L)}${upcomingCard()}${dlCard()}</aside></div>`;
