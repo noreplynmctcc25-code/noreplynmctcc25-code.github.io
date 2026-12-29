@@ -496,9 +496,9 @@ th{font-size:.76rem;font-weight:650;letter-spacing:0}
 .cd input:disabled,.cd select:disabled{background:transparent;border-color:transparent;padding-left:0;padding-right:0;-webkit-appearance:none;appearance:none;background-image:none;text-overflow:ellipsis;opacity:1}
 .cd input:disabled::placeholder{color:var(--mut);opacity:.55}
 .cd input:not(:disabled):focus,.cd select:not(:disabled):focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 18%,transparent)}
-.stt input,.stt select{border-color:transparent;background:transparent;padding:.4rem .55rem}
-.stt tr:hover input,.stt tr:hover select{border-color:var(--line)}
-.stt input:focus,.stt select:focus{outline:0;background:var(--field);border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 18%,transparent)}
+.stt input,.stt select,.stt tr:hover input,.stt tr:hover select,.stt tr.ed input,.stt tr.ed select{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.stt input:focus,.stt select:focus{outline:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.stt td:has(>input:focus),.stt td:has(>select:focus){box-shadow:inset 0 0 0 2px var(--pri)!important;background:var(--field)!important}
 @media(max-width:899px),(hover:none) and (pointer:coarse) and (max-height:540px){body{font-size:15.5px}h1{font-size:1.45rem}h2{font-size:1.05rem}.card{padding:1rem}.cd{gap:.85rem}nav .mt{font-size:.68rem}.sbn{font-size:.92rem}th{font-size:.74rem}}
 @supports(-webkit-touch-callout:none){input,select,textarea{font-size:16px}}
 
@@ -623,7 +623,7 @@ td.absn{background:color-mix(in srgb,var(--bad) 12%,var(--card))}td.absn input{b
 .stt tr.lk input,.stt tr.lk select{pointer-events:none;cursor:default;color:var(--ink);opacity:1;-webkit-text-fill-color:var(--ink)}
 .stt tr.lk select{appearance:none;-webkit-appearance:none;background-image:none}
 .stt tr.lk:hover input,.stt tr.lk:hover select{border-color:transparent}
-.stt tr.ed{background:color-mix(in srgb,var(--pri) 7%,var(--card))}.stt tr.ed input,.stt tr.ed select{border-color:var(--line);background:var(--field)}
+.stt tr.ed td{background:color-mix(in srgb,var(--pri) 6%,var(--card))}
 .stt td.acts{white-space:nowrap}.stt th.rn,.stt td.rn{width:2.4rem;min-width:0;text-align:right;color:var(--mut);white-space:nowrap}.cmb{margin:.1rem 0 .6rem}.cmb.on{padding:.4rem .6rem;border:1px solid var(--line);border-radius:10px}.cmb .chip svg,.cmb button svg{width:1em;height:1em;vertical-align:-.12em;margin-right:.3em}.tpm .bar.tpb{display:flex;gap:.6rem}.tpm .bar.tpb button{flex:1;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .tkm input.tkd{text-align:center;min-height:0;height:2.4rem;padding:.25rem .6rem;display:block;-webkit-appearance:none;appearance:none;position:relative}.tkm input.tkd::-webkit-date-and-time-value{text-align:center;margin:0 auto}
 .tkm .tkt{display:flex;gap:.3rem;justify-content:center}.tkm .tkt label{flex:1;min-width:0;text-align:center}.tkm .tkt .tsg{display:flex;width:100%}.tkm .tkt .tbtn{flex:1;min-width:0;text-align:center;padding:.3rem .5rem}
@@ -2173,7 +2173,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.61',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.62',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3094,11 +3094,7 @@ function spOpen(x){if(!x||x.disabled||x.multiple||document.querySelector('.spk')
   kd=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
  o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(e.target===o||(b&&b.dataset.sx=='0'))return close();if(b&&b.dataset.si!=null&&!b.disabled){const k=+b.dataset.si;close();if(x.selectedIndex!==k){x.selectedIndex=k;x.dispatchEvent(new Event('input',{bubbles:true}));x.dispatchEvent(new Event('change',{bubbles:true}))}}});
  const q=o.querySelector('.sps');if(q){q.addEventListener('input',()=>{const v=q.value.toLowerCase();L.querySelectorAll('.tbpo').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(v))});if(!mob())setTimeout(()=>q.focus(),60)}}
-document.addEventListener('mousedown',e=>{const x=e.target.closest&&e.target.closest('select');if(!x||x.multiple||e.button!==0||'native' in x.dataset)return;e.preventDefault();spOpen(x)},true);
-let spT=null;document.addEventListener('touchstart',e=>{const x=e.target.closest&&e.target.closest('select');spT=x&&!x.multiple&&!('native' in x.dataset)?{x,X:e.touches[0].clientX,Y:e.touches[0].clientY}:null},{capture:true,passive:true});
-document.addEventListener('touchend',e=>{if(!spT)return;const t=e.changedTouches[0],x=spT.x,m=Math.abs(t.clientX-spT.X)+Math.abs(t.clientY-spT.Y);spT=null;if(m>12)return;e.preventDefault();spOpen(x)},{capture:true,passive:false});
-document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('select');if(x&&!x.multiple&&!('native' in x.dataset))e.preventDefault()},true);
-document.addEventListener('keydown',e=>{const x=e.target;if(!x||x.tagName!='SELECT'||x.multiple||'native' in x.dataset)return;if(e.key==' '||e.key=='Enter'||e.key=='F4'||(e.altKey&&(e.key=='ArrowDown'||e.key=='ArrowUp'))){e.preventDefault();spOpen(x)}},true);
+/* native inline selects used app-wide (v2.62) */
 
 /* v138: search + filter (Home and Tests), archive */
 let HF='act',TF='all';const SQ={hc:'',tb:''};
