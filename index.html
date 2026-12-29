@@ -2022,6 +2022,12 @@ header{justify-content:space-between}
 .hhero-lead{flex:1 1 22rem;min-width:0}
 .hhero-date{font-size:.94rem;color:var(--mut);font-weight:500}
 .hhero-bold h1{margin:.2rem 0 0;font-size:clamp(2rem,3.8vw,3.3rem);line-height:1.03;letter-spacing:-.03em;font-weight:800;color:var(--ink)}
+.hhero-bold h1.htrivia-q{font-size:clamp(1.22rem,2.1vw,1.72rem);line-height:1.25;letter-spacing:-.02em;margin:.35rem 0 0;max-width:44ch}
+.htrivia-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;margin-top:.5rem}
+.htrivia-tag{display:inline-flex;align-items:center;gap:.3rem;font-size:.76rem;font-weight:700;padding:.18rem .55rem;border-radius:999px;background:color-mix(in srgb,var(--pri) 12%,transparent);color:var(--pri)}
+.htrivia-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.78rem;font-weight:600;padding:.2rem .65rem;border-radius:999px;min-height:0;cursor:pointer}
+.htrivia-btn:hover{border-color:var(--pri);color:var(--pri)}
+.htrivia-ans{font-size:.88rem;color:var(--ink)}
 .hhero-sub{margin:.4rem 0 0;font-size:.98rem;color:var(--mut)}
 .hhero-kpis{display:flex;flex-wrap:wrap;gap:1.25rem 1.85rem;align-items:flex-start}
 .hkpi b{display:block;font-size:clamp(1.85rem,2.6vw,2.45rem);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -2224,7 +2230,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='3.11',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='3.12',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3916,12 +3922,51 @@ function homeBot3(L){
  const c2=`<div class=card><h3>Grades encoded</h3>${P.slice(0,5).map(x=>`<div class=hgrad-row style="${clsLook(x.c)}" data-a=open data-id=${x.c.id} role=button tabindex=0><span class=hgrad-pill>${esc(x.c.meta.section||lb(x.c))}</span><span class=hgrad-bar><i style="width:${Math.min(100,x.p||0)}%"></i></span><b>${Math.round(x.p||0)}%</b></div>`).join('')||'<p class=mut>Nothing to encode yet.</p>'}</div>`;
  return `<div class=home-bot3>${c1}${c2}<div class=card>${miniCal()}</div></div>`;
 }
+const TRIVIA_FALLBACK=[
+ {cat:'Science',q:'Which planet in our solar system has the most confirmed moons?',a:'Saturn'},
+ {cat:'Mathematics',q:'What is the only even prime number?',a:'2'},
+ {cat:'History',q:'In which year did the Gutenberg printing press begin operating in Europe?',a:'Around 1440'},
+ {cat:'Geography',q:'Which river flows through the most countries in the world?',a:'The Danube'},
+ {cat:'Biology',q:'What is the powerhouse organelle of a eukaryotic cell?',a:'Mitochondrion'},
+ {cat:'Chemistry',q:'What is the chemical symbol for gold, derived from its Latin name aurum?',a:'Au'},
+ {cat:'Literature',q:'Who wrote the 1949 dystopian novel "1984"?',a:'George Orwell'},
+ {cat:'Physics',q:'What is the approximate speed of light in a vacuum in kilometers per second?',a:'300,000 km/s'},
+ {cat:'Astronomy',q:'What is the name of the galaxy closest in size and distance to the Milky Way?',a:'Andromeda'},
+ {cat:'Economics',q:'What term describes a general rise in prices and fall in purchasing power over time?',a:'Inflation'}
+];
+const b64u8=s=>{try{return new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))}catch(_){return atob(s)}};
+const trivUid=()=>U||(localStorage.gradu_uid||(localStorage.gradu_uid=Math.random().toString(36).slice(2,10)));
+const trivDay=()=>new Date().toLocaleDateString('en-CA');
+function getDailyTrivia(){
+ const day=trivDay(),uid0=trivUid();
+ try{const saved=JSON.parse(localStorage['gradu.trivia']||'null');if(saved&&saved.day===day&&saved.uid===uid0&&saved.q&&saved.a)return saved}catch(_){}
+ const pick=TRIVIA_FALLBACK[Math.random()*TRIVIA_FALLBACK.length|0];
+ const item={day,uid:uid0,cat:pick.cat,q:pick.q,a:pick.a,rev:0,live:0};
+ try{localStorage['gradu.trivia']=JSON.stringify(item)}catch(_){}
+ return item;
+}
+let trivBusy=0;
+function fetchDailyTrivia(){
+ const cur0=getDailyTrivia();if(cur0.live||trivBusy||!navigator.onLine)return;
+ trivBusy=1;
+ const cats=[9,10,17,18,19,22,23],cat=cats[Math.random()*cats.length|0];
+ fetch(`https://opentdb.com/api.php?amount=1&category=${cat}&type=multiple&encode=base64`)
+  .then(r=>r.ok?r.json():null)
+  .then(d=>{const x=d&&d.response_code===0&&d.results&&d.results[0];if(!x)return;
+   const item={day:trivDay(),uid:trivUid(),cat:b64u8(x.category),q:b64u8(x.question),a:b64u8(x.correct_answer),rev:0,live:1};
+   try{localStorage['gradu.trivia']=JSON.stringify(item)}catch(_){}
+   const qEl=$('#htrivia-q'),cEl=$('#htrivia-cat'),aEl=$('#htrivia-ans');
+   if(qEl)qEl.textContent=item.q;
+   if(cEl)cEl.textContent='Daily Trivia · '+item.cat;
+   if(aEl){aEl.hidden=!item.rev;aEl.innerHTML=`Answer: <b>${esc(item.a)}</b>`}
+   requestAnimationFrame(homeAlign);
+  }).catch(()=>{}).finally(()=>{trivBusy=0});
+}
 function homeV(){const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening',n=localStorage.gn||(localStorage.fn||'').split(' ')[0],L=liveS(),ARC=D.classes.filter(x=>!x.d&&x.arch),HL=hSortList(hList(L,ARC));
  const ns=sum(L.map(c=>c.students.length)),drTot=sum(L.map(c=>c.students.filter(u=>u.drop).length)),actTot=ns-drTot;
  const R=L.map(c=>({c,s:clsSum(c)})),G=R.filter(x=>x.s.n),tn=sum(G.map(x=>x.s.n)),pn=sum(G.map(x=>x.s.pass*x.s.n)),wa=wkAtt(L),H=L.length?hData(L):null;
- const needList=R.map(x=>({c:x.c,n:(x.s.risk||0)+(x.s.fail||0)})).filter(x=>x.n>0),needTot=sum(needList.map(x=>x.n));
- const needSub=needTot?`${needList.slice(0,2).map(x=>`${x.n} in ${esc(x.c.meta.section||cname(x.c))}`).join(' and ')}${needList.length>2?` (+${needList.length-2} more)`:''} need attention on grades.`:'Every graded class is currently on track.';
- const hero=`<div class=hhero-bold><div class=hhero-lead><div class=hhero-date>${g}${n?', '+esc(n):''}. ${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</div><h1>${needTot?`${needTot} student${needTot==1?'':'s'} need${needTot==1?'s':''} you.`:(L.length?`${L.length} active class${L.length==1?'':'es'}.`:'Welcome to gradü.')}</h1><div class=hhero-sub>${L.length?needSub:'Create your first class to begin recording attendance and grades.'}</div></div>${L.length?`<div class=hhero-kpis><div class=hkpi><b>${ns}</b><small>total students<br><em>${drTot} dropped</em>, ${actTot} active</small></div><div class=hkpi><b>${tn?Math.round(pn/tn*100)+'%':'—'}</b><small>passing</small></div><div class=hkpi><b>${wa!=null?Math.round(wa*100)+'%':(H&&H.att!=null?paF(H.att)+'%':'—')}</b><small>attendance${H&&H.cur?(H.isNow?', this week':', week of '+paWl(H.cur)):''}</small></div></div>`:''}</div>`;
+ const tv=getDailyTrivia();if(!tv.live)setTimeout(fetchDailyTrivia,0);
+ const hero=`<div class=hhero-bold><div class=hhero-lead><div class=hhero-date>${g}${n?', '+esc(n):''}. ${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</div><h1 id=htrivia-q class=htrivia-q>${esc(tv.q)}</h1><div class=htrivia-bar><span id=htrivia-cat class=htrivia-tag>Daily Trivia · ${esc(tv.cat)}</span><button type=button class=htrivia-btn data-a=trivans>${tv.rev?'Hide answer':'Show answer'}</button><span id=htrivia-ans class=htrivia-ans${tv.rev?'':' hidden'}>Answer: <b>${esc(tv.a)}</b></span></div></div>${L.length?`<div class=hhero-kpis><div class=hkpi><b>${ns}</b><small>total students<br><em>${drTot} dropped</em>, ${actTot} active</small></div><div class=hkpi><b>${tn?Math.round(pn/tn*100)+'%':'—'}</b><small>passing</small></div><div class=hkpi><b>${wa!=null?Math.round(wa*100)+'%':(H&&H.att!=null?paF(H.att)+'%':'—')}</b><small>attendance${H&&H.cur?(H.isNow?', this week':', week of '+paWl(H.cur)):''}</small></div></div>`:''}</div>`;
  const clsBlock=(L.length||ARC.length)?hBar()+`<div class="cls-grid${HL.length==6?' cols-4':''}" data-sqc=hc>${HL.map(x=>{const q=clsSum(x),dr=x.students.filter(u=>u.drop).length,act=x.students.length-dr,onPct=q.n?Math.round((q.ok||0)*100/q.n):0,flags=[q.risk?`${q.risk} at risk`:'',q.fail?`${q.fail} failing`:''].filter(Boolean).join(', ');return `<button type=button class="cls-card${x.arch?' harc':''}" style="${clsLook(x)}" data-a=open data-id=${x.id} data-q="${esc([cname(x),x.meta.title,sOf(x),aOf(x)].join(' ').toLowerCase())}"><div class=cls-card-meta>${esc([x.meta.subj,x.meta.course&&x.meta.year?`${x.meta.course} ${x.meta.year}`:x.meta.course].filter(Boolean).join(' · '))}<br><b>${x.students.length} total, ${dr} dropped, ${act} active</b></div><h2 class=cls-card-name>${esc(x.meta.section||cname(x))} ${lkChips(x)}</h2><div class=cls-card-subj>${esc(x.meta.title||cname(x))}</div><div class=cls-card-avg>${q.n?`<b>${g1(q.avg)}</b><span>class average<br>${Math.round(q.pass*100)}% passing</span>`:`<b>—</b><span>No grades yet</span>`}</div><div class=cls-card-bar><i style="width:${onPct}%"></i></div><div class=cls-card-foot><span>${q.n?`${onPct}% on track`:'Not graded yet'}</span><span>${flags||(q.n?'No one at risk':'')}</span></div></button>`}).join('')}</div><p class="mut sfe" data-sqe=hc ${HL.length?'hidden':''}>${HL.length?'No classes match your search.':HF=='arch'?'No archived classes.':'No classes in this filter.'}</p>`:`<div class="card empty"><span class="ic big">${I('book')}</span><h3>No classes yet</h3><p class=mut>Create a class first. Every detail is required before it is saved.</p><button class=pri data-a=addclass>${I('plus')}New class</button></div>`;
  const mobAct=C()?'':`<div class="bar home-actions${mob()?' mo':''}" style="margin-top:.6rem">${mob()?`<button data-a=upd>${I('refresh')}Update</button><button data-a=about>${I('info')}About</button><span class=mut>v ${VER}</span>`:''}</div>`;
  if(!mob()&&L.length)return `<div class=home-split><div class=home-main>${hero}${clsBlock}${homeBot3(L)}</div><aside class=home-rail aria-label="Schedule and deadlines">${homeSchedCard(L)}${upcomingCard()}${dlCard()}</aside></div>`;
@@ -5783,6 +5828,7 @@ document.addEventListener('click',async e=>{if((pop||tp)&&!e.target.closest('nav
  case'qnext':return qmove(1);
  case'open':cur=d.id;gf='';view='students';return render();
  case'about':return aboutDlg();
+ case'trivans':{const tv=getDailyTrivia();tv.rev=tv.rev?0:1;try{localStorage['gradu.trivia']=JSON.stringify(tv)}catch(_){}const a=$('#htrivia-ans');if(a)a.hidden=!tv.rev;b.textContent=tv.rev?'Hide answer':'Show answer';return}
  case'upd':{try{if(navigator.serviceWorker)for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();if(window.caches)for(const k of await caches.keys())await caches.delete(k)}catch(_){}return location.reload()}
  case'tp':if(tp)return closeTp();tpTake();tp=1;tpNew=1;return render();
  case'tpok':tpSnap=null;return closeTp();
