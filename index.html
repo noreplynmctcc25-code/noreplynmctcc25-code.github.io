@@ -1335,6 +1335,17 @@ html[data-dark="1"] .glg{color:var(--pri)}
 .cdtb.cdtb-ed .cdtr.cdtr-wide .cdv{padding:.45rem .65rem}
 .cd-wbar{background:color-mix(in srgb,var(--pri) 7%,var(--card))!important;padding:.45rem .75rem!important;margin:-.8rem -1rem .8rem!important;border-bottom:1px solid var(--line)!important}
 .cd-wbar .cd-wbtn{min-width:2rem;height:2rem;padding:0 .5rem!important;border-radius:6px;display:inline-flex;align-items:center;justify-content:center}
+.cd-sch-list{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;padding:.35rem .65rem;width:100%}
+.cd-sch-chip{display:inline-flex;align-items:center;gap:.3rem;font-size:.82rem;color:var(--ink);background:color-mix(in srgb,var(--pri) 9%,var(--card));border:1px solid color-mix(in srgb,var(--pri) 22%,var(--line));border-radius:6px;padding:.16rem .42rem;white-space:nowrap}
+.cd-sch-x{border:0!important;background:transparent!important;padding:0 .12rem!important;min-height:0!important;box-shadow:none!important;color:var(--mut);font-size:.95rem;line-height:1;cursor:pointer}
+.cd-sch-x:hover{color:var(--bad)}
+.cd-sch-add{min-width:1.75rem;height:1.75rem;padding:0!important;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.sch-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;margin:.35rem 0 .85rem}
+.sch-days button{padding:.45rem .15rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.8rem;font-weight:650;min-height:0;cursor:pointer;text-align:center}
+.sch-days button.on{background:var(--pri);border-color:var(--pri);color:var(--onp,#fff)}
+.sch-times{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:.75rem}
+.sch-times label{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;font-weight:600;color:var(--mut)}
+.sch-times .tbtn{width:100%;justify-content:center}
 .cdtb.cdtb-ed .cdv .cdv-yr{flex:0 0 4.8rem}
 .cdtb.cdtb-ed .cdv .cdv-ck{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--mut);white-space:nowrap;flex:0 0 auto;cursor:pointer}
 .cdtb.cdtb-ed .cdtr.cdtr-wide{grid-column:1/-1;grid-template-columns:minmax(8.5rem,19%) minmax(0,1fr);border-right:0!important}
@@ -2265,7 +2276,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='3.22',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='3.23',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3323,7 +3334,7 @@ function cdTable(c,ed){const m=c.meta||{},sl=m.slots||[],A=AT(c),n=c.students.fi
   ['Class type',ed?`<select data-m=type>${TYP.map(x=>`<option ${x==typOf(c)?'selected':''}>${x}</option>`).join('')}</select>`:typOf(c)],
   ['Computation type',ed?`<select ${c.terms.final&&c.terms.final.cm?'disabled':''} data-m=fmode><option value=m20f80 ${fmodeOf(c)=='m20f80'?'selected':''}>Midterm (20) · Final (80)</option><option value=m80f20 ${fmodeOf(c)=='m80f20'?'selected':''}>Midterm (80) · Final (20)</option></select>`:fmodeLab(fmodeOf(c))],
   ['Instructor',ed?inp('instructor'):m.instructor],
-  ['Schedule',ed?schedEd(c,1):(m.sched||'No schedule yet'),ed?1:0],
+  ['Schedule',ed?`<div class=cd-sch-list>${sl.length?sl.map((x,i)=>`<span class=cd-sch-chip>${DAYS[x.d].slice(0,3)} ${t12(x.s)} to ${t12(x.e)}<button type=button class=cd-sch-x data-cl=sldel data-i=${i} title="Remove" aria-label="Remove ${DAYS[x.d]} ${t12(x.s)} to ${t12(x.e)}">×</button></span>`).join(''):'<span class=mut style="font-size:.84rem">No schedule yet</span>'}<button type=button class="cd-sch-add" data-cl=slmodal title="Add schedule" aria-label="Add schedule">${I('plus')}</button></div>`:(m.sched||'No schedule yet')],
   ['Sessions per week',sl.length||'—'],
   ['Equivalent points','Present '+A.p+' · Late '+A.l+' · Absent 0'],
   ['Number of students',n+(c.students.length>n?' ('+(c.students.length-n)+' dropped)':'')],
@@ -6784,6 +6795,23 @@ function timeDlg(v,cb){const[H,M]=String(v||'08:00').split(':').map(Number),IH=4
   else if(b.dataset.x=='0')closeMdl(o);else if(b.dataset.x=='1'){closeMdl(o);cb(pad(h%12+(ap=='PM'?12:0))+':'+pad(m))}};
  setTimeout(()=>{for(const k of['h','m','a']){go(k,idx[k](),0);paint(k)}presets()},30)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tpk]');if(!b||b.disabled)return;const h=b.parentNode.querySelector('input[type=hidden]');timeDlg(h.value,v=>{h.value=v;b.textContent=tl12(v);h.dispatchEvent(new Event('change',{bubbles:true}))})});
+function schedModal(c){
+ const sl=c.meta.slots||[],used=new Set(sl.map(x=>x.d)),defD=[0,1,2,3,4,5,6].find(d=>!used.has(d))??1;
+ const o=dlg(`<div class=rd-hd><div><h3>Add schedule</h3><small>${esc(cname(c))}</small></div><button type=button class=rd-x data-x=0 aria-label="Close">${I('x')}</button></div><div class=rd-body style="padding-top:.2rem"><label style="font-size:.8rem;font-weight:600;color:var(--mut)">Day</label><div class=sch-days>${[0,1,2,3,4,5,6].map(d=>`<button type=button data-sd0=${d} class="${d==defD?'on':''}">${DAYS[d].slice(0,3)}</button>`).join('')}</div><div class=sch-times><label>From${TS12('08:00','id=shm_s','')}</label><label>To${TS12('09:00','id=shm_e','')}</label></div><small class=bad id=shm_err style="display:block;min-height:1.1rem;margin-bottom:.5rem"></small><div class=bar style="margin-top:.2rem"><span class=sp></span><button type=button data-x=0>Cancel</button><button type=button class=pri data-x=1>${I('plus')}Add</button></div></div>`,'rdrawer');
+ o.onclick=e=>{
+  if(o.classList.contains('out'))return;
+  const db=e.target.closest('[data-sd0]');if(db){db.classList.toggle('on');return}
+  const x=e.target.closest('[data-x]');if(x){
+   if(x.dataset.x=='0'){closeMdl(o);return}
+   const days=[...o.querySelectorAll('[data-sd0].on')].map(z=>+z.dataset.sd0),s=o.querySelector('#shm_s').value,en=o.querySelector('#shm_e').value,err=o.querySelector('#shm_err');
+   if(!days.length){err.textContent='Select at least one day.';return}
+   const next=[...sl,...days.map(d=>({d,s,e:en}))],er=slotErr(next);
+   if(er){err.textContent=er;return}
+   closeMdl(o);setS(c,next);return;
+  }
+  if(e.target===o)closeMdl(o);
+ };
+}
 function taskDlg(){const o=dlg(`<h3>Add personal task</h3><label>Task<textarea id=tk_t rows=4 style="min-height:6.5rem;resize:vertical;font:inherit" autocomplete=off></textarea></label><label>Date<input id=tk_d class=tkd type=date value="${calSel}"></label><div class=tkt><label>From<div>${TS12('08:00','id=tk_tm','')}</div></label><label>To<div>${TS12('09:00','id=tk_te','')}</div></label></div><small class=bad id=tk_e></small><div class=bar><button data-x=0>Cancel</button><button class=pri data-x=1>Add task</button></div>`,'tkm');
  o.onclick=e=>{if(o.classList.contains('out'))return;const x=e.target.dataset.x;if(x=='1'){const t=o.querySelector('#tk_t').value.trim(),d=o.querySelector('#tk_d').value,tm=o.querySelector('#tk_tm').value,te=o.querySelector('#tk_te').value;if(!t||!d){o.querySelector('#tk_e').textContent='Enter the task and the date.';return}if(te<=tm){o.querySelector('#tk_e').textContent='The end time must be after the start time.';return}TKs([...TK(),{id:uid(),t,d,tm,te,done:0}]);calSel=d;closeMdl(o);render()}else if(x=='0'||e.target===o)closeMdl(o)};setTimeout(()=>o.querySelector('#tk_t').focus(),80)}
 /* schedule picker: one box per day, each with its own time or times; n=1 for the New class dialog */
@@ -6839,6 +6867,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!
  else if(a=='tbopen'){tbCid=b.dataset.id;tbSel=b.dataset.tid;tbTab='setup';tbSecs=null;view='tests'}
  else if(a=='cdue'&&c){const x=secOf(c,b.dataset.id);if(x){x.due='';ntMark(c,x.id);mark(c)}}
  else if((a=='sladd'||a=='sldayadd')&&c&&cde==c.id){const sl=c.meta.slots||[];return setS(c,[...sl,nextSlot(sl,+b.dataset.d)])}
+ else if(a=='slmodal'&&c&&cde==c.id){return schedModal(c)}
  else if(a=='sldday'&&c&&cde==c.id)return setS(c,(c.meta.slots||[]).filter(x=>x.d!=+b.dataset.d));
  else if(a=='sldel'&&c&&cde==c.id)return setS(c,(c.meta.slots||[]).filter((_,i)=>i!=+b.dataset.i));
  else return;render()});
