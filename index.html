@@ -2083,9 +2083,10 @@ header{justify-content:space-between}
 .att-sel-wrap .ab-dot:not(.P):not(.L):not(.A):not(.E){display:none}
 .att-sel,.cmlock .att-sel:disabled{position:absolute;inset:0;width:100%!important;height:100%!important;min-width:0!important;opacity:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;cursor:pointer;margin:0;padding:0!important;border:0!important}
 .cmlock .att-sel:disabled,.att-sel:disabled{cursor:default}
-.ex-pop{position:fixed;z-index:120;min-width:10.5rem;max-width:14rem;padding:.3rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:.1rem}
-.ex-pop button.ex-opt{width:100%;justify-content:flex-start;text-align:left;border:0!important;background:transparent!important;color:var(--ink)!important;padding:.38rem .6rem!important;min-height:0;border-radius:6px!important;font-size:.83rem;font-weight:600;box-shadow:none!important}
-.ex-pop button.ex-opt:hover,.ex-pop button.ex-opt.on{background:color-mix(in srgb,var(--pri) 14%,transparent)!important;color:var(--pri)!important}
+.att-pop,.ex-pop{position:fixed;z-index:120;min-width:9.5rem;max-width:14rem;padding:.3rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:.1rem}
+.att-pop button.att-opt,.ex-pop button.ex-opt{width:100%;justify-content:space-between;text-align:left;border:0!important;background:transparent!important;color:var(--ink)!important;padding:.38rem .6rem!important;min-height:1.85rem;border-radius:6px!important;font-size:.83rem;font-weight:600;box-shadow:none!important}
+.att-pop button.att-opt:hover,.att-pop button.att-opt.on,.att-pop button.att-opt.open,.ex-pop button.ex-opt:hover,.ex-pop button.ex-opt.on{background:color-mix(in srgb,var(--pri) 14%,transparent)!important;color:var(--pri)!important}
+.att-pop .att-arr{opacity:.6;font-size:.85em;margin-left:.4rem}
 .ex-pop .ex-oth{display:flex;flex-direction:column;gap:.35rem;padding:.35rem .4rem .25rem}
 .ex-pop .ex-oth input{font-size:.82rem;padding:.3rem .45rem}
 .ex-pop .ex-oth-b{display:flex;gap:.3rem;justify-content:flex-end}
@@ -2191,7 +2192,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.77',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.78',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -4252,7 +4253,7 @@ function termV(c,t){const T=c.terms[t];let cp=null,s=null;if(!['rev','sum','shee
    const subs=(cp&&cp.subs.length>1)?`<div class=term-subrow><div class=term-subtabs>${cp.subs.map(x=>`<button type=button class="${comp==x.id?'on':''}" data-v=${t} data-sb=${x.id}><small>${esc(x.name)}</small><b>${x.w}%</b></button>`).join('')}</div>${subCfg(c,t,cp,s,0)}</div>`:'';
    return main+subs;
   }
-const attCellHtml=(T,u,subId,i,v,lk,ssAttrs='')=>`<span class="att-sel-wrap${v?' '+v:''}"${v=='E'?` title="Excused: ${esc(exOf(T,u.id,subId,i)||'no reason')}"`:''}><i class="ab-dot ${v||''}"></i><span class=att-lbl>${v||'·'}</span><select class="att-sel${ssAttrs?' ss-inp':''}" data-att="${u.id}|${subId}|${i}" data-prev="${v||''}"${ssAttrs}${lk?' disabled':''} aria-label="Attendance"><option value=""${!v?' selected':''}></option><option value="P"${v=='P'?' selected':''}>Present</option><option value="L"${v=='L'?' selected':''}>Late</option><option value="A"${v=='A'?' selected':''}>Absent</option><option value="E"${v=='E'?' selected':''}>Excused</option></select></span>`;
+const attCellHtml=(T,u,subId,i,v,lk,ssAttrs='')=>`<button type=button class="att-sel-wrap${v?' '+v:''}${ssAttrs?' ss-inp':''}" data-a=attdrop data-att="${u.id}|${subId}|${i}" data-prev="${v||''}"${ssAttrs}${lk?' disabled':''}${v=='E'?` title="Excused: ${esc(exOf(T,u.id,subId,i)||'no reason')}"`:''} style="border:0;background:transparent;box-shadow:none"><i class="ab-dot ${v||''}"></i><span class=att-lbl>${v||'·'}</span></button>`;
   function termV0(c,t){const T=c.terms[t],lab=TERMS.find(x=>x[0]==t)[1];
  if(comp=='list')return compListV(c,t);
  if(comp=='sheet')return sheetV(c,t);
@@ -4304,26 +4305,49 @@ function askSess(L,guess,date,cb){const o=document.createElement('div');o.id='md
  document.body.appendChild(o)}
 function askSessFor(c,t,s,i){const r=attRef(c,t,s,i);if(r.st!='ask')return;askSess(r.L,r.guess,s.items[i].d,n=>{s.items[i].sess=n;mark(c);keep()})}
 const EXR=['Sick','Intramurals','School Event','Student Org','Tesda','Training','Birthday','Family','Others'],exOf=(T,sid,sub,i)=>(((T.er||{})[sid+'|'+sub])||[])[i]||'';
-function excuseMenu(anchor,cb,cur,cancel){
- document.querySelectorAll('.ex-pop').forEach(x=>x.remove());
- const m=document.createElement('div');m.className='ex-pop';m.setAttribute('role','menu');
- m.innerHTML=EXR.map(r=>`<button type=button class="ex-opt${r==cur?' on':''}" data-r="${r}">${r}</button>`).join('');
+function attMenu(btn,c,t,sid,subId,idx,isSs){
+ document.querySelectorAll('.att-pop,.ex-pop').forEach(x=>x.remove());
+ const T=c.terms[t];if(!T||T.cm)return;
+ const o=((T.sc[sid]??={})[subId]??=[]),curV=o[+idx]||'',curR=exOf(T,sid,subId,+idx);
+ const m=document.createElement('div');m.className='att-pop';m.setAttribute('role','menu');
+ const opts=[['',''],['P','Present'],['L','Late'],['A','Absent'],['E','Excused']];
+ m.innerHTML=opts.map(([k,l])=>`<button type=button class="att-opt${curV==k?' on':''}" data-av="${k}"><span>${l||'&nbsp;'}</span>${k=='E'?'<span class=att-arr>›</span>':''}</button>`).join('');
  document.body.appendChild(m);
- const rc=anchor.getBoundingClientRect(),mw=m.offsetWidth,mh=m.offsetHeight;
- const left=rc.right+6+mw<=innerWidth?rc.right+6:Math.max(8,rc.left-mw-6);
- const top=Math.min(Math.max(8,rc.top),Math.max(8,innerHeight-mh-8));
+ const rc=btn.getBoundingClientRect(),mw=m.offsetWidth,mh=m.offsetHeight;
+ const left=Math.min(Math.max(8,rc.left),Math.max(8,innerWidth-mw-8));
+ const top=rc.bottom+4+mh<=innerHeight?rc.bottom+4:Math.max(8,rc.top-mh-4);
  m.style.left=left+'px';m.style.top=top+'px';
- let done=0;
- const fin=fn=>{if(done)return;done=1;document.removeEventListener('mousedown',out,true);document.removeEventListener('keydown',kd,true);m.remove();if(fn)fn()},
-  out=e=>{if(!m.contains(e.target))fin(cancel)},
-  kd=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();fin(cancel)}};
+ let ex=null,done=0,ht=null;
+ const closeEx=()=>{if(ex){ex.remove();ex=null}m.querySelectorAll('[data-av="E"]').forEach(b=>b.classList.remove('open'))};
+ const fin=()=>{if(done)return;done=1;clearTimeout(ht);document.removeEventListener('mousedown',out,true);document.removeEventListener('keydown',kd,true);closeEx();m.remove()};
+ const out=e=>{if(!m.contains(e.target)&&!(ex&&ex.contains(e.target))&&!btn.contains(e.target))fin()};
+ const kd=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();fin();btn.focus&&btn.focus()}};
  setTimeout(()=>{document.addEventListener('mousedown',out,true);document.addEventListener('keydown',kd,true)},0);
- m.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=b.dataset.r;
-  if(r=='Others'){m.innerHTML=`<div class=ex-oth><input type=text maxlength=15 placeholder="Reason (max 15 chars)" value="${esc(String(cur||'').startsWith('Others: ')?cur.slice(8):'')}" autocomplete=off><small class=bad style="display:none;font-size:.73rem"></small><div class=ex-oth-b><button type=button data-c=0>Cancel</button><button type=button class=pri data-c=1>Save</button></div></div>`;
-   const inp=m.querySelector('input'),err=m.querySelector('.bad'),save=()=>{const v=inp.value.trim();if(!v){err.textContent='Enter a reason.';err.style.display='';return}if([...v].length>15){err.textContent='Max 15 characters.';err.style.display='';return}fin(()=>cb('Others: '+v))};
-   m.querySelector('[data-c="0"]').onclick=()=>fin(cancel);m.querySelector('[data-c="1"]').onclick=save;
-   inp.onkeydown=ev=>{if(ev.key=='Enter'){ev.preventDefault();save()}};inp.focus();return}
-  fin(()=>cb(r))};
+ const apply=(v,r)=>{const er=((T.er??={})[sid+'|'+subId]??=[]);o[+idx]=v;er[+idx]=v=='E'?(r||''):null;btn.dataset.prev=v||'';
+  btn.className='att-sel-wrap'+(v?' '+v:'')+(isSs?' ss-inp':'');
+  const dt=btn.querySelector('.ab-dot'),lb=btn.querySelector('.att-lbl');if(dt)dt.className='ab-dot '+(v||'');if(lb)lb.textContent=v||'·';
+  if(v=='E')btn.title='Excused: '+(r||'no reason');else btn.removeAttribute('title');
+  fin();mark(c);absSoon(c);if(isSs){ssRecalcRow(c,t,sid);ssBar(btn)}else keep()};
+ const showEx=()=>{
+  clearTimeout(ht);if(ex)return;
+  const eb=m.querySelector('[data-av="E"]');if(!eb)return;eb.classList.add('open');
+  ex=document.createElement('div');ex.className='ex-pop';ex.setAttribute('role','menu');
+  ex.innerHTML=EXR.map(r=>`<button type=button class="ex-opt${r==curR?' on':''}" data-r="${r}">${r}</button>`).join('');
+  document.body.appendChild(ex);
+  const mr=m.getBoundingClientRect(),er=eb.getBoundingClientRect(),ew=ex.offsetWidth,eh=ex.offsetHeight;
+  const el=mr.right+4+ew<=innerWidth?mr.right+4:Math.max(8,mr.left-ew-4);
+  const et=Math.min(Math.max(8,er.top),Math.max(8,innerHeight-eh-8));
+  ex.style.left=el+'px';ex.style.top=et+'px';
+  ex.onmouseenter=()=>clearTimeout(ht);
+  ex.onclick=ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const r=b.dataset.r;
+   if(r=='Others'){ex.innerHTML=`<div class=ex-oth><input type=text maxlength=15 placeholder="Reason (max 15 chars)" value="${esc(String(curR||'').startsWith('Others: ')?curR.slice(8):'')}" autocomplete=off><small class=bad style="display:none;font-size:.73rem"></small><div class=ex-oth-b><button type=button data-c=0>Cancel</button><button type=button class=pri data-c=1>Save</button></div></div>`;
+    const inp=ex.querySelector('input'),err=ex.querySelector('.bad'),save=()=>{const v=inp.value.trim();if(!v){err.textContent='Enter a reason.';err.style.display='';return}if([...v].length>15){err.textContent='Max 15 characters.';err.style.display='';return}apply('E','Others: '+v)};
+    ex.querySelector('[data-c="0"]').onclick=fin;ex.querySelector('[data-c="1"]').onclick=save;
+    inp.onkeydown=e2=>{if(e2.key=='Enter'){e2.preventDefault();save()}};inp.focus();return}
+   apply('E',r)};
+ };
+ m.addEventListener('mouseover',e=>{const b=e.target.closest('[data-av]');if(!b)return;if(b.dataset.av=='E')showEx();else closeEx()});
+ m.onclick=e=>{const b=e.target.closest('[data-av]');if(!b)return;const v=b.dataset.av||null;if(v=='E'){showEx();return}apply(v,'')};
 }
 function askExcuse(cb,cur,cancel){const o=document.createElement('div');o.id='mdl';
  o.innerHTML=`<div class="md am"><h3>Excused absence</h3><p class=mut>Choose the reason. An excused absence counts as zero points, the same as absent.</p><div class=exr>${EXR.map(r=>`<button data-r="${r}" class="${r==cur?'pri':''}">${r}</button>`).join('')}</div><div class=bar><button data-x=0>Cancel</button></div></div>`;
@@ -5729,6 +5753,7 @@ document.addEventListener('click',async e=>{if((pop||tp)&&!e.target.closest('nav
  case'tpcx':{const z=tpSnap;tpSnap=null;if(z){GTK.forEach(k=>{if(z.g[k])localStorage[k]=z.g[k];else delete localStorage[k]});const k2=z.cid&&D.classes.find(x=>x.id==z.cid);if(k2&&JSON.stringify(k2.th||null)!==z.th){if(z.th==='null')delete k2.th;else k2.th=JSON.parse(z.th);mark(k2)}tps=z.tps;applyTheme()}return closeTp()}
  case'theme':return setTh('mode',d.val);case'tps':tps=d.val;return render();
  case'sch':case'sec':case'ter':setTh('harm','x',1);return setTh(d.a,d.val);case'harm':return setTh('harm',d.val);case'pair':return setTh('pair',d.val);case'pat':return setTh('pat',d.val);case'bgd':return setTh('bgd',d.val);case'font':return setTh('font',d.val);case'font2':return setTh('font2',d.val);case'fpair':{const[f1,f2]=String(d.val).split('.');setTh('font',f1,1);return setTh('font2',f2)}case'cth':tpTake();tps='c';tp=1;tpNew=1;return render();    case'rstc':if(tsc()=='c'){const k=C();delete k.th;mark(k)}else['sch','sec','ter','harm','pair','pat','bgd','font','font2'].forEach(k=>delete localStorage[k]);applyTheme();return render();
+ case'attdrop':{const[sid,subId,idx]=d.att.split('|'),pt=ssTerm();return attMenu(b,c,pt,sid,subId,idx,!!d.ss)}
  case'att':{const T=c.terms[view],o=((T.sc[d.sid]??={})[d.sub]??=[]),cu=o[d.i],nx=d.pv?(cu==d.pv?null:d.pv):{P:'L',L:'A',A:'E'}[cu]||(cu?null:'P');
   const set=(v,r)=>{const er=((T.er??={})[d.sid+'|'+d.sub]??=[]);o[d.i]=v;er[d.i]=v=='E'?(r||''):null;mark(c);absSoon(c);keep()};
   if(nx=='E')return askExcuse(r=>set('E',r),exOf(T,d.sid,d.sub,d.i),d.pv?null:()=>set(null));
