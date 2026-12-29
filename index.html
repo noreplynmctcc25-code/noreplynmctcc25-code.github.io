@@ -148,7 +148,7 @@ button.pri.dng2{background:var(--bad);border-color:var(--bad)}
 .wrap td.gc,.wrap td.gc>select{text-align:left}.wrap td.gc>select{padding-left:.5rem;padding-right:.5rem}
 .wrap td>select:focus{outline:2px solid var(--pri);outline-offset:-2px;background:var(--field)}
 .gtag{display:inline-block;margin-left:.45rem;padding:.04rem .45rem;border-radius:4px;font-size:.7rem;font-weight:700;background:color-mix(in srgb,var(--ter) 22%,transparent);color:color-mix(in srgb,var(--ter) 70%,var(--ink))}
-.gl{display:flex;flex-direction:column;gap:.5rem;margin:.6rem 0 .2rem}
+.gl{display:flex;flex-direction:column;gap:.5rem;margin:.6rem 0 .2rem;max-width:24rem}
 .gi{display:flex;align-items:center;gap:.3rem;border:1px solid var(--line);border-radius:10px;padding:.15rem .3rem .15rem .15rem;background:var(--field);transition:border-color .2s,box-shadow .2s}.gi:focus-within{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 20%,transparent)}
 .gi input{border:0;background:transparent;font-weight:600;min-width:0}.gi input:focus{outline:0}.gi small{white-space:nowrap}.gi button{padding:.25rem .4rem;border:0;background:transparent}
 .bar select.gf{width:auto;max-width:11rem}.md label{margin-top:.6rem}.md p{margin:.3rem 0}
@@ -2287,7 +2287,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='3.34',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='3.35',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
