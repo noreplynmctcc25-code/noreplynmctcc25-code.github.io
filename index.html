@@ -2185,9 +2185,14 @@ header{justify-content:space-between}
 .home-bot3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.95rem;margin-top:1.1rem}
 .home-bot3>.card,.home-bot3>.upcoming-card{border-radius:16px;margin:0;padding:1rem 1.1rem}
 .home-bot3 h3{margin:0 0 .5rem;font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:.45rem}
-.hatt-hd{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.35rem}
-.hatt-hd h3{margin:0}
-.hatt-hd .hspk{width:108px;height:32px;flex:none;margin:0}
+.hatt-body{display:flex;align-items:center;gap:.85rem;margin-top:.55rem}
+.hatt-chart{flex:1 1 0;min-width:0;height:108px;display:block}
+.hatt-leg{flex:0 0 auto;display:flex;flex-direction:column;gap:.32rem;min-width:6.2rem;max-width:9.5rem}
+.hatt-li{display:flex;align-items:center;gap:.4rem;font-size:.76rem;color:var(--ink);cursor:pointer;white-space:nowrap}
+.hatt-li:hover{color:var(--pri)}
+.hatt-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.hatt-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.hatt-pc{font-variant-numeric:tabular-nums;font-weight:700;color:var(--mut)}
 .hgrad-row{display:flex;align-items:center;gap:.65rem;margin:.45rem 0;font-size:.84rem;cursor:pointer}
 .hgrad-pill{min-width:5.6rem;padding:.18rem .6rem;border-radius:999px;font-size:.76rem;font-weight:700;background:var(--cp,var(--pri));color:var(--cp-ink,#fff);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hgrad-bar{flex:1;height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
@@ -2236,7 +2241,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='3.15',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='3.16',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3922,10 +3927,29 @@ function homeSchedCard(L){
  if(!days.length)return '';
  return `<div class="card sched-card"><h3 class=sched-hd data-v=cal role=button tabindex=0 title="Open calendar" aria-label="Open calendar">${I('cal')}<span>Class schedule</span></h3><small class=mut>Weekly times across active classes</small><div class=sched-scroll>${days.map(d=>`<div class=sched-day>${DAYS[d]}</div>${byD[d].sort((a,b)=>a.sl.s<b.sl.s?-1:1).map(({c,sl})=>`<div class=sched-item><b>${esc(c.meta.section||cname(c))}</b><small>${t12(sl.s)}–${t12(sl.e)}${c.meta.subj?' · '+esc(c.meta.subj):''}</small></div>`).join('')}`).join('')}</div></div>`;
 }
+function hMultiAtt(L,H,lb){
+ const wks=H.aK.slice(-8),series=H.A.map((a,idx)=>{
+  const c=L[idx],m=clsLook(c).match(/--cp:([^;]+)/),col=m?m[1]:a.col;
+  const vals=wks.map(k=>a.W[k]&&a.W[k].n?a.W[k].p/a.W[k].n*100:null);
+  const lk=H.cur&&a.W[H.cur]&&a.W[H.cur].n?H.cur:Object.keys(a.W).filter(k=>a.W[k].n).sort().pop();
+  const pct=lk&&a.W[lk]&&a.W[lk].n?a.W[lk].p/a.W[lk].n*100:null;
+  return pct==null?null:{c,col,vals,pct};
+ }).filter(Boolean);
+ if(!series.length)return '<p class=mut style="margin:.4rem 0 0">No attendance recorded yet.</p>';
+ const allV=series.flatMap(s=>s.vals.filter(v=>v!=null)),lo=Math.max(0,Math.floor((Math.min(...allV)-5)/10)*10),hi=100,W=200,Ht=96,px=8,py=8;
+ const n=Math.max(2,wks.length),X=i=>px+i*(W-px*2)/(n-1),Y=z=>hi==lo?Ht/2:py+(hi-z)/(hi-lo)*(Ht-py*2);
+ const grid=[0,.5,1].map(f=>{const y=(py+f*(Ht-py*2)).toFixed(1);return `<line x1=${px} y1=${y} x2=${W-px} y2=${y} stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`}).join('');
+ const lines=series.map((s,si)=>{
+  let d='',on=0,dots='';
+  s.vals.forEach((z,i)=>{if(z==null){on=0;return}const x=X(wks.length==1?1:i).toFixed(1),y=Y(z).toFixed(1);d+=(on?'L':'M')+x+' '+y;on=1;dots+=`<circle cx=${x} cy=${y} r=${i==s.vals.length-1?3.1:2.1} fill="${i==s.vals.length-1?s.col:'var(--card)'}" stroke="${s.col}" stroke-width="1.6"/>`});
+  return (d.includes('L')?`<path d="${d}" fill="none" stroke="${s.col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pal" style="animation-delay:${si*.08}s"/>`:'')+dots;
+ }).join('');
+ const leg=series.slice(0,6).map(s=>`<div class=hatt-li data-a=open data-id=${s.c.id} role=button tabindex=0 title="${esc(cname(s.c))}"><i class=hatt-dot style="background:${s.col}"></i><span class=hatt-nm>${esc(s.c.meta.section||lb(s.c))}</span><span class=hatt-pc>${Math.round(s.pct)}%</span></div>`).join('');
+ return `<div class=hatt-body><svg class=hatt-chart viewBox="0 0 ${W} ${Ht}" aria-hidden=true>${grid}${lines}</svg><div class=hatt-leg>${leg}</div></div>`;
+}
 function homeBot3(L){
- const H=hData(L),LB=cmpLabs(L),lb=c=>LB.get(c.id)||cmpShort(c),av=H.aK.slice(-8).map(k=>H.pc(k)),P=L.map(hProg).filter(x=>x.ex);
- const attRows=H.A.map((a,idx)=>{const c=L[idx],wk0=H.cur&&a.W[H.cur]&&a.W[H.cur].n?H.cur:Object.keys(a.W).filter(k=>a.W[k].n).sort().pop(),w=wk0&&a.W[wk0],pct=w&&w.n?w.p/w.n*100:null;return pct==null?null:{c,pct}}).filter(Boolean);
- const c1=`<div class=card><div class=hatt-hd><div><h3>Attendance, ${H.att==null?'—':paF(H.att)+'%'}</h3><small class=mut>${H.cur?(H.isNow?'This week':'Week of '+paWl(H.cur)):'No sessions yet'}</small></div>${hSpark(av,'#EAB308')}</div>${attRows.slice(0,5).map(({c,pct})=>`<div class=hgrad-row style="${clsLook(c)}" data-a=open data-id=${c.id} role=button tabindex=0><span class=hgrad-pill>${esc(c.meta.section||lb(c))}</span><span class=hgrad-bar><i style="width:${Math.min(100,pct)}%"></i></span><b>${Math.round(pct)}%</b></div>`).join('')||'<p class=mut style="margin:.4rem 0 0">No attendance recorded yet.</p>'}</div>`;
+ const H=hData(L),LB=cmpLabs(L),lb=c=>LB.get(c.id)||cmpShort(c),P=L.map(hProg).filter(x=>x.ex);
+ const c1=`<div class=card><h3>Attendance, ${H.att==null?'—':paF(H.att)+'%'}</h3><small class=mut>${H.cur?(H.isNow?'This week':'Week of '+paWl(H.cur)):'No sessions yet'}</small>${hMultiAtt(L,H,lb)}</div>`;
  const c2=`<div class=card><h3>Grades encoded</h3>${P.slice(0,5).map(x=>`<div class=hgrad-row style="${clsLook(x.c)}" data-a=open data-id=${x.c.id} role=button tabindex=0><span class=hgrad-pill>${esc(x.c.meta.section||lb(x.c))}</span><span class=hgrad-bar><i style="width:${Math.min(100,x.p||0)}%"></i></span><b>${Math.round(x.p||0)}%</b></div>`).join('')||'<p class=mut>Nothing to encode yet.</p>'}</div>`;
  return `<div class=home-bot3>${c1}${c2}<div class=card>${miniCal()}</div></div>`;
 }
