@@ -2175,7 +2175,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.67',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.68',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3825,8 +3825,10 @@ const palHtml=(k,cur)=>{const d=([v,col])=>`<button class="dot ${cur==v?'on':''}
 function cachePic(u){if(!u)return;try{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=128;c.getContext('2d').drawImage(i,0,0,128,128);localStorage.picd=c.toDataURL('image/jpeg',.85);render()}catch(_){}};i.src=u.replace(/=s\d+(-c)?$/,'=s128-c')}catch(_){}}
 const avUrl=()=>localStorage.picd||localStorage.pic||'',
  avImg=cls=>{const u=avUrl();return u?`<img class="${cls}" src="${esc(u)}" referrerpolicy="no-referrer" alt="" onerror="this.remove()">`:''};
-function clsLook(x){const o=x.th||{},H=HM.find(h=>h[0]==(o.harm||''))||(!(o.sch||o.sec||o.ter)?HM.find(h=>h[0]==(localStorage.harm||(localStorage.sch||localStorage.sec||localStorage.ter?'x':'tcc'))):null),
- col=(k,i)=>H?H[3][i]:(PAL.find(q=>q[0]==(o[k]||localStorage[k]||DEF[k]))||PAL.find(q=>q[0]==DEF[k]))[1],
+function clsLook(x){const o=x.th||{},hasC=!!(o.pair||o.harm||o.sch||o.sec||o.ter),
+ pr=o.pair?COLOR_PAIRS.find(z=>z[0]==o.pair):(!hasC&&localStorage.pair?COLOR_PAIRS.find(z=>z[0]==localStorage.pair):null),
+ H=!pr?(HM.find(h=>h[0]==(o.harm||''))||(!(o.sch||o.sec||o.ter)?HM.find(h=>h[0]==(localStorage.harm||(localStorage.sch||localStorage.sec||localStorage.ter?'x':'tcc'))):null)):null,
+ col=(k,i)=>pr?pr[2][i]:H?H[3][i]:(PAL.find(q=>q[0]==(o[k]||localStorage[k]||DEF[k]))||PAL.find(q=>q[0]==DEF[k]))[1],
  p=col('sch',0),s2=col('sec',1),pat=o.pat||localStorage.pat||'none',dk=document.documentElement.dataset.dark?1:0,P=PT.find(q=>q[0]==pat);
  const tile=P&&P[3]?tileUrl(pat,p,dk?.4:.3):'none';
  const _rgb=String(p).replace('#','').match(/[\da-f]{2}/gi)||['1e','3a','8a'];
