@@ -2284,7 +2284,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='3.26',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='3.27',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -6805,15 +6805,15 @@ function timeDlg(v,cb){const[H,M]=String(v||'08:00').split(':').map(Number),IH=4
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tpk]');if(!b||b.disabled)return;const h=b.parentNode.querySelector('input[type=hidden]');timeDlg(h.value,v=>{h.value=v;b.textContent=tl12(v);h.dispatchEvent(new Event('change',{bubbles:true}))})});
 function schedModal(c){
  const sl=c.meta.slots||[],used=new Set(sl.map(x=>x.d)),defD=[0,1,2,3,4,5,6].find(d=>!used.has(d))??1,IH=44;
- const HS=Array.from({length:12},(_,i)=>i+1),MS=Array.from({length:60},(_,i)=>pad(i)),AS=['am','pm'],PR=[[9,0,'AM','9 am'],[12,0,'PM','12 pm'],[4,0,'PM','4 pm'],[6,0,'PM','6 pm']],
+ const HS=Array.from({length:12},(_,i)=>i+1),MS=Array.from({length:60},(_,i)=>pad(i)),AS=['am','pm'],PR=[[9,0,'AM','9 am'],[12,0,'PM','12 pm'],[4,0,'PM','4 pm'],[6,0,'PM','6 pm']],MP=[0,15,30,45],
  col=(id,L)=>`<div class=wh data-w=${id}>${L.map((x,i)=>`<div class=wi data-i=${i}>${x}</div>`).join('')}</div>`;
- const o=dlg(`<div class=rd-hd><div><h3>Add schedule</h3><small>${esc(cname(c))}</small></div><button type=button class=rd-x data-x=0 aria-label="Close">${I('x')}</button></div><div class=sch-body><label class=sch-day-lbl>Day</label><div class=sch-days>${[0,1,2,3,4,5,6].map(d=>`<button type=button data-sd0=${d} class="${d==defD?'on':''}">${DAYS[d].slice(0,3)}</button>`).join('')}</div><div class=sch-times><label>From<button type=button class="tbtn on" data-shf=s>${tl12('08:00')}</button></label><label>To<button type=button class=tbtn data-shf=e>${tl12('09:00')}</button></label></div><div class=sch-wheel><div class=wheel><div class=wband></div>${col('h',HS)}<span class=wc>:</span>${col('m',MS)}${col('a',AS)}</div><p class=pl>Presets</p><div class=prs>${PR.map((p,i)=>`<button type=button data-p=${i}>${p[3]}</button>`).join('')}</div></div><small class=bad id=shm_err style="display:block;min-height:1.1rem;margin-top:.45rem;text-align:center"></small></div><div class=sch-foot><button type=button data-x=0>Cancel</button><button type=button class=pri data-x=1>${I('plus')}Add</button></div>`,'rdrawer');
+ const o=dlg(`<div class=rd-hd><div><h3>Add schedule</h3><small>${esc(cname(c))}</small></div><button type=button class=rd-x data-x=0 aria-label="Close">${I('x')}</button></div><div class=sch-body><label class=sch-day-lbl>Day</label><div class=sch-days>${[0,1,2,3,4,5,6].map(d=>`<button type=button data-sd0=${d} class="${d==defD?'on':''}">${DAYS[d].slice(0,3)}</button>`).join('')}</div><div class=sch-times><label>From<button type=button class="tbtn on" data-shf=s>${tl12('08:00')}</button></label><label>To<button type=button class=tbtn data-shf=e>${tl12('09:00')}</button></label></div><div class=sch-wheel><div class=wheel><div class=wband></div>${col('h',HS)}<span class=wc>:</span>${col('m',MS)}${col('a',AS)}</div><p class=pl>Presets</p><div class=prs>${PR.map((p,i)=>`<button type=button data-p=${i}>${p[3]}</button>`).join('')}${MP.map(v=>`<button type=button data-pm=${v}>:${pad(v)}</button>`).join('')}</div></div><small class=bad id=shm_err style="display:block;min-height:1.1rem;margin-top:.45rem;text-align:center"></small></div><div class=sch-foot><button type=button data-x=0>Cancel</button><button type=button class=pri data-x=1>${I('plus')}Add</button></div>`,'rdrawer');
  const vals={s:'08:00',e:'09:00'},W={h:o.querySelector('[data-w=h]'),m:o.querySelector('[data-w=m]'),a:o.querySelector('[data-w=a]')};
  let act='s',h=8,m=0,ap='AM',syncing=0;
  const parseV=v=>{const[H,M]=String(v||'08:00').split(':').map(Number);h=H%12||12;m=M||0;ap=H>=12?'PM':'AM'};
  const fmtV=()=>pad(h%12+(ap=='PM'?12:0))+':'+pad(m);
  const paint=k=>{const w=W[k],ci=Math.round(w.scrollTop/IH);[...w.children].forEach((e,i)=>{const d=Math.abs(i-ci);e.style.opacity=Math.max(.15,1-.3*d);e.classList.toggle('cur',d==0)})};
- const presets=()=>o.querySelectorAll('[data-p]').forEach((b,i)=>{const p=PR[i];b.classList.toggle('on',p[0]==h&&p[1]==m&&p[2]==ap)});
+ const presets=()=>{o.querySelectorAll('[data-p]').forEach((b,i)=>{const p=PR[i];b.classList.toggle('on',p[0]==h&&p[1]==m&&p[2]==ap)});o.querySelectorAll('[data-pm]').forEach(b=>b.classList.toggle('on',+b.dataset.pm===m))};
  const go=(k,i,sm)=>W[k].scrollTo({top:i*IH,behavior:sm?'smooth':'auto'});
  const load=(f,sm)=>{act=f;o.querySelectorAll('[data-shf]').forEach(b=>b.classList.toggle('on',b.dataset.shf==f));parseV(vals[f]);syncing=1;go('h',h-1,sm);go('m',m,sm);go('a',ap=='AM'?0:1,sm);['h','m','a'].forEach(paint);presets();setTimeout(()=>{syncing=0},sm?260:40)};
  const apply=()=>{if(syncing)return;const v=fmtV();vals[act]=v;const bt=o.querySelector(`[data-shf=${act}]`);if(bt)bt.textContent=tl12(v);presets()};
@@ -6825,6 +6825,7 @@ function schedModal(c){
   const fb=e.target.closest('[data-shf]');if(fb){load(fb.dataset.shf,1);return}
   const it=e.target.closest('.wi');if(it){syncing=0;go(it.parentNode.dataset.w,+it.dataset.i,1);return}
   const pb=e.target.closest('[data-p]');if(pb){syncing=0;const p=PR[+pb.dataset.p];h=p[0];m=p[1];ap=p[2];go('h',h-1,1);go('m',m,1);go('a',ap=='AM'?0:1,1);apply();return}
+  const pm=e.target.closest('[data-pm]');if(pm){syncing=0;m=+pm.dataset.pm;go('m',m,1);apply();return}
   const x=e.target.closest('[data-x]');if(x){
    if(x.dataset.x=='0'){closeMdl(o);return}
    const days=[...o.querySelectorAll('[data-sd0].on')].map(z=>+z.dataset.sd0),err=o.querySelector('#shm_err');
