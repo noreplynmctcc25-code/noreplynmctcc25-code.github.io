@@ -2076,11 +2076,13 @@ header{justify-content:space-between}
 .ab-dot.L{background:#d99a00;border-radius:1px;transform:rotate(45deg);width:7px;height:7px}
 .ab-dot.A{border:2px solid #c93a3a;background:transparent}
 .ab-dot.E{background:#2563eb;border-radius:2px}
-.att-sel-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-width:2.5rem;padding:.18rem .4rem;font-weight:700;color:var(--ink)}
+.wrap td:has(>.att-sel-wrap){padding:0!important;position:relative}
+.att-sel-wrap{position:relative;display:flex;width:100%;height:100%;min-height:1.95rem;align-items:center;justify-content:center;gap:.35rem;padding:.22rem .5rem;box-sizing:border-box;font-weight:700;color:var(--ink);cursor:pointer}
 .att-sel-wrap:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .att-sel-wrap:has(select:focus){outline:2px solid var(--pri);outline-offset:-2px;background:color-mix(in srgb,var(--pri) 8%,var(--field))}
 .att-sel-wrap .ab-dot:not(.P):not(.L):not(.A):not(.E){display:none}
-.att-sel{position:absolute;inset:0;width:100%!important;height:100%!important;min-width:0!important;opacity:0;cursor:pointer;margin:0;padding:0!important;border:0!important}
+.att-sel,.cmlock .att-sel:disabled{position:absolute;inset:0;width:100%!important;height:100%!important;min-width:0!important;opacity:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;cursor:pointer;margin:0;padding:0!important;border:0!important}
+.cmlock .att-sel:disabled,.att-sel:disabled{cursor:default}
 .ptl{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;margin:.35rem 0 .65rem;font-size:.84rem;color:var(--mut)}
 .ptl-i{display:inline-flex;align-items:center;gap:.38rem;color:var(--ink);font-weight:600}
 .term-tabs{display:flex;gap:.25rem;border-bottom:1px solid var(--line);margin:0 0 .45rem;overflow-x:auto}
@@ -2182,7 +2184,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.74',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.75',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
