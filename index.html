@@ -165,11 +165,32 @@ button:active:not(.fab){transform:scale(.97)}.hc:hover{box-shadow:0 8px 20px col
 @keyframes popin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 #main.enter>*{animation:vin .34s cubic-bezier(.2,.8,.2,1) both}#main.enter>*:nth-child(2){animation-delay:.04s}#main.enter>*:nth-child(3){animation-delay:.08s}#main.enter>*:nth-child(4){animation-delay:.12s}#main.enter>*:nth-child(n+5){animation-delay:.16s}
 #mdl{animation:fin .2s ease both}.md{animation:mdin .26s cubic-bezier(.2,.8,.2,1) both}#mdl.out{animation:fout .18s ease both}#mdl.out .md{animation:mdout .18s ease both}
-#mdl:has(.md.rdrawer){display:flex;justify-content:flex-end;align-items:stretch;padding:0!important}
-.md.rdrawer{width:min(25rem,92vw);max-width:none;height:100vh;height:100dvh;max-height:none!important;overflow:hidden;border-radius:0;border-left:1px solid var(--line);margin:0;padding:1.25rem;display:flex;flex-direction:column;gap:.35rem;box-shadow:-12px 0 36px rgba(0,0,0,.18);animation:rdrawin .24s cubic-bezier(.4,0,.2,1) both}
+#mdl:has(.md.rdrawer){display:flex;justify-content:flex-end;align-items:stretch;padding:0!important;background:rgba(15,23,42,.38);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.md.rdrawer{width:min(28.5rem,94vw);max-width:none;height:100vh;height:100dvh;max-height:none!important;overflow:hidden;border-radius:0;border-left:1px solid var(--line);margin:0;padding:1.25rem 1.35rem;display:flex;flex-direction:column;gap:.65rem;box-shadow:-12px 0 36px rgba(0,0,0,.18);animation:rdrawin .24s cubic-bezier(.4,0,.2,1) both}
 #mdl.out .md.rdrawer{animation:rdrawout .18s cubic-bezier(.4,0,.2,1) both}
-.md.rdrawer .rd-list{flex:1;min-height:0;overflow-y:auto;margin:.35rem -.35rem;padding:0 .35rem}
-.md.rdrawer .bar{margin-top:auto;padding-top:.75rem;border-top:1px solid var(--line)}
+.md.rdrawer .rd-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem}
+.md.rdrawer .rd-hd h3{margin:0;font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
+.md.rdrawer .rd-hd small{display:block;font-size:.8rem;color:var(--mut);margin-top:.12rem}
+.md.rdrawer .rd-x{border:0!important;background:transparent!important;color:var(--ink)!important;padding:.25rem!important;min-height:0;box-shadow:none!important}
+.md.rdrawer .rd-search{width:100%;border:1px solid var(--line);border-radius:10px;padding:.58rem .85rem;background:var(--field);color:var(--ink);font-size:.88rem}
+.md.rdrawer .rd-pills{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.md.rdrawer .rd-pills button{border-radius:999px;padding:.34rem .82rem;min-height:0;font-size:.8rem;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--ink);box-shadow:none!important}
+.md.rdrawer .rd-pills button.on{background:var(--acc,#EAB308);color:#111;border-color:transparent;font-weight:700}
+.md.rdrawer .rd-sec{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:.2rem 0 .1rem}
+.md.rdrawer .rd-list{flex:1;min-height:0;overflow-y:auto;margin:0 -1.35rem;padding:0 1.35rem}
+.md.rdrawer .rd-row{width:100%;display:flex;align-items:center;gap:.75rem;padding:.72rem .35rem;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;text-align:left;box-shadow:none!important;color:var(--ink)}
+.md.rdrawer .rd-row:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)!important}
+.md.rdrawer .rd-row[hidden]{display:none!important}
+.md.rdrawer .rd-ic{width:2.35rem;height:2.35rem;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--cp,var(--pri));color:var(--cp-ink,#fff);font-size:1rem;font-weight:800}
+.md.rdrawer .rd-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:.08rem}
+.md.rdrawer .rd-t{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.96rem;font-weight:700;color:var(--ink)}
+.md.rdrawer .rd-open{font-size:.7rem;font-weight:700;padding:.08rem .48rem;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:transparent}
+.md.rdrawer .rd-sub{font-size:.77rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md.rdrawer .rd-meta{font-size:.75rem;color:var(--mut);display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}
+.md.rdrawer .rd-need{color:var(--bad);font-weight:650}
+.md.rdrawer .rd-avg{text-align:right;flex:none;min-width:2.8rem}
+.md.rdrawer .rd-avg b{display:block;font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--ink)}
+.md.rdrawer .rd-avg small{display:block;font-size:.7rem;color:var(--mut)}
 @keyframes rdrawin{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:none}}
 @keyframes rdrawout{from{opacity:1;transform:none}to{opacity:0;transform:translateX(100%)}}
 #tp.in{animation:tpin .24s cubic-bezier(.2,.8,.2,1) both}#tp.out{animation:tpout .18s ease both}
@@ -2135,7 +2156,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.51',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.52',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3690,11 +3711,21 @@ function classForm(){const F=[['school','School'],['dept','Department'],['instru
   closeMdl(o)};
  o.addEventListener('input',e=>e.target.classList.remove('badf'));document.body.appendChild(o)}
 function classPicker(){const L=liveS(),o=document.createElement('div');o.id='mdl';
- o.innerHTML=`<div class="md am pk rdrawer"><div class=bar style="margin:0;padding:0;border:0;justify-content:space-between"><h3 style="margin:0">Choose class</h3><button type=button data-x=0 aria-label="Close" style="border:0;background:transparent;padding:.3rem;min-height:0;box-shadow:none">${I('x')}</button></div><p class=mut style="margin:0">${L.length?'Most recent academic year first.':'You have no classes yet.'}</p><div class=rd-list>${L.map(x=>`<button class="ao ${x.id==cur?'on':''}" data-cid=${x.id}><span class=ic>${I('book')}</span><span><b>${esc(cname(x))}</b><small>${esc(x.meta.title)}${sOf(x)||aOf(x)?' · '+esc([sOf(x),aOf(x)].filter(Boolean).join(' · ')):''}</small></span></button>`).join('')}</div><div class=bar><button data-x=0>Cancel</button></div></div>`;
- o.onclick=e=>{if(o.classList.contains('out'))return;const b=e.target.closest('[data-cid]');
+ const items=L.map(x=>{const q=clsSum(x),need=(q.risk||0)+(q.fail||0),sec=String(x.meta.section||cname(x)).trim(),ini=(sec[0]||'?').toUpperCase(),
+  sub=[x.meta.subj,x.meta.course&&x.meta.year?`${x.meta.course} ${x.meta.year}`:x.meta.course,x.meta.title].filter(Boolean).join(' · '),
+  slots=(x.meta.slots||[]),days=[...new Set(slots.map(sl=>sl.d))],
+  sched=slots.length?slots.slice(0,2).map(sl=>`${DAYS[sl.d].slice(0,3)} ${t12(sl.s).replace(/\s*[AP]M$/i,'')}`).join(', ')+(slots.length>2?'…':''):(x.meta.sched||'');
+  return{x,q,need,sec,ini,sub,days,sched,search:[sec,cname(x),x.meta.subj,x.meta.title,x.meta.course,sOf(x),aOf(x)].filter(Boolean).join(' ').toLowerCase()}});
+ const needCnt=items.filter(z=>z.need>0).length,dayList=DORD.filter(d=>items.some(z=>z.days.includes(d)));
+ const topSy=items[0]?[sOf(items[0].x),aOf(items[0].x)?'A.Y. '+aOf(items[0].x):''].filter(Boolean).join(', '):'';
+ let filt='all',qtxt='';
+ const apply=()=>{let vis=0;o.querySelectorAll('.rd-row').forEach(r=>{const okQ=!qtxt||r.dataset.q.includes(qtxt),okF=filt=='all'||(filt=='need'?+r.dataset.need>0:r.dataset.days.split(',').includes(filt));r.hidden=!(okQ&&okF);if(!r.hidden)vis++});const em=o.querySelector('.rd-empty');if(em)em.hidden=vis>0};
+ o.innerHTML=`<div class="md rdrawer"><div class=rd-hd><div><h3>Choose class</h3><small>${L.length} class${L.length==1?'':'es'}${topSy?' · '+esc(topSy):''}</small></div><button type=button class=rd-x data-x=0 aria-label="Close">${I('x')}</button></div><input class=rd-search type=search placeholder="Search section, subject or code" aria-label="Search section, subject or code" autocomplete=off><div class=rd-pills><button type=button class=on data-rf=all>All ${L.length}</button>${needCnt?`<button type=button data-rf=need>Needs attention ${needCnt}</button>`:''}${dayList.map(d=>`<button type=button data-rf=${d}>${DAYS[d]}</button>`).join('')}</div><div class=rd-sec>This semester</div><div class=rd-list>${items.map(({x,q,need,sec,ini,sub,days,sched,search})=>`<button type=button class=rd-row data-cid=${x.id} data-q="${esc(search)}" data-need=${need} data-days="${days.join(',')}"><span class=rd-ic style="${clsLook(x)}">${esc(ini)}</span><span class=rd-mid><span class=rd-t><span>${esc(sec)}</span>${x.id==cur?'<span class=rd-open>Open now</span>':''}</span><span class=rd-sub>${esc(sub||cname(x))}</span><span class=rd-meta>${x.students.length} student${x.students.length==1?'':'s'}${sched?' · '+esc(sched):''}${need?` · <span class=rd-need>● ${need} ${need==1?'needs':'need'} help</span>`:''}</span></span><span class=rd-avg><b>${q.n?g1(q.avg):'—'}</b><small>${q.n?'average':'no grades'}</small></span></button>`).join('')}<p class="mut rd-empty" ${items.length?'hidden':''}>${items.length?'No matching classes.':'You have no classes yet.'}</p></div></div>`;
+ o.addEventListener('input',e=>{if(e.target.classList.contains('rd-search')){qtxt=e.target.value.trim().toLowerCase();apply()}});
+ o.onclick=e=>{if(o.classList.contains('out'))return;const rf=e.target.closest('[data-rf]');if(rf){filt=rf.dataset.rf;o.querySelectorAll('[data-rf]').forEach(p=>p.classList.toggle('on',p===rf));apply();return}const b=e.target.closest('[data-cid]');
   if(b){cur=b.dataset.cid;gf='';view='students';closeMdl(o);render();scrollTo(0,0);return}
-  const xb=e.target.closest('[data-x]'),x=xb?xb.dataset.x:undefined;if(x==='2'){closeMdl(o);classForm();return}if(x!==undefined||e.target===o)closeMdl(o)};
- document.body.appendChild(o)}
+  const xb=e.target.closest('[data-x]'),x=xb?xb.dataset.x:undefined;if(x!==undefined||e.target===o)closeMdl(o)};
+ document.body.appendChild(o);setTimeout(()=>{const s=o.querySelector('.rd-search');s&&s.focus()},60)}
 /* ─────────────────────────────────────────────────────────────────────
    TIMAAN SA PAGHIMO (dili makita sa app)
    Kining aplikasyon nga gradü – Class Record gimugna ug gihimo ni
