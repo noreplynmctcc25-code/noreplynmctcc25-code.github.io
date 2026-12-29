@@ -2185,6 +2185,9 @@ header{justify-content:space-between}
 .home-bot3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.95rem;margin-top:1.1rem}
 .home-bot3>.card,.home-bot3>.upcoming-card{border-radius:16px;margin:0;padding:1rem 1.1rem}
 .home-bot3 h3{margin:0 0 .5rem;font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:.45rem}
+.hatt-hd{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.35rem}
+.hatt-hd h3{margin:0}
+.hatt-hd .hspk{width:108px;height:32px;flex:none;margin:0}
 .hgrad-row{display:flex;align-items:center;gap:.65rem;margin:.45rem 0;font-size:.84rem;cursor:pointer}
 .hgrad-pill{min-width:5.6rem;padding:.18rem .6rem;border-radius:999px;font-size:.76rem;font-weight:700;background:var(--cp,var(--pri));color:var(--cp-ink,#fff);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hgrad-bar{flex:1;height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
@@ -2233,7 +2236,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='3.14',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='3.15',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3921,7 +3924,8 @@ function homeSchedCard(L){
 }
 function homeBot3(L){
  const H=hData(L),LB=cmpLabs(L),lb=c=>LB.get(c.id)||cmpShort(c),av=H.aK.slice(-8).map(k=>H.pc(k)),P=L.map(hProg).filter(x=>x.ex);
- const c1=`<div class=card><h3>Attendance, ${H.att==null?'—':paF(H.att)+'%'}</h3><small class=mut>${H.cur?(H.isNow?'This week':'Week of '+paWl(H.cur)):'No sessions yet'}</small>${hSpark(av,'#EAB308')}</div>`;
+ const attRows=H.A.map((a,idx)=>{const c=L[idx],wk0=H.cur&&a.W[H.cur]&&a.W[H.cur].n?H.cur:Object.keys(a.W).filter(k=>a.W[k].n).sort().pop(),w=wk0&&a.W[wk0],pct=w&&w.n?w.p/w.n*100:null;return pct==null?null:{c,pct}}).filter(Boolean);
+ const c1=`<div class=card><div class=hatt-hd><div><h3>Attendance, ${H.att==null?'—':paF(H.att)+'%'}</h3><small class=mut>${H.cur?(H.isNow?'This week':'Week of '+paWl(H.cur)):'No sessions yet'}</small></div>${hSpark(av,'#EAB308')}</div>${attRows.slice(0,5).map(({c,pct})=>`<div class=hgrad-row style="${clsLook(c)}" data-a=open data-id=${c.id} role=button tabindex=0><span class=hgrad-pill>${esc(c.meta.section||lb(c))}</span><span class=hgrad-bar><i style="width:${Math.min(100,pct)}%"></i></span><b>${Math.round(pct)}%</b></div>`).join('')||'<p class=mut style="margin:.4rem 0 0">No attendance recorded yet.</p>'}</div>`;
  const c2=`<div class=card><h3>Grades encoded</h3>${P.slice(0,5).map(x=>`<div class=hgrad-row style="${clsLook(x.c)}" data-a=open data-id=${x.c.id} role=button tabindex=0><span class=hgrad-pill>${esc(x.c.meta.section||lb(x.c))}</span><span class=hgrad-bar><i style="width:${Math.min(100,x.p||0)}%"></i></span><b>${Math.round(x.p||0)}%</b></div>`).join('')||'<p class=mut>Nothing to encode yet.</p>'}</div>`;
  return `<div class=home-bot3>${c1}${c2}<div class=card>${miniCal()}</div></div>`;
 }
