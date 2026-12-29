@@ -2111,7 +2111,7 @@ header{justify-content:space-between}
 .cfg-item input[type=text]{width:7.5rem;border:0;border-bottom:1.5px solid transparent;border-radius:4px;background:transparent;padding:.1rem .2rem;font-size:.88rem;font-weight:700;color:var(--ink);min-height:0}
 .cfg-item input:not(:disabled):hover{background:color-mix(in srgb,var(--pri) 7%,transparent);border-bottom-color:var(--pri)}
 .cfg-item input:not(:disabled):focus{outline:0;background:var(--field);border-bottom-color:var(--pri)}
-.cfg-strip .wm{margin-top:0;min-height:0;padding:.1rem 0;color:var(--ink);white-space:nowrap;font-size:.82rem}
+.cfg-strip .wm{margin-top:0;min-height:0;padding:.1rem 0;color:var(--ink);white-space:nowrap;font-size:.82rem;background:transparent!important;border:0!important;box-shadow:none!important;gap:.4rem}
 .cfg-strip .chk,.sub-total{padding:.22rem .6rem;border-radius:999px;font-size:.76rem;font-weight:700}
 .cfg-strip .chk{margin-left:auto}
 .sub-total{display:inline-block;margin-left:.5rem;vertical-align:middle}
@@ -2206,7 +2206,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.93',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.94',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3802,7 +3802,7 @@ function focusEditTitle(){requestAnimationFrame(()=>{const h=document.querySelec
 const NKS=['open','on','op','pri'];
 const navSnap=r=>{const m=new Map();document.querySelectorAll(r+' [data-nk]').forEach(e=>m.set(e.dataset.nk,NKS.filter(k=>e.classList.contains(k))));return m};
 function navAnim(r,prev){document.querySelectorAll(r+' [data-nk]').forEach(e=>{const p=prev.get(e.dataset.nk);if(!p)return;const n=NKS.filter(k=>e.classList.contains(k));if(p.join()==n.join())return;NKS.forEach(k=>e.classList.toggle(k,p.includes(k)));void e.offsetHeight;NKS.forEach(k=>e.classList.toggle(k,n.includes(k)))})}
-const WT=(cp,t,ci,lb)=>cp.subs.length>1&&(cp.id=='cw'||cp.id=='mp')?`<button type=button class="${lb?'wm':'ib wt'}" data-a=wmode data-t=${t} data-ci=${ci} role=checkbox aria-checked="${!cp.gross}" title="Use weighted computation" aria-label="Use weighted computation for ${esc(cp.name)}"><span class="wbox ${cp.gross?'':'on'}">${cp.gross?'':I('check')}</span>${lb===2?'Weighted':lb?'Use weighted computation':''}</button>`:'',
+const WT=(cp,t,ci,lb)=>cp.subs.length>1&&(cp.id=='cw'||cp.id=='mp')?`<button type=button class="${lb?'wm':'ib wt'}" data-a=wmode data-t=${t} data-ci=${ci} role=checkbox aria-checked="${!cp.gross}" title="Use weighted computation" aria-label="Use weighted computation for ${esc(cp.name)}">${lb===2?`Weighted<span class="wbox ${cp.gross?'':'on'}">${cp.gross?'':I('check')}</span>`:`<span class="wbox ${cp.gross?'':'on'}">${cp.gross?'':I('check')}</span>${lb?'Use weighted computation':''}`}</button>`:'',
  AB=(cp,k,ci)=>cp.id=='cw'||cp.id=='mp'?(k===undefined?1:WT(cp,k,ci)+`<button class=ib data-a=addsub2 data-t=${k} data-ci=${ci} title="Add sub-section" aria-label="Add sub-section">${I('plus')}</button>`):'';
 const lkChips=c=>{const o=TERMS.filter(([t])=>c.terms[t]&&c.terms[t].cm).map(([t,l])=>`<span class=lkc title="${l} is committed">${I('lock')}${l[0]}</span>`).join('');return o?`<span class=lks>${o}</span>`:''};
 function navHtml(c){if(view=='tests'&&mob()){const tc=tbCls(),op=!!(tc&&tbAll(tc).some(x=>x.id==tbSel)),inA=['viz','resp','chk','res','ia','guide'].includes(tbTab);
