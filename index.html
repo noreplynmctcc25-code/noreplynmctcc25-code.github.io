@@ -2170,7 +2170,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.57',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.58',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3940,14 +3940,69 @@ function numAlign(root){
  });
 }
 function searchModal(){
- const c=C(),o=dlg(`<div class=srch-top>${I('search')}<input id=srch_inp type=search value="${esc(c?stuQ:SQ.hc)}" placeholder="${c?'Search students in '+esc(cname(c))+'…':'Search classes, subjects, sections…'}" autocomplete=off><button data-x=0 aria-label="Close search">${I('x')}</button></div><div id=srch_res class=srch-res></div>`,'srch-mdl');
- const draw=()=>{const q=o.querySelector('#srch_inp').value.trim().toLowerCase(),box=o.querySelector('#srch_res');
-  if(c){stuQ=o.querySelector('#srch_inp').value;const stus=c.students.filter(s=>!q||nm(s).toLowerCase().includes(q)||(s.email||'').toLowerCase().includes(q));box.innerHTML=stus.slice(0,25).map(s=>`<button type=button class=srch-item data-sid=${s.id}><span><b>${esc(nm(s)||'(New student)')}</b><small>${s.g=='F'?'Female':'Male'}${s.email?' · '+esc(s.email):''}</small></span><small>Student</small></button>`).join('')||'<p class=mut style="padding:.8rem">No matching students.</p>'}
-  else{SQ.hc=o.querySelector('#srch_inp').value;sqApply('hc');const cls=liveS().filter(x=>!q||[cname(x),x.meta.title,x.meta.subj,x.meta.section].join(' ').toLowerCase().includes(q));box.innerHTML=cls.slice(0,25).map(x=>`<button type=button class=srch-item data-cid=${x.id}><span><b>${esc(cname(x))}</b><small>${esc(x.meta.title||'')}${x.students.length?' · '+x.students.length+' students':''}</small></span><small>Open</small></button>`).join('')||'<p class=mut style="padding:.8rem">No matching classes.</p>'}};
+ const c=C(),o=dlg(`<div class=rd-hd><div><h3>Search</h3><small>${c?esc(cname(c))+' · '+c.students.length+' students':'Classes, tools &amp; quick jumps'}</small></div><button type=button class=rd-x data-x=0 aria-label="Close search">${I('x')}</button></div><input id=srch_inp class=rd-search type=search value="${esc(c?'':SQ.hc)}" placeholder="${c?'Type a student name, component, or tab…':'Search classes, subjects, or tools…'}" autocomplete=off><div id=srch_res class=rd-list></div>`,'rdrawer');
+ const quickClass=c?[
+  {t:'Students',sub:'Roster, groupings & class details',tag:'Tab',v:'students',ic:'users'},
+  ...TERMS.map(([tk,tl])=>({t:`${tl} · Summary & Review`,sub:`Jump to ${tl} grading period`,tag:'Period',v:tk,comp:'sum',ic:'layers'})),
+  {t:'Grades · Spreadsheet',sub:'Full-grid score entry & CSV export',tag:'Grades',v:'grades',gt:'sheet',ic:'grid'},
+  {t:'Grades · Print & E-class',sub:'Class record, grade sheet & Excel export',tag:'Print',v:'grades',gt:'prn',ic:'printer'},
+  {t:'Performance & Analytics',sub:'Rankings, passing rate & at-risk students',tag:'View',v:'perf',ic:'chart'},
+  {t:'Calendar',sub:'Schedule, tests & deadlines',tag:'View',v:'cal',ic:'cal'},
+  {t:'Notes',sub:'Class notes & attachments',tag:'View',v:'notes',ic:'note'},
+  {t:'Rules & Weights',sub:'Component weights & grading scale',tag:'Settings',v:'set',ic:'sliders'}
+ ]:[
+  {t:'Calendar',sub:'Class schedule, tests & upcoming events',tag:'Tool',v:'cal',ic:'cal'},
+  {t:'Compare',sub:'Compare sections & performance',tag:'Tool',v:'compare',ic:'grid'},
+  {t:'Tests',sub:'Answer keys, scanner & item analysis',tag:'Tool',v:'tests',ic:'quiz'},
+  {t:'Notes',sub:'Class & personal notes',tag:'Tool',v:'notes',ic:'note'},
+  {t:'Diary',sub:'Daily teaching log',tag:'Tool',v:'diary',ic:'pencil'}
+ ];
+ const draw=()=>{const inp=o.querySelector('#srch_inp'),raw=inp.value,q=raw.trim().toLowerCase(),box=o.querySelector('#srch_res');
+  if(!q){
+   const secHead=`<div class=rd-sec>${c?'Quick jumps &amp; sections':'Suggested tools &amp; views'}</div>`;
+   const qRows=quickClass.map(j=>`<button type=button class=rd-row data-jv=${j.v}${j.comp?' data-jcomp='+j.comp:''}${j.gt?' data-jgt='+j.gt:''}><span class=rd-ic style="background:color-mix(in srgb,var(--pri) 14%,transparent);color:var(--pri)">${I(j.ic)}</span><span class=rd-mid><span class=rd-t><span>${esc(j.t)}</span></span><span class=rd-sub>${esc(j.sub)}</span></span><span class=rd-avg><small>${esc(j.tag)}</small></span></button>`).join('');
+   const cRows=!c?`<div class=rd-sec style="margin-top:.45rem">Recent classes</div>`+liveS().slice(0,5).map(x=>{const sec=String(x.meta.section||cname(x)).trim();return `<button type=button class=rd-row data-cid=${x.id}><span class=rd-ic style="${clsLook(x)}">${esc((sec[0]||'?').toUpperCase())}</span><span class=rd-mid><span class=rd-t><span>${esc(sec)}</span></span><span class=rd-sub>${esc(x.meta.title||cname(x))}</span></span><span class=rd-avg><small>${x.students.length} students</small></span></button>`}).join(''):'';
+   box.innerHTML=secHead+qRows+cRows;return;
+  }
+  let html='';
+  if(c){
+   const compHits=[];
+   TERMS.forEach(([tk,tl])=>c.terms[tk].comps.forEach(cp=>cp.subs.forEach(sb=>{
+    if(`${tl} ${cp.name} ${sb.name}`.toLowerCase().includes(q))compHits.push({tk,tl,cp:cp.name,sb});
+   })));
+   const navHits=quickClass.filter(j=>`${j.t} ${j.sub} ${j.tag}`.toLowerCase().includes(q));
+   const stus=c.students.filter(s=>nm(s).toLowerCase().includes(q)||(s.email||'').toLowerCase().includes(q)||(q=='dropped'&&s.drop));
+   if(stus.length){
+    html+=`<div class=rd-sec>Students (${stus.length})</div>`+stus.slice(0,25).map(s=>`<button type=button class=rd-row data-sid=${s.id}><span class=rd-ic style="background:color-mix(in srgb,var(--pri) 12%,transparent);color:var(--pri)">${esc((s.last||s.first||'?')[0].toUpperCase())}</span><span class=rd-mid><span class=rd-t><span>${esc(nm(s)||'(New student)')}</span>${s.drop?'<span class="chip bad">Dropped</span>':''}</span><span class=rd-sub>${s.g=='F'?'Female':'Male'}${s.email?' · '+esc(s.email):''}</span></span><span class=rd-avg><small>Student</small></span></button>`).join('');
+   }
+   if(compHits.length){
+    html+=`<div class=rd-sec>Components (${compHits.length})</div>`+compHits.slice(0,12).map(h=>`<button type=button class=rd-row data-jv=${h.tk} data-jsb=${h.sb.id}><span class=rd-ic style="background:color-mix(in srgb,var(--acc,#EAB308) 18%,transparent);color:var(--ink)">${I('layers')}</span><span class=rd-mid><span class=rd-t><span>${esc(h.tl)} · ${esc(h.sb.name)}</span></span><span class=rd-sub>${esc(h.cp)}</span></span><span class=rd-avg><small>Open</small></span></button>`).join('');
+   }
+   if(navHits.length){
+    html+=`<div class=rd-sec>Views</div>`+navHits.map(j=>`<button type=button class=rd-row data-jv=${j.v}${j.comp?' data-jcomp='+j.comp:''}${j.gt?' data-jgt='+j.gt:''}><span class=rd-ic style="background:color-mix(in srgb,var(--pri) 14%,transparent);color:var(--pri)">${I(j.ic)}</span><span class=rd-mid><span class=rd-t><span>${esc(j.t)}</span></span><span class=rd-sub>${esc(j.sub)}</span></span><span class=rd-avg><small>${esc(j.tag)}</small></span></button>`).join('');
+   }
+   box.innerHTML=html||'<p class=mut style="padding:.8rem 0">No matching students, components, or views.</p>';
+  }else{
+   SQ.hc=raw;sqApply('hc');
+   const cls=liveS().filter(x=>[cname(x),x.meta.title,x.meta.subj,x.meta.section].join(' ').toLowerCase().includes(q));
+   const navHits=quickClass.filter(j=>`${j.t} ${j.sub} ${j.tag}`.toLowerCase().includes(q));
+   if(cls.length){
+    html+=`<div class=rd-sec>Classes (${cls.length})</div>`+cls.slice(0,20).map(x=>{const sec=String(x.meta.section||cname(x)).trim();return `<button type=button class=rd-row data-cid=${x.id}><span class=rd-ic style="${clsLook(x)}">${esc((sec[0]||'?').toUpperCase())}</span><span class=rd-mid><span class=rd-t><span>${esc(sec)}</span></span><span class=rd-sub>${esc(x.meta.title||cname(x))}${x.students.length?' · '+x.students.length+' students':''}</span></span><span class=rd-avg><small>Open</small></span></button>`}).join('');
+   }
+   if(navHits.length){
+    html+=`<div class=rd-sec>Tools &amp; views</div>`+navHits.map(j=>`<button type=button class=rd-row data-jv=${j.v}><span class=rd-ic style="background:color-mix(in srgb,var(--pri) 14%,transparent);color:var(--pri)">${I(j.ic)}</span><span class=rd-mid><span class=rd-t><span>${esc(j.t)}</span></span><span class=rd-sub>${esc(j.sub)}</span></span><span class=rd-avg><small>${esc(j.tag)}</small></span></button>`).join('');
+   }
+   box.innerHTML=html||'<p class=mut style="padding:.8rem 0">No matching classes or tools.</p>';
+  }
+ };
  draw();
  o.querySelector('#srch_inp').addEventListener('input',draw);
- o.onclick=e=>{if(o.classList.contains('out'))return;const cb=e.target.closest('[data-cid]');if(cb){cur=cb.dataset.cid;gf='';view='students';closeMdl(o);render();return}const sb=e.target.closest('[data-sid]');if(sb){closeMdl(o);stuModal(c,sb.dataset.sid);return}if(e.target===o||e.target.closest('[data-x="0"]'))closeMdl(o)};
- setTimeout(()=>{const i=o.querySelector('#srch_inp');i&&i.focus()},40);
+ o.onclick=e=>{if(o.classList.contains('out'))return;
+  const jb=e.target.closest('[data-jv]');if(jb){view=jb.dataset.jv;if(jb.dataset.jsb)comp=jb.dataset.jsb;else if(jb.dataset.jcomp)comp=jb.dataset.jcomp;else if(jb.dataset.jgt)grTab=jb.dataset.jgt;closeMdl(o);render();return}
+  const cb=e.target.closest('[data-cid]');if(cb){cur=cb.dataset.cid;gf='';view='students';closeMdl(o);render();return}
+  const sb=e.target.closest('[data-sid]');if(sb){closeMdl(o);stuModal(c,sb.dataset.sid);return}
+  if(e.target===o||e.target.closest('[data-x="0"]'))closeMdl(o)};
+ setTimeout(()=>{const i=o.querySelector('#srch_inp');i&&i.focus()},60);
 }
 function stuModal(c,sid){const s=c.students.find(x=>x.id==sid);if(!s)return;const GA=GS(c);
  const o=dlg(`<h3>Student details</h3><div class=form style="margin-top:.4rem"><label>Last name<input id=sm_last value="${esc(s.last)}"></label><label>First name<input id=sm_first value="${esc(s.first)}"></label><label>M.I.<input id=sm_mi value="${esc(s.mi)}"></label><label>Gender<select id=sm_g><option value=M ${s.g!='F'?'selected':''}>Male</option><option value=F ${s.g=='F'?'selected':''}>Female</option></select></label>${GA.map(x=>`<label>${esc(x.name)}<select data-smga="${x.id}">${['',...x.groups].map(v=>`<option value="${esc(v)}" ${v==ug(x,s)?'selected':''}>${v===''?'—':esc(pcCase(v))}</option>`).join('')}</select></label>`).join('')}<label>Student email<input id=sm_email type=email inputmode=email autocomplete=off value="${esc(s.email)}" placeholder="student@email.com"></label><label>Parent / guardian email<input id=sm_pem type=email inputmode=email autocomplete=off value="${esc(s.pem)}" placeholder="parent@email.com"></label><label class=ck style="flex-direction:row;display:flex;gap:.5rem;align-items:center"><input id=sm_drop type=checkbox ${s.drop?'checked':''} style="width:auto"> Dropped student</label></div><div class=bar style="margin-top:.9rem"><button class=dng data-x=del>${I('trash')}Remove</button><span class=sp></span><button data-x=0>Cancel</button><button class=pri data-x=1>${I('check')}Save</button></div>`,'cf');
