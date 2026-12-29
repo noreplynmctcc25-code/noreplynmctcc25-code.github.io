@@ -1320,7 +1320,9 @@ html[data-dark="1"] .glg{color:var(--pri)}
 
 /* v146 */
 .sntg{display:block;margin-top:.15rem;font-size:.74rem;color:var(--ok,#1e8a5a)}.sntg b{font-weight:750}
-.cdtb{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:.4rem 0 .8rem}
+.cdtb{display:block;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:.4rem 0 .8rem}
+.cdsec{padding:.48rem .75rem;background:color-mix(in srgb,var(--pri) 11%,var(--card));border-bottom:1px solid var(--line);font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pri)}
+.cdgrp{display:grid;grid-template-columns:minmax(0,1fr)}
 .cdtr{display:grid;grid-template-columns:minmax(8.5rem,38%) minmax(0,1fr);border-bottom:1px solid var(--line)}
 .cdk{padding:.45rem .7rem;background:color-mix(in srgb,var(--pri) 6%,var(--card));font-size:.8rem;font-weight:650;color:var(--mut)}
 .cdv{padding:.45rem .7rem;font-size:.9rem;color:var(--ink);overflow-wrap:anywhere;display:flex;align-items:center}
@@ -1359,7 +1361,7 @@ html[data-dark="1"] .glg{color:var(--pri)}
 .cdtb.cdtb-ed .cdtr.cdtr-wide{grid-column:1/-1;grid-template-columns:minmax(8.5rem,19%) minmax(0,1fr);border-right:0!important}
 .cdtb.cdtb-ed .cdtr.cdtr-wide .cdv{display:block}
 .cdx.ro{display:none!important}
-@media(min-width:900px){.cdtb{grid-template-columns:repeat(2,minmax(0,1fr))}.cdtr:nth-child(odd){border-right:1px solid var(--line)}}
+@media(min-width:900px){.cdgrp{grid-template-columns:repeat(2,minmax(0,1fr))}.cdgrp>.cdtr:nth-child(odd){border-right:1px solid var(--line)}}
 .rkro{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}.rkl{font-weight:650;color:var(--mut)}.rkv{font-size:1.5rem;font-variant-numeric:tabular-nums}
 .rkf{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end}.rkb{margin:0}
 .nfpk{display:flex;align-items:center;gap:.5rem;margin:.5rem 0;font-size:.82rem;color:var(--mut)}.nfpk select{flex:1;min-width:0;max-width:28rem}
@@ -2284,7 +2286,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='3.28',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='3.29',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3336,34 +3338,45 @@ function cdTable(c,ed){const m=c.meta||{},sl=m.slots||[],A=AT(c),n=c.students.fi
  const inp=(k,ph='Not set',extra='')=>`<input data-m=${k} value="${esc(m[k])}" placeholder="${ph}" autocomplete=off${extra}>`;
  const yrSel=`<select data-m=year aria-label="Year"><option value="">Year</option>${[1,2,3,4].map(y=>`<option value=${y} ${String(m.year||'')==String(y)?'selected':''}>${y}</option>`).join('')}</select>`;
  const schLab=`Schedule${sl.length?` (${sl.length} session${sl.length==1?'':'s'} a week)`:''}`;
+ const schDef=(schOf()&&schOf().name)||SCHOOL;
  const R=[
+  ['__sec','Class Information'],
+  ['School',ed?inp('school',schDef):(m.school||schDef)],
+  ['Department',ed?inp('dept','Not set',' list=dpl'):m.dept],
+  ['Semester',ed?`<select data-m=sem><option value="">Semester</option>${SEMS.map(x=>`<option ${x==sOf(c)?'selected':''}>${x}</option>`).join('')}</select><select data-m=ay><option value="">Academic year</option>${ayList(aOf(c)).map(x=>`<option ${x==aOf(c)?'selected':''}>${x}</option>`).join('')}</select>`:[sOf(c),aOf(c)?'A.Y. '+aOf(c):''].filter(Boolean).join(' · ')],
+  ['Semester start',ed?`<input type=date data-m=ss value="${esc(m.ss||'')}">`:(m.ss?fdl(m.ss):'Not set')],
   ['Subject code',ed?inp('subj'):m.subj],
   ['Descriptive title',ed?inp('title'):m.title],
   ...(ed?[['Course',inp('course','Course')],['Year',yrSel],['Section',inp('section','Section')]]:[['Course, year and section',ysec(m)]]),
+  ['__sec','Subject Details'],
+  [schLab,ed?`<div class=cd-sch-list>${sl.length?sl.map((x,i)=>`<span class=cd-sch-chip>${DAYS[x.d].slice(0,3)} ${t12(x.s)} to ${t12(x.e)}<button type=button class=cd-sch-x data-cl=sldel data-i=${i} title="Remove" aria-label="Remove ${DAYS[x.d]} ${t12(x.s)} to ${t12(x.e)}">×</button></span>`).join(''):'<span class=mut style="font-size:.84rem">No schedule yet</span>'}<button type=button class="cd-sch-add" data-cl=slmodal title="Add schedule" aria-label="Add schedule">${I('plus')}</button></div>`:(m.sched||'No schedule yet')],
   ['Class type',ed?`<select data-m=type>${TYP.map(x=>`<option ${x==typOf(c)?'selected':''}>${x}</option>`).join('')}</select>`:typOf(c)],
   ['Computation type',ed?`<select ${c.terms.final&&c.terms.final.cm?'disabled':''} data-m=fmode><option value=m20f80 ${fmodeOf(c)=='m20f80'?'selected':''}>Midterm (20) · Final (80)</option><option value=m80f20 ${fmodeOf(c)=='m80f20'?'selected':''}>Midterm (80) · Final (20)</option></select>`:fmodeLab(fmodeOf(c))],
-  ['Instructor',ed?inp('instructor'):m.instructor],
-  [schLab,ed?`<div class=cd-sch-list>${sl.length?sl.map((x,i)=>`<span class=cd-sch-chip>${DAYS[x.d].slice(0,3)} ${t12(x.s)} to ${t12(x.e)}<button type=button class=cd-sch-x data-cl=sldel data-i=${i} title="Remove" aria-label="Remove ${DAYS[x.d]} ${t12(x.s)} to ${t12(x.e)}">×</button></span>`).join(''):'<span class=mut style="font-size:.84rem">No schedule yet</span>'}<button type=button class="cd-sch-add" data-cl=slmodal title="Add schedule" aria-label="Add schedule">${I('plus')}</button></div>`:(m.sched||'No schedule yet')],
   ['Equivalent points','Present '+A.p+' · Late '+A.l+' · Absent 0'],
   ['Number of students',n+(c.students.length>n?' ('+(c.students.length-n)+' dropped)':'')],
-  ['Semester',ed?`<select data-m=sem><option value="">Semester</option>${SEMS.map(x=>`<option ${x==sOf(c)?'selected':''}>${x}</option>`).join('')}</select><select data-m=ay><option value="">Academic year</option>${ayList(aOf(c)).map(x=>`<option ${x==aOf(c)?'selected':''}>${x}</option>`).join('')}</select>`:[sOf(c),aOf(c)?'A.Y. '+aOf(c):''].filter(Boolean).join(' · ')],
-  ['Semester start',ed?`<input type=date data-m=ss value="${esc(m.ss||'')}">`:(m.ss?fdl(m.ss):'Not set')],
-  ['School',ed?inp('school'):m.school],
-  ['Department',ed?inp('dept','Not set',' list=dpl'):m.dept],
+  ['__sec','Signatories & Faculty'],
   ...(ed?[
+   ['College president',inp('pres','Name')],
+   ["President's position",inp('prespos','Position')],
    ['Department head',inp('head','Name')],
    ["Department head's position",inp('headpos','Position')],
-   ['Dean',`${inp('dean','Name')}<label class=cdv-ck><input type=checkbox data-m=dshow ${m.nd?'':'checked'} style="width:auto"> Show on E-class</label>`],
-   ["Dean's position",inp('deanpos','Position')],
-   ['College president',inp('pres','Name')],
-   ["President's position",inp('prespos','Position')]
+   ['Dean (Optional)',`${inp('dean','Name')}<label class=cdv-ck><input type=checkbox data-m=dshow ${m.nd?'':'checked'} style="width:auto"> Show on E-class</label>`],
+   ["Dean's department / position",inp('deanpos',DEANPOS)],
+   ['Instructor',inp('instructor')]
   ]:[
+   ['College president',[m.pres,m.prespos].filter(Boolean).join(' · ')],
    ['Department head',[m.head,m.headpos].filter(Boolean).join(' · ')],
-   ['Dean',[m.dean,m.deanpos].filter(Boolean).join(' · ')],
-   ['College president',[m.pres,m.prespos].filter(Boolean).join(' · ')]
+   ['Dean (Optional)',[m.dean,m.deanpos].filter(Boolean).join(' · ')],
+   ['Instructor',m.instructor]
   ])
  ];
- return`<div class="cdtb${ed?' cdtb-ed':''}" role=table aria-label="Class details">${R.map(([k,v,wide])=>`<div class="cdtr${wide?' cdtr-wide':''}" role=row><span class=cdk role=rowheader>${k}</span><span class=cdv role=cell>${v===''||v==null?'<span class=mut>Not set</span>':(ed&&typeof v==='string'&&v.startsWith('<')?v:esc(String(v)))}</span></div>`).join('')}</div>`}
+ let out='',open=0;
+ R.forEach(([k,v,wide])=>{
+  if(k=='__sec'){if(open)out+='</div>';out+=`<div class=cdsec role=presentation>${v}</div><div class=cdgrp>`;open=1;return}
+  out+=`<div class="cdtr${wide?' cdtr-wide':''}" role=row><span class=cdk role=rowheader>${k}</span><span class=cdv role=cell>${v===''||v==null?'<span class=mut>Not set</span>':(ed&&typeof v==='string'&&v.startsWith('<')?v:esc(String(v)))}</span></div>`;
+ });
+ if(open)out+='</div>';
+ return`<div class="cdtb${ed?' cdtb-ed':''}" role=table aria-label="Class details">${out}</div>`}
 document.addEventListener('change',e=>{const x=e.target;if(x&&x.dataset&&x.dataset.nfpick){nfSel[x.dataset.nfpick]=x.value;keep()}});
 /* 3. email each student their score, missed items and percentile rank (never the key) */
 function tbMailRows(c,t){
@@ -4275,7 +4288,7 @@ function stuModal(c,sid){const s=c.students.find(x=>x.id==sid);if(!s)return;cons
   if(x==='0'||e.target===o)closeMdl(o)};
  setTimeout(()=>o.querySelector('#sm_last').focus(),60)}
 const stuSubTabs=c=>{const GA=GS(c),stOn=view=='students';return `<div class=stu-tabs role=tablist><button type=button role=tab aria-selected="${stOn&&stuTab=='stu'}" class="stu-tab ${stOn&&stuTab=='stu'?'on':''}" data-a=stutab data-val=stu>${I('users')}Students <small>${c.students.length}</small></button><button type=button role=tab aria-selected="${stOn&&stuTab=='grp'}" class="stu-tab ${stOn&&stuTab=='grp'?'on':''}" data-a=stutab data-val=grp>${I('layers')}Groupings <small>${GA.length}</small></button><button type=button role=tab aria-selected="${stOn&&stuTab=='det'}" class="stu-tab ${stOn&&stuTab=='det'?'on':''}" data-a=stutab data-val=det>${I('cap')}Class details</button><button type=button role=tab aria-selected="${view=='syl'}" class="stu-tab ${view=='syl'?'on':''}" data-v=syl>${I('filec')}Syllabus</button><button type=button role=tab aria-selected="${view=='notes'}" class="stu-tab ${view=='notes'?'on':''}" data-v=notes>${I('note')}Notes</button><button type=button role=tab aria-selected="${view=='tests'}" class="stu-tab ${view=='tests'?'on':''}" data-v=tests>${I('quiz')}Tests</button><button type=button role=tab aria-selected="${view=='set'}" class="stu-tab ${view=='set'?'on':''}" data-v=set>${I('sliders')}Rules</button></div>`};
-function stuV(c){if(fixG(c))mark(c);const m=c.meta,GA=GS(c);let dch=0;if(!m.school){m.school=SCHOOL;dch=1}if(!m.dept){m.dept=DEPT;dch=1}if(dch)mark(c);if(m.head===undefined||m.head===OLDHEAD){m.head=HEAD;dch=1}if(m.dean===undefined){m.dean=DEAN;m.deanpos=DEANPOS;dch=1}if(m.pres===undefined)m.pres=PRES;if(m.headpos===undefined){m.headpos='Department Head';dch=1}if(m.prespos===undefined){m.prespos='College President';dch=1}if(dch)mark(c);const sl0=m.slots||[],ed=cde==c.id,dis=ed?'':'disabled',F=[['school','School'],['dept','Department'],['instructor','Instructor'],['subj','Subject code'],['title','Descriptive title'],['course','Course'],['year','Year'],['sched','Schedule'],['section','Section'],['head','Checked by (department head)'],['headpos',"Department head's position"],['dean','Checked by (dean)'],['deanpos',"Dean's position"],['pres','Noted by (college president)'],['prespos',"President's position"]],IN=k=>k=='year'?`<label>Year<select ${dis} data-m=year><option value="">Not set</option>${[1,2,3,4].map(y=>`<option value=${y} ${String(m.year||'')==String(y)?'selected':''}>${y}</option>`).join('')}</select></label>`:`<label>${F.find(x=>x[0]==k)[1]}<input ${dis} ${k=='dept'?'list=dpl ':''}data-m=${k} value="${esc(m[k])}" placeholder="Not set" autocomplete=off></label>`;
+function stuV(c){if(fixG(c))mark(c);const m=c.meta,GA=GS(c);let dch=0;if(!m.school){m.school=(schOf()&&schOf().name)||SCHOOL;dch=1}if(!m.dept){m.dept=DEPT;dch=1}if(dch)mark(c);if(m.head===undefined||m.head===OLDHEAD){m.head=HEAD;dch=1}if(m.dean===undefined){m.dean=DEAN;m.deanpos=DEANPOS;dch=1}if(m.pres===undefined)m.pres=PRES;if(m.headpos===undefined){m.headpos='Department Head';dch=1}if(m.prespos===undefined){m.prespos='College President';dch=1}if(dch)mark(c);const sl0=m.slots||[],ed=cde==c.id,dis=ed?'':'disabled',F=[['school','School'],['dept','Department'],['instructor','Instructor'],['subj','Subject code'],['title','Descriptive title'],['course','Course'],['year','Year'],['sched','Schedule'],['section','Section'],['head','Checked by (department head)'],['headpos',"Department head's position"],['dean','Checked by (dean)'],['deanpos',"Dean's position"],['pres','Noted by (college president)'],['prespos',"President's position"]],IN=k=>k=='year'?`<label>Year<select ${dis} data-m=year><option value="">Not set</option>${[1,2,3,4].map(y=>`<option value=${y} ${String(m.year||'')==String(y)?'selected':''}>${y}</option>`).join('')}</select></label>`:`<label>${F.find(x=>x[0]==k)[1]}<input ${dis} ${k=='dept'?'list=dpl ':''}data-m=${k} value="${esc(m[k])}" placeholder="Not set" autocomplete=off></label>`;
  const mobList=`<div class=stu-mlist>${c.students.map((s,i)=>{const em=(s.email||'').trim(),pem=(s.pem||'').trim(),grps=GA.map(x=>ug(x,s)).filter(Boolean).map(pcCase).join(', ');return `<button type=button class=stu-mrow data-a=stumdl data-id=${s.id} data-stuname="${esc(nm(s).toLowerCase())}"><span class=stu-mrow-info><b>${i+1}. ${esc(pcCase(nm(s))||'(New student)')}${s.drop?' <span class="chip bad">Dropped</span>':''}</b><small>${s.g=='F'?'Female':'Male'}${grps?' · '+esc(grps):''}${em?' · '+esc(em):''}${pem?' · Parent: '+esc(pem):''}</small></span>${I('pencil')}</button>`}).join('')||'<p class=mut>No students yet. Tap + Student to add one.</p>'}</div>`;
  const tabs=stuSubTabs(c);
  const detCard=`<div class="card${ed?' edit-focus':''}"><div class="bar${ed?' cd-wbar':''}" style="margin:0 0 .5rem"><h2 style="margin:0" tabindex="-1">${I('cap')}Class details${ed?' · Editing':''}</h2><span class=sp></span><button data-a=cth title="Theme for this class" aria-label="Theme for this class">${I('palette')}<span class=lb>${c.th?'Class theme':'Theme'}</span></button>${ed?`<button class=cd-wbtn data-a=cdc title="Cancel" aria-label="Cancel">${I('x')}</button><button class="pri cd-wbtn" data-a=cde title="Done editing" aria-label="Done editing">${I('check')}</button>`:`<button data-a=cde title="Edit class details" aria-label="Edit class details">${I('pencil')}<span class=lb>Edit</span></button>`}</div>${cdTable(c,ed)}</div>`;
