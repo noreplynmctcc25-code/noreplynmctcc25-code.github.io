@@ -2284,7 +2284,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='3.27',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='3.28',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3334,25 +3334,34 @@ const fmodeOf=c=>{const F=c&&c.terms&&c.terms.final;return F&&+F.prev===80&&+F.o
 const fmodeLab=k=>k=='m80f20'?'Midterm (80) · Final (20)':'Midterm (20) · Final (80)';
 function cdTable(c,ed){const m=c.meta||{},sl=m.slots||[],A=AT(c),n=c.students.filter(s=>!s.drop).length;
  const inp=(k,ph='Not set',extra='')=>`<input data-m=${k} value="${esc(m[k])}" placeholder="${ph}" autocomplete=off${extra}>`;
- const yrSel=`<select class=cdv-yr data-m=year aria-label="Year"><option value="">Year</option>${[1,2,3,4].map(y=>`<option value=${y} ${String(m.year||'')==String(y)?'selected':''}>${y}</option>`).join('')}</select>`;
+ const yrSel=`<select data-m=year aria-label="Year"><option value="">Year</option>${[1,2,3,4].map(y=>`<option value=${y} ${String(m.year||'')==String(y)?'selected':''}>${y}</option>`).join('')}</select>`;
+ const schLab=`Schedule${sl.length?` (${sl.length} session${sl.length==1?'':'s'} a week)`:''}`;
  const R=[
   ['Subject code',ed?inp('subj'):m.subj],
   ['Descriptive title',ed?inp('title'):m.title],
-  ['Course, year and section',ed?`${inp('course','Course')}${yrSel}${inp('section','Section')}`:ysec(m)],
+  ...(ed?[['Course',inp('course','Course')],['Year',yrSel],['Section',inp('section','Section')]]:[['Course, year and section',ysec(m)]]),
   ['Class type',ed?`<select data-m=type>${TYP.map(x=>`<option ${x==typOf(c)?'selected':''}>${x}</option>`).join('')}</select>`:typOf(c)],
   ['Computation type',ed?`<select ${c.terms.final&&c.terms.final.cm?'disabled':''} data-m=fmode><option value=m20f80 ${fmodeOf(c)=='m20f80'?'selected':''}>Midterm (20) · Final (80)</option><option value=m80f20 ${fmodeOf(c)=='m80f20'?'selected':''}>Midterm (80) · Final (20)</option></select>`:fmodeLab(fmodeOf(c))],
   ['Instructor',ed?inp('instructor'):m.instructor],
-  ['Schedule',ed?`<div class=cd-sch-list>${sl.length?sl.map((x,i)=>`<span class=cd-sch-chip>${DAYS[x.d].slice(0,3)} ${t12(x.s)} to ${t12(x.e)}<button type=button class=cd-sch-x data-cl=sldel data-i=${i} title="Remove" aria-label="Remove ${DAYS[x.d]} ${t12(x.s)} to ${t12(x.e)}">×</button></span>`).join(''):'<span class=mut style="font-size:.84rem">No schedule yet</span>'}<button type=button class="cd-sch-add" data-cl=slmodal title="Add schedule" aria-label="Add schedule">${I('plus')}</button></div>`:(m.sched||'No schedule yet')],
-  ['Sessions per week',sl.length||'—'],
+  [schLab,ed?`<div class=cd-sch-list>${sl.length?sl.map((x,i)=>`<span class=cd-sch-chip>${DAYS[x.d].slice(0,3)} ${t12(x.s)} to ${t12(x.e)}<button type=button class=cd-sch-x data-cl=sldel data-i=${i} title="Remove" aria-label="Remove ${DAYS[x.d]} ${t12(x.s)} to ${t12(x.e)}">×</button></span>`).join(''):'<span class=mut style="font-size:.84rem">No schedule yet</span>'}<button type=button class="cd-sch-add" data-cl=slmodal title="Add schedule" aria-label="Add schedule">${I('plus')}</button></div>`:(m.sched||'No schedule yet')],
   ['Equivalent points','Present '+A.p+' · Late '+A.l+' · Absent 0'],
   ['Number of students',n+(c.students.length>n?' ('+(c.students.length-n)+' dropped)':'')],
   ['Semester',ed?`<select data-m=sem><option value="">Semester</option>${SEMS.map(x=>`<option ${x==sOf(c)?'selected':''}>${x}</option>`).join('')}</select><select data-m=ay><option value="">Academic year</option>${ayList(aOf(c)).map(x=>`<option ${x==aOf(c)?'selected':''}>${x}</option>`).join('')}</select>`:[sOf(c),aOf(c)?'A.Y. '+aOf(c):''].filter(Boolean).join(' · ')],
   ['Semester start',ed?`<input type=date data-m=ss value="${esc(m.ss||'')}">`:(m.ss?fdl(m.ss):'Not set')],
   ['School',ed?inp('school'):m.school],
   ['Department',ed?inp('dept','Not set',' list=dpl'):m.dept],
-  ['Department head',ed?`${inp('head','Name')}${inp('headpos','Position')}`:[m.head,m.headpos].filter(Boolean).join(' · ')],
-  ['Dean',ed?`${inp('dean','Name')}${inp('deanpos','Position')}<label class=cdv-ck><input type=checkbox data-m=dshow ${m.nd?'':'checked'} style="width:auto"> Show on E-class</label>`:[m.dean,m.deanpos].filter(Boolean).join(' · ')],
-  ['College president',ed?`${inp('pres','Name')}${inp('prespos','Position')}`:[m.pres,m.prespos].filter(Boolean).join(' · ')]
+  ...(ed?[
+   ['Department head',inp('head','Name')],
+   ["Department head's position",inp('headpos','Position')],
+   ['Dean',`${inp('dean','Name')}<label class=cdv-ck><input type=checkbox data-m=dshow ${m.nd?'':'checked'} style="width:auto"> Show on E-class</label>`],
+   ["Dean's position",inp('deanpos','Position')],
+   ['College president',inp('pres','Name')],
+   ["President's position",inp('prespos','Position')]
+  ]:[
+   ['Department head',[m.head,m.headpos].filter(Boolean).join(' · ')],
+   ['Dean',[m.dean,m.deanpos].filter(Boolean).join(' · ')],
+   ['College president',[m.pres,m.prespos].filter(Boolean).join(' · ')]
+  ])
  ];
  return`<div class="cdtb${ed?' cdtb-ed':''}" role=table aria-label="Class details">${R.map(([k,v,wide])=>`<div class="cdtr${wide?' cdtr-wide':''}" role=row><span class=cdk role=rowheader>${k}</span><span class=cdv role=cell>${v===''||v==null?'<span class=mut>Not set</span>':(ed&&typeof v==='string'&&v.startsWith('<')?v:esc(String(v)))}</span></div>`).join('')}</div>`}
 document.addEventListener('change',e=>{const x=e.target;if(x&&x.dataset&&x.dataset.nfpick){nfSel[x.dataset.nfpick]=x.value;keep()}});
