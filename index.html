@@ -1320,14 +1320,16 @@ html[data-dark="1"] .glg{color:var(--pri)}
 
 /* v146 */
 .sntg{display:block;margin-top:.15rem;font-size:.74rem;color:var(--ok,#1e8a5a)}.sntg b{font-weight:750}
-.cdtb{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:.4rem 0 .8rem}
+.cdtb{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:.4rem 0 .8rem}
 .cdtr{display:grid;grid-template-columns:minmax(8.5rem,38%) minmax(0,1fr);border-bottom:1px solid var(--line)}
 .cdk{padding:.45rem .7rem;background:color-mix(in srgb,var(--pri) 6%,var(--card));font-size:.8rem;font-weight:650;color:var(--mut)}
 .cdv{padding:.45rem .7rem;font-size:.9rem;color:var(--ink);overflow-wrap:anywhere;display:flex;align-items:center}
 .cdtb.cdtb-ed .cdtr{align-items:stretch}
 .cdtb.cdtb-ed .cdk{display:flex;align-items:center}
-.cdtb.cdtb-ed .cdv{padding:.32rem .55rem;gap:.4rem;flex-wrap:wrap}
-.cdtb.cdtb-ed .cdv input:not([type=checkbox]),.cdtb.cdtb-ed .cdv select{min-height:2.05rem;padding:.22rem .5rem;font-size:.85rem;width:100%;flex:1 1 0;min-width:0}
+.cdtb.cdtb-ed .cdv{padding:.18rem .4rem;gap:.35rem;flex-wrap:wrap}
+.cdtb.cdtb-ed .cdv input:not([type=checkbox]),.cdtb.cdtb-ed .cdv select{min-height:2.05rem;padding:.22rem .4rem;font-size:.85rem;width:100%;flex:1 1 0;min-width:0;border-radius:0;border:1px solid transparent;background:transparent;box-shadow:none}
+.cdtb.cdtb-ed .cdv input:not([type=checkbox]):hover:not(:disabled),.cdtb.cdtb-ed .cdv select:hover:not(:disabled){border-color:var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.cdtb.cdtb-ed .cdv input:not([type=checkbox]):focus,.cdtb.cdtb-ed .cdv select:focus{outline:0;border-color:var(--pri);background:var(--field)}
 .cdtb.cdtb-ed .cdv .cdv-yr{flex:0 0 4.8rem}
 .cdtb.cdtb-ed .cdv .cdv-ck{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--mut);white-space:nowrap;flex:0 0 auto;cursor:pointer}
 .cdtb.cdtb-ed .cdtr.cdtr-wide{grid-column:1/-1;grid-template-columns:minmax(8.5rem,19%) minmax(0,1fr);border-right:0!important}
@@ -2258,7 +2260,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='3.20',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='3.21',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
