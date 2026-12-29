@@ -1851,7 +1851,7 @@ body:has(#main>.edit-focus) #main>.edit-focus .st-edit-grid{height:min(68vh,calc
 .sum-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.4rem .6rem;font-size:.84rem}
 .sum-card-item small{display:block;color:var(--mut);font-size:.73rem}
 .sum-card-foot{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:.55rem;padding-top:.5rem;border-top:1px solid var(--line);font-size:.88rem}
-.ss-fbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.5rem .75rem;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:.45rem 0;font-size:.78rem}
+.ss-fbar{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;padding:0;border:0;border-radius:0;background:transparent;margin:.05rem 0 .28rem;font-size:.78rem;line-height:1.35}
 .ss-fbar b{color:var(--pri)}.ss-fbar .ss-meta{color:var(--ink);flex:1;min-width:12rem}
 .ss-grid td,.ss-grid th{padding:.22rem .35rem;font-size:.82rem}
 .ss-del{margin-left:.3rem;border:0!important;background:transparent!important;color:#fff!important;opacity:.75;padding:0 .15rem!important;min-height:0;font-size:.9rem;line-height:1;box-shadow:none!important;vertical-align:middle}
@@ -2208,7 +2208,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.95',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.96',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
