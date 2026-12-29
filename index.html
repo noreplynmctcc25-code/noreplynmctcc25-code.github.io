@@ -1341,7 +1341,7 @@ html[data-dark="1"] .glg{color:var(--pri)}
 .cd-sch-x:hover{color:var(--bad)}
 .cd-sch-add{min-width:1.75rem;height:1.75rem;padding:0!important;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .sch-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;margin:.35rem 0 .85rem}
-.sch-days button{padding:.45rem .15rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.8rem;font-weight:650;min-height:0;cursor:pointer;text-align:center}
+.sch-days button{display:inline-flex;align-items:center;justify-content:center;padding:.45rem .15rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.8rem;font-weight:650;min-height:0;cursor:pointer;text-align:center}
 .sch-days button.on{background:var(--pri);border-color:var(--pri);color:var(--onp,#fff)}
 .sch-times{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:.35rem}
 .sch-times label{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;font-weight:600;color:var(--mut);text-align:center}
@@ -2281,7 +2281,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='3.24',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='3.25',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
