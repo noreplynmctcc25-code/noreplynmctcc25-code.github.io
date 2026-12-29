@@ -2170,7 +2170,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.59',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.60',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3973,7 +3973,7 @@ function searchModal(){
    const navHits=quickClass.filter(j=>`${j.t} ${j.sub} ${j.tag}`.toLowerCase().includes(q));
    const stus=c.students.filter(s=>nm(s).toLowerCase().includes(q)||(s.email||'').toLowerCase().includes(q)||(q=='dropped'&&s.drop));
    if(stus.length){
-    html+=`<div class=rd-sec>Students (${stus.length})</div>`+stus.slice(0,25).map(s=>`<button type=button class=rd-row data-sid=${s.id}><span class=rd-ic style="background:color-mix(in srgb,var(--pri) 12%,transparent);color:var(--pri)">${esc((s.last||s.first||'?')[0].toUpperCase())}</span><span class=rd-mid><span class=rd-t><span>${esc(nm(s)||'(New student)')}</span>${s.drop?'<span class="chip bad">Dropped</span>':''}</span><span class=rd-sub>${s.g=='F'?'Female':'Male'}${s.email?' · '+esc(s.email):''}</span></span><span class=rd-avg><small>Student</small></span></button>`).join('');
+    html+=`<div class=rd-sec>Students (${stus.length})</div>`+stus.slice(0,25).map(s=>{const g=grades(c,s.id,1),lg=g.final.g??g.midterm.g??g.prelim.g;return `<button type=button class=rd-row data-sid=${s.id}><span class=rd-ic style="background:color-mix(in srgb,var(--pri) 12%,transparent);color:var(--pri)">${esc((s.last||s.first||'?')[0].toUpperCase())}</span><span class=rd-mid><span class=rd-t><span>${esc(nm(s)||'(New student)')}</span>${s.drop?'<span class="chip bad">Dropped</span>':''}</span><span class=rd-sub>${s.g=='F'?'Female':'Male'}${s.email?' · '+esc(s.email):''}${g.rem?' · '+g.rem:''}</span></span><span class=rd-avg><b>${lg!=null?g1(lg):'—'}</b><small>record</small></span></button>`}).join('');
    }
    if(compHits.length){
     html+=`<div class=rd-sec>Components (${compHits.length})</div>`+compHits.slice(0,12).map(h=>`<button type=button class=rd-row data-jv=${h.tk} data-jsb=${h.sb.id}><span class=rd-ic style="background:color-mix(in srgb,var(--acc,#EAB308) 18%,transparent);color:var(--ink)">${I('layers')}</span><span class=rd-mid><span class=rd-t><span>${esc(h.tl)} · ${esc(h.sb.name)}</span></span><span class=rd-sub>${esc(h.cp)}</span></span><span class=rd-avg><small>Open</small></span></button>`).join('');
@@ -3985,7 +3985,11 @@ function searchModal(){
   }else{
    SQ.hc=raw;sqApply('hc');
    const cls=liveS().filter(x=>[cname(x),x.meta.title,x.meta.subj,x.meta.section].join(' ').toLowerCase().includes(q));
+   const stuHits=[];liveS().forEach(x=>x.students.forEach(s=>{if(nm(s).toLowerCase().includes(q)||(s.email||'').toLowerCase().includes(q))stuHits.push({x,s})}));
    const navHits=quickClass.filter(j=>`${j.t} ${j.sub} ${j.tag}`.toLowerCase().includes(q));
+   if(stuHits.length){
+    html+=`<div class=rd-sec>Students (${stuHits.length})</div>`+stuHits.slice(0,25).map(({x,s})=>{const g=grades(x,s.id,1),lg=g.final.g??g.midterm.g??g.prelim.g;return `<button type=button class=rd-row data-scid=${x.id} data-sid=${s.id}><span class=rd-ic style="${clsLook(x)}">${esc((s.last||s.first||'?')[0].toUpperCase())}</span><span class=rd-mid><span class=rd-t><span>${esc(nm(s)||'(New student)')}</span>${s.drop?'<span class="chip bad">Dropped</span>':''}</span><span class=rd-sub>${esc(cname(x))}${g.rem?' · '+g.rem:''}</span></span><span class=rd-avg><b>${lg!=null?g1(lg):'—'}</b><small>record</small></span></button>`}).join('');
+   }
    if(cls.length){
     html+=`<div class=rd-sec>Classes (${cls.length})</div>`+cls.slice(0,20).map(x=>{const sec=String(x.meta.section||cname(x)).trim();return `<button type=button class=rd-row data-cid=${x.id}><span class=rd-ic style="${clsLook(x)}">${esc((sec[0]||'?').toUpperCase())}</span><span class=rd-mid><span class=rd-t><span>${esc(sec)}</span></span><span class=rd-sub>${esc(x.meta.title||cname(x))}${x.students.length?' · '+x.students.length+' students':''}</span></span><span class=rd-avg><small>Open</small></span></button>`}).join('');
    }
@@ -4000,7 +4004,7 @@ function searchModal(){
  o.onclick=e=>{if(o.classList.contains('out'))return;
   const jb=e.target.closest('[data-jv]');if(jb){view=jb.dataset.jv;if(jb.dataset.jsb)comp=jb.dataset.jsb;else if(jb.dataset.jcomp)comp=jb.dataset.jcomp;else if(jb.dataset.jgt)grTab=jb.dataset.jgt;closeMdl(o);render();return}
   const cb=e.target.closest('[data-cid]');if(cb){cur=cb.dataset.cid;gf='';view='students';closeMdl(o);render();return}
-  const sb=e.target.closest('[data-sid]');if(sb){closeMdl(o);stuModal(c,sb.dataset.sid);return}
+  const sb=e.target.closest('[data-sid]');if(sb){const tc=sb.dataset.scid?D.classes.find(x=>x.id==sb.dataset.scid):c;closeMdl(o);if(tc){if(cur!=tc.id){cur=tc.id;gf=''}view='srec';render();setTimeout(()=>srPrev(tc,sb.dataset.sid),120)}return}
   if(e.target===o||e.target.closest('[data-x="0"]'))closeMdl(o)};
  setTimeout(()=>{const i=o.querySelector('#srch_inp');i&&i.focus()},60);
 }
