@@ -472,7 +472,7 @@ header .hc{display:contents}
 @font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(figtree-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(figtree-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--font:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--number-font:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--display-font:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-body{font-family:var(--font);font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--font);font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:auto}
 body :not(#pa):not(#pa *){font-family:var(--font)}
 h1,h2,h3,h4{font-family:var(--display-font)}
 input[type=number],input[type=date],input[type=time],[inputmode=numeric],[inputmode=decimal],.kp b{font-family:var(--number-font);font-variant-numeric:tabular-nums}
@@ -686,7 +686,7 @@ td.absn{background:color-mix(in srgb,var(--bad) 12%,var(--card))}td.absn input{b
 /* v84 */
 @media(max-width:899px),(hover:none) and (pointer:coarse) and (max-height:540px){.ntbar{flex-wrap:nowrap;align-items:flex-start}.ntbar>div:first-child{flex:1 1 auto;min-width:0}.ntbar>.sp{display:block;flex:1;min-width:0}.ntbar>button{flex:0 0 auto;white-space:nowrap}.ntbar .seg{flex:1;min-width:0;overflow-x:auto}.ntbar .nlb{display:none}.ntbar [data-a=nadd]{padding:.5rem .8rem}}
 /* v86: sharper text on desktop */
-@media(min-width:900px){body{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:optimizeLegibility;font-optical-sizing:auto;font-synthesis:none;background-attachment:scroll}
+@media(min-width:900px){body{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:auto;font-optical-sizing:auto;background-attachment:scroll}
 b,strong,th{font-weight:650}h1,h2,h3{font-weight:680;letter-spacing:-.005em}.kp b,.dpk b{font-weight:650;font-variant-numeric:lining-nums tabular-nums}
 .hc:hover{transform:none;box-shadow:0 6px 16px color-mix(in srgb,var(--ink) 14%,transparent)}.hc,.card,.kp>div{-webkit-backface-visibility:visible;backface-visibility:visible}}
 .addsq{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;width:4.4rem;height:4.4rem;border-radius:18px;margin:.1rem 0 1rem;padding:0;background:var(--pri);border-color:var(--pri);color:#fff;font-weight:650;font-size:.8rem}.addsq .i{width:1.5rem;height:1.5rem}
@@ -2174,7 +2174,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='2.64',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='2.65',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
