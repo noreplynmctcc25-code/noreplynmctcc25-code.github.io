@@ -196,7 +196,11 @@ button:active:not(.fab){transform:scale(.97)}.hc:hover{box-shadow:0 8px 20px col
 @keyframes rdrawout{from{opacity:1;transform:none}to{opacity:0;transform:translateX(100%)}}
 #tp.in{animation:tpin .24s cubic-bezier(.2,.8,.2,1) both}#tp.out{animation:tpout .18s ease both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
-.gts{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0}.gsb{border-top:1px solid var(--line);margin-top:.6rem;padding-top:.6rem}
+.gts{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}.gsb{border-top:1px solid var(--line);margin-top:.6rem;padding-top:.6rem}
+.gts-pill{display:inline-flex;align-items:center;gap:.25rem;padding:.22rem .55rem;border-radius:8px;border:1px solid var(--pri);background:var(--pri);color:var(--onp,#fff)}
+.gts-pill input{border:0!important;background:transparent!important;color:inherit!important;font:inherit;font-weight:700;padding:.12rem .2rem!important;min-height:0!important;min-width:4.5rem;width:auto!important;box-shadow:none!important;outline:0!important}
+.gts-pill input::placeholder{color:color-mix(in srgb,currentColor 65%,transparent)}
+.gts-num{width:7.5rem!important;flex:none!important}
 .ckr{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.4rem}.ck{display:flex;align-items:center;gap:.35rem;color:var(--ink);font-size:.9rem}.ck input{width:auto}
 .ni{display:flex;gap:.4rem;align-items:center;margin:.35rem 0;flex-wrap:wrap}.ni>input:not([type]){flex:1;min-width:10rem}.ni input[type=checkbox]{width:1.2rem;height:1.2rem}
 .ni.q{align-items:flex-start}.qn{padding-top:.4rem;min-width:1.6rem}.qf{flex:1;min-width:14rem;display:grid;gap:.35rem}.ni.q>input[type=number]{margin-top:.1rem}
@@ -2287,7 +2291,7 @@ const I=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
 const K='eclass.v2',FN='DBME-eclass-records.json',SC='openid email profile https://www.googleapis.com/auth/drive.file';
 const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
-const VER='3.35',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
+const VER='3.36',TERMS=[['prelim','Prelim'],['midterm','Midterm'],['final','Final']],NTERMS=[['general','General'],...TERMS];let stuTab='stu',hSort='need';
 let D=JSON.parse(localStorage[K]||'null')||{classes:[]},cur='',view='home',comp='',tp=0,pop=null,U=localStorage.user||'',fid=localStorage.fid||'',tok=localStorage.tok,exp=+localStorage.exp||0,auth=0;D.dirty=D.dirty||0;D.personalNotes=D.personalNotes||[];D.pnDirty=D.pnDirty||0;
 /* v108: reopen on the same screen (class, tab and column) after a refresh or restart */
 try{const N=JSON.parse(localStorage['eclass.nav']||'null');if(N&&N.cur&&D.classes.some(x=>x.id==N.cur&&!x.d)){cur=N.cur;view=N.view||'students';comp=N.comp||''}else if(N&&!N.cur&&['compare','cal','dept','dsh','tests','notes'].includes(N.view))view=N.view}catch(_){}
@@ -3311,7 +3315,7 @@ document.addEventListener('input',e=>{if(view=='notes'&&ntEd&&e.target&&e.target
 /* v143 */
 let tpSnap=null;
 function tpTake(){const c=C();tpSnap={g:Object.fromEntries(GTK.map(k=>[k,localStorage[k]||''])),cid:c&&c.id,th:JSON.stringify(c&&c.th||null),tps}}
-let gsEd='',gsSnap=null,rkEd='',rkSnap=null;const grpLock=()=>toast('Tap Edit on Group sets to change groups.');
+let gsEd='',gsSnap=null,gsAddOpen=0,rkEd='',rkSnap=null;const grpLock=()=>toast('Tap Edit on Group sets to change groups.');
 /* 3.5 confirm before dropping a student or moving them to another group */
 const stuCf=e=>{const el=e.target;if(!el.closest||!el.closest('.stt'))return;const dr=el.matches('[data-s$="|drop"]'),gr=el.matches('[data-ga]');if(!dr&&!gr)return;if(el.dataset.cfok){if(e.type=='change')delete el.dataset.cfok;return}if(el.dataset.cfp){e.stopImmediatePropagation();if(e.type=='change')delete el.dataset.cfp;return}el.dataset.cfp=1;
  const c=C();if(!c)return;const sid=dr?el.dataset.s.split('|')[0]:el.dataset.ga.split('|')[1],u=c.students.find(x=>x.id==sid);if(!u)return;e.stopImmediatePropagation();
@@ -4320,9 +4324,9 @@ let nt='general',ges='',nid='',pnid='',nhScope='all',nhCid='',nhTerm='all',nhLev
 function gsetCard(c){const A=GS(c),e=es(c),ge=gsEd==c.id,dis=ge?'':'disabled';
  return `<div class="card${ge?' edit-focus':''}"><div class="bar gshd" style="margin:0"><h2 style="margin:0" tabindex="-1">${I('layers')}Group sets (${A.length})</h2><span class=sp></span>${ge?`<button data-a=gscx title="Cancel" aria-label="Cancel">${I('x')}<span class=lb>Cancel</span></button>`:''}<button data-a=gsedit class="${ge?'pri':''}" title="${ge?'Done editing groups':'Edit group sets'}" aria-label="${ge?'Done editing groups':'Edit group sets'}">${I(ge?'check':'pencil')}<span class=lb>${ge?'Done':'Edit'}</span></button></div><p class=mut style="margin:.2rem 0 .5rem">A group set is one way of splitting the class into groups. Make as many as you need, for example a different set for Prelim, Midterm and Final, or two different sets for Prelim. Tick the periods each set is used for; on that period's score pages you choose which set to use.</p>
  ${ge?`<div class="bar gsn"><input id=gsname placeholder="New set name, e.g. Prelim groups"><button class=pri data-a=addgset title="New group set" aria-label="New group set">${I('plus')}Group set</button></div>`:''}
- ${A.length?`<div class=gts>${A.map(x=>`<button data-a=pickgset data-id=${x.id} class="${e&&x.id==e.id?'pri':''}">${esc(x.name)}<small class=gtag>${x.groups.length}</small></button>`).join('')}</div>`:''}
- ${e?`<div class=gsb><div class=form>${ge?`<label>Set name<input data-gsn value="${esc(e.name)}" ${dis}></label>`:''}<div><label>Used for</label><div class=ckr>${TERMS.map(([t,l])=>`<label class=ck><input type=checkbox data-gst=${t} ${(e.t||[]).includes(t)?'checked':''} ${dis}>${l}</label>`).join('')}</div></div></div>
- ${ge?`<div class=grpg><div class=gsgc><small>Add one group</small><div class=gsgr><input id=gname placeholder="Group name or number"><button data-a=addgrp>${I('plus')}Add</button></div></div><div class=gsgc><small>Or create several</small><div class=gsgr><input id=gnum type=number min=1 max=50 placeholder="How many?" inputmode=numeric><button data-a=numgrp>Create</button></div></div><div class=gsgc><small>Assign students</small><div class=gsgr><button data-a=rnd title="Randomly assign students to groups">${I('shuffle')}Randomize</button></div></div></div>`:''}
+ ${(A.length||ge)?`<div class=gts>${A.map(x=>ge&&e&&x.id==e.id?`<span class="gts-pill pri"><input data-gsn="${x.id}" value="${esc(x.name)}" aria-label="Group set name" size="${Math.max(6,x.name.length)}"><small class=gtag>${x.groups.length}</small></span>`:`<button data-a=pickgset data-id=${x.id} class="${e&&x.id==e.id?'pri':''}">${esc(x.name)}<small class=gtag>${x.groups.length}</small></button>`).join('')}${ge?`<button type=button data-a="${gsAddOpen?'numgrp':'askgrp'}" class="gts-add">${I('plus')}${gsAddOpen?'Add':'Add groups'}</button>${gsAddOpen?`<input id=gnum class=gts-num type=number min=1 max=50 placeholder="How many?" inputmode=numeric aria-label="How many groups to add">`:''}`:''}</div>`:''}
+ ${e?`<div class=gsb><div class=form><div><label>Used for</label><div class=ckr>${TERMS.map(([t,l])=>`<label class=ck><input type=checkbox data-gst=${t} ${(e.t||[]).includes(t)?'checked':''} ${dis}>${l}</label>`).join('')}</div></div></div>
+ ${ge?`<div class=grpg><div class=gsgc><small>Add one group</small><div class=gsgr><input id=gname placeholder="Group name or number"><button data-a=addgrp>${I('plus')}Add</button></div></div><div class=gsgc><small>Assign students</small><div class=gsgr><button data-a=rnd title="Randomly assign students to groups">${I('shuffle')}Randomize</button></div></div></div>`:''}
  <div class=gl>${e.groups.map((g,i)=>`<div class=gi><input data-gn=${i} value="${esc(g)}" aria-label="Group name" ${dis}><small class=mut>${c.students.filter(u=>ug(e,u)==g).length}</small>${ge?`<button class=dng data-a=delgrp data-i=${i} title="Remove group" aria-label="Remove group">${I('trash')}</button>`:''}</div>`).join('')||'<span class=mut>No groups in this set yet.</span>'}</div>
  <p class=mut style="margin:.7rem 0 .2rem">Assign students to groups in the Students list below: every group set adds a column there.</p>
  <div class=bar>${ge?`<button data-a=clrgset>Clear assignments</button><button data-a=dupgset>${I('layers')}Duplicate set</button><span class=sp></span><button class=dng data-a=delgset>${I('trash')}Delete set</button>`:''}</div>
@@ -5846,7 +5850,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset,c=C();if(d.p
  if(c&&(d.m=='type'||d.m=='fmode')){if(d.m=='type')applyType(c);mark(c);return render()}
  if(c&&d.tf&&/\|(name|w)$/.test(d.tf)){const ps=navSnap('#tabs');$('#tabs').innerHTML=navHtml(c);navAnim('#tabs',ps);return}
  if(c&&d.gn!==undefined){const e=es(c),G=e.groups,i=+d.gn,o=G[i],n=t.value.trim();if(!n||(n!=o&&G.includes(n))){toast(n?'That group already exists':'Group name cannot be empty');return render()}if(n!=o){G[i]=n;Object.keys(e.asg).forEach(k=>{if(e.asg[k]==o)e.asg[k]=n});if(gf==o)gf=n;mark(c)}return render()}
- if(c&&d.gsn!==undefined){const e=es(c),n=t.value.trim();if(!n){toast('The set needs a name');return render()}e.name=n;mark(c);return render()}
+ if(c&&d.gsn!==undefined){const e=(d.gsn?GS(c).find(x=>x.id==d.gsn):null)||es(c),n=t.value.trim();if(!n){toast('The set needs a name');return render()}e.name=n;mark(c);return render()}
  if(c&&d.gst){const e=es(c),a=e.t||(e.t=[]);if(t.checked){if(!a.includes(d.gst))a.push(d.gst)}else e.t=a.filter(x=>x!=d.gst);mark(c);return}
  if(c&&d.ga){const[sid,u]=d.ga.split('|'),e=GS(c).find(x=>x.id==sid);if(e){if(t.value)e.asg[u]=t.value;else delete e.asg[u];mark(c)}return keep()}
  if(d.ai=='model'){localStorage.aimodel=t.value;return}
@@ -5882,6 +5886,8 @@ document.addEventListener('paste',e=>{const inp=e.target;if(!inp||!inp.dataset||
  mark(c);touched.forEach(sid=>ssRecalcRow(c,pt,sid));ssBar(inp);toast(`Pasted into ${touched.size} student row${touched.size==1?'':'s'}`)});
 document.addEventListener('wheel',e=>{const n=e.target instanceof Element&&e.target.closest('input[type="number"]');if(n&&n===document.activeElement&&e.deltaY)n.blur()},{capture:true,passive:true});
 document.addEventListener('keydown',e=>{if(e.target.id=='aiq'&&e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&!mob()){e.preventDefault();const c=C();if(c)aiSend(c,e.target.value);return}
+if(e.target.id=='gnum'&&e.key=='Enter'){e.preventDefault();const b=document.querySelector('[data-a=numgrp]');if(b)b.click();return}
+if(e.target.dataset&&e.target.dataset.gsn!==undefined&&e.key=='Enter'){e.preventDefault();e.target.blur();return}
 if(e.target.dataset&&e.target.dataset.ss){const r=+e.target.dataset.r,col=+e.target.dataset.c,k=e.key;
  if(k=='Escape'){e.preventDefault();e.target.value=e.target.dataset.prev||'';e.target.dispatchEvent(new Event('input',{bubbles:true}));return}
  let nr=r,nc=col;if(k=='ArrowUp')nr--;else if(k=='ArrowDown'||k=='Enter')nr++;else if(k=='ArrowLeft'&&e.target.selectionStart===0)nc--;else if(k=='ArrowRight'&&e.target.selectionEnd===e.target.value.length)nc++;else return;
@@ -6029,8 +6035,8 @@ document.addEventListener('click',async e=>{if((pop||tp)&&!e.target.closest('nav
  case'rked':rkEd=c.id;rkSnap=c.risk===undefined?null:c.risk;return render();
  case'rkcx':{if(rkSnap==null)delete c.risk;else c.risk=rkSnap;rkEd='';rkSnap=null;mark(c);return render()}
  case'rkok':{const x=document.querySelector('[data-p=risk]');if(x)x.dispatchEvent(new Event('change',{bubbles:true}));rkEd='';rkSnap=null;mark(c);render();return toast('At-risk grade saved.')}
- case'gsedit':{if(gsEd==c.id){gsEd='';gsSnap=null;mark(c);render();return toast('Group sets saved.')}gsSnap=JSON.stringify(GS(c));gsEd=c.id;render();focusEditTitle();return}
- case'gscx':{if(gsSnap){c.gsets=JSON.parse(gsSnap);mark(c)}gsEd='';gsSnap=null;render();return toast('Changes discarded.')}
+ case'gsedit':{if(gsEd==c.id){gsEd='';gsSnap=null;gsAddOpen=0;mark(c);render();return toast('Group sets saved.')}gsSnap=JSON.stringify(GS(c));gsEd=c.id;gsAddOpen=0;render();focusEditTitle();return}
+ case'gscx':{if(gsSnap){c.gsets=JSON.parse(gsSnap);mark(c)}gsEd='';gsSnap=null;gsAddOpen=0;render();return toast('Changes discarded.')}
  case'grtab':grTab=d.val;return render();
  case'grper':grT=d.val;return render();
  case'sumcards':sumCards=!sumCards;return render();
@@ -6063,7 +6069,8 @@ document.addEventListener('click',async e=>{if((pop||tp)&&!e.target.closest('nav
  case'delstu':{const id=d.id,u=c.students.find(x=>x.id==id);return ask('Remove student?','<b>'+esc(u?nm(u)||'This student':'This student')+'</b> and all of their scores will be removed.','Remove',()=>{c.students=c.students.filter(s=>s.id!=id);TERMS.forEach(([t])=>delete c.terms[t].sc[id]);GS(c).forEach(g=>delete g.asg[id]);mark(c);render()})}
  case'addgrp':{if(gsEd!=c.id)return grpLock();const e=ens(c),G=e.groups;let n=$('#gname')?$('#gname').value.trim():'';if(!n){let k=1;while(G.includes(String(k)))k++;n=String(k)}if(G.includes(n)){toast('That group already exists');return}G.push(n);mark(c);return render()}
  case'rnd':{if(gsEd!=c.id)return grpLock();const e=ens(c);if(!e.groups.length){const N=Math.min(50,Math.max(0,+($('#gnum')||{}).value||0));if(!N){toast('Add groups or enter how many first');return}for(let k=1;k<=N;k++)e.groups.push(String(k));mark(c);render()}if(!c.students.length){toast('Add students first');return}return rndMenu(c,e)}
- case'numgrp':{if(gsEd!=c.id)return grpLock();const e=ens(c),G=e.groups,N=Math.min(50,Math.max(0,+$('#gnum').value||0));if(!N){toast('Enter how many groups');return}for(let k=1;k<=N;k++)if(!G.includes(String(k)))G.push(String(k));mark(c);return render()}
+ case'askgrp':{if(gsEd!=c.id)return grpLock();gsAddOpen=1;render();setTimeout(()=>{const x=$('#gnum');if(x){x.focus();x.select()}},20);return}
+ case'numgrp':{if(gsEd!=c.id)return grpLock();const e=ens(c),G=e.groups,N=Math.min(50,Math.max(0,+($('#gnum')||{}).value||0));if(!N){toast('Enter how many groups');return}for(let k=1;k<=N;k++)if(!G.includes(String(k)))G.push(String(k));gsAddOpen=0;mark(c);return render()}
  case'delgrp':{if(gsEd!=c.id)return grpLock();const e=es(c),G=e.groups,g=G[+d.i];return ask('Remove group?','“'+esc(g)+'” will be removed and its members become ungrouped.','Remove',()=>{G.splice(+d.i,1);Object.keys(e.asg).forEach(k=>{if(e.asg[k]==g)delete e.asg[k]});if(gf==g)gf='';mark(c);render()})}
  case'sortgrp':{const e=es(c),G=e.groups,ix=g=>G.includes(g)?G.indexOf(g):999;c.students.sort((a,b)=>ix(ug(e,a))-ix(ug(e,b))||nm(a).localeCompare(nm(b)));mark(c);return render()}
  case'gscore':return grpScore(c,view,subOf(c,view,d.sub),+d.i||0);
